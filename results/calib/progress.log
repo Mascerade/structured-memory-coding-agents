@@ -1,0 +1,26 @@
+2026-12-01 23:35:41 12 runs in schedule, 12 to do, workers=12
+2026-12-01 23:35:41 START bleach__A__64k__r1
+2026-12-01 23:35:41 START bleach__B2__64k__r1
+2026-12-01 23:35:41 START plac__T__64k__r1
+2026-12-01 23:35:41 START cherry__B2__64k__r1
+2026-12-01 23:35:41 START cherry__A__64k__r1
+2026-12-01 23:35:41 START bleach__T__64k__r1
+2026-12-01 23:35:41 START cherry__T__64k__r1
+2026-12-01 23:35:41 START cherry__B1__64k__r1
+2026-12-01 23:35:41 START plac__A__64k__r1
+2026-12-01 23:35:41 START plac__B1__64k__r1
+2026-12-01 23:35:41 START plac__B2__64k__r1
+2026-12-01 23:35:41 START bleach__B1__64k__r1
+2026-12-01 23:46:37 END   plac__B1__64k__r1 exit=ContextExhausted steps=30 comp=0 passed=2/28 (7%) 10.9 min
+2026-12-01 23:47:22 END   cherry__B1__64k__r1 exit=ContextExhausted steps=37 comp=0 passed=4/34 (12%) 11.7 min
+2026-12-01 23:49:02 END   cherry__A__64k__r1 exit=Submitted steps=56 comp=1 passed=8/34 (24%) 13.4 min
+2026-12-01 23:49:09 END   bleach__B1__64k__r1 exit=ContextExhausted steps=32 comp=0 passed=83/448 (19%) 13.5 min
+2026-12-01 23:56:38 END   cherry__B2__64k__r1 exit=Submitted steps=111 comp=2 passed=5/34 (15%) 21.0 min
+2026-12-02 00:04:12 END   plac__B2__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=0/28 (0%) 28.5 min
+2026-12-02 00:05:10 END   plac__T__64k__r1 exit=LimitsExceeded steps=150 comp=4 passed=4/28 (14%) 29.5 min
+2026-12-02 00:06:28 END   bleach__A__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=21/448 (5%) 30.8 min
+2026-12-02 00:09:30 END   cherry__T__64k__r1 exit=Submitted steps=149 comp=6 passed=6/34 (18%) 33.8 min
+2026-12-02 00:11:48 END   bleach__B2__64k__r1 exit=LimitsExceeded steps=150 comp=5 passed=80/448 (18%) 36.1 min
+2026-12-02 00:11:49 END   bleach__T__64k__r1 exit=Submitted steps=141 comp=5 passed=74/448 (17%) 36.1 min
+2026-12-02 00:24:11 END   plac__A__64k__r1 exit=Submitted steps=52 comp=2 passed=0/28 (0%) 48.5 min
+2026-12-02 00:24:11 phase done

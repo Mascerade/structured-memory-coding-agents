@@ -1,0 +1,101 @@
+# Structured project state vs. compaction for long-horizon repository generation
+
+CS2680 final project (research track, agent-side). Does a persistent, structured **project state**
+(requirements with status, decisions, open work, plus harness-measured files and test results) help a
+coding agent build a whole repository from a natural-language spec under a fixed per-call context
+budget, compared with the unmodified harness, NL2Repo's truncation policy, and a generic summary?
+
+- Benchmark: [NL2Repo-Bench](https://github.com/multimodal-art-projection/NL2RepoBench) @ `781a1da`,
+  official grader unchanged.
+- Model: `nvidia/Qwen3.6-35B-A3B-NVFP4` @ `1355db6a`, self-hosted with SGLang v0.5.20 on one RTX PRO 4500 (32 GB).
+- Scaffold: [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) 2.4.6; the four arms are one
+  subclass (`harness/agents.py`) that differs only in what is sent to the model once the budget is reached.
+
+Protocol: `docs/PREREG.md` (frozen before any held-out run; deviations in `docs/DEVIATIONS.md`).
+Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis/facts.py`.
+
+## Result
+
+![Paired differences between arms, 95% bootstrap CIs over 14 tasks](figs/paired_diffs.svg)
+
+168 runs (14 held-out tasks × 4 arms × 3 runs) under a 64k-token per-call budget:
+
+| | B1 unmodified | B2 truncate | A generic summary | T project state |
+|---|---|---|---|---|
+| mean official tests passed | 38.7% | 43.4% | **49.0%** | 47.3% |
+| runs passing every test | 1/42 | 3/42 | 4/42 | 4/42 |
+
+- **T − B1 = +8.5 pp [+1.5, +15.6]**: keeping a project state beats stopping at the budget (primary hypothesis, supported).
+- **T − A = −1.7 pp [−6.8, +2.5]**: the structured state did not beat a generic free-text summary (mechanism hypothesis, not supported).
+- **T − B2 = +3.8 pp [−2.1, +9.7]**: ahead of NL2Repo's truncation policy on average, inconclusive.
+- **128k boundary** (B1 vs T, 6 tasks): T − B1 = +14.3 pp at 64k vs +10.7 pp at 128k, change −3.6 pp
+  [−12.1, +1.9] (`docs/results_boundary.md`; ran 8 concurrent instead of 16, see `docs/DEVIATIONS.md`).
+
+## Hardware and software
+
+- Model server: one NVIDIA RTX PRO 4500 Blackwell (32 GB), SGLang v0.5.20, `nvidia/Qwen3.6-35B-A3B-NVFP4`
+  @ `1355db6a`, flags in `serving/flags.txt` (FP8 KV cache,
+  HiCache 10 GB write-back, `qwen3` reasoning parser, `qwen3_coder` tool parser, 262,144-token context).
+- Agent host: AWS m6i.8xlarge (32 vCPU, 123 GB), Ubuntu, Linux 7.0, Docker 29.9, Python 3.12.16;
+  mini-swe-agent 2.4.6, litellm 1.112.0, transformers 5.25.0 (tokenizer only), python-on-whales 0.81.0
+  (full list: `requirements.lock`).
+- Benchmark: NL2RepoBench @ `781a1da`, task images `ghcr.io/multimodal-art-projection/nl2repobench/<task>:1.0`
+  (linux/amd64).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `harness/agents.py` | `ContextAgent`: policies `unmodified` (B1), `truncate` (B2), `summary` (A), `state` (T) |
+| `harness/state.py` | the project-state schema, harness-measured fields, rendering |
+| `harness/tokens.py` | request token counting with the served model's tokenizer + chat template |
+| `harness/prompts.py` | agent prompt (NL2Repo instruction verbatim + start.md), summary / state prompts |
+| `harness/run_task.py` | one run: sandbox → agent → official grade → `result.json` |
+| `harness/run_matrix.py` | a seeded, shuffled, resumable batch of runs |
+| `harness/grade.py` | wrapper around NL2Repo's `post_process_task` (timeout, copy, slot limit) |
+| `harness/task_catalog.py`, `select_tasks.py`, `validate_grader.py` | task metadata, seeded selection, grader/sandbox validation |
+| `analysis/summarize.py` | per-task tables, paired differences with bootstrap CIs, pressure split |
+| `docs/` | plan, pre-registration, task catalog, grader validation, results |
+| `results/<phase>/<run>/` | `result.json`, `calls.jsonl`, `events.jsonl`, `grade.json` (raw data behind every number) |
+| `tests/test_arms.py` | offline tests of the four policies (fake model) |
+
+## Reproduce
+
+Requirements: an x86_64 Linux host with Docker (the NL2Repo images are linux/amd64), Python 3.12, `uv`,
+and an OpenAI-compatible endpoint serving the model (any server; we used SGLang with the flags in
+`serving/flags.txt`, see `serving/README.md`).
+
+```bash
+git clone https://github.com/multimodal-art-projection/NL2RepoBench third_party/NL2RepoBench
+git -C third_party/NL2RepoBench checkout 781a1da1ee41fb8edb0bed22f586d69111610edf
+uv venv -p 3.12 .venv && uv pip install -p .venv/bin/python -r requirements.lock
+
+# tasks: catalog -> validate the grader per candidate -> seeded selection (writes tasks.json)
+.venv/bin/python harness/task_catalog.py
+.venv/bin/python harness/validate_grader.py cherry jsonlines ...     # pulls images, builds fp-sandbox/<task>:1
+.venv/bin/python harness/select_tasks.py
+
+# one run
+export FP_API_BASE=http://<server>:30000/v1 FP_API_KEY=<key>
+.venv/bin/python harness/run_task.py --task cherry --arm T --budget 64k --rep 1 --out results/smoke/cherry__T__64k__r1
+
+# the main experiment (14 tasks x 4 arms x 3 reps)
+.venv/bin/python harness/run_matrix.py --phase main --tasks $(jq -r '.heldout[]' tasks.json) \
+    --arms B1 B2 A T --budget 64k --reps 3 --workers 16
+python3 analysis/summarize.py results/main --md docs/results_main.md
+```
+
+Figures and tables from the raw results (no GPU needed):
+
+```bash
+python3 analysis/summarize.py results/main --md docs/results_main.md
+python3 analysis/probes.py results/main --md docs/probes_main.md
+.venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs        # blog
+.venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs_poster --font-scale 1.6
+(cd analysis && python3 facts.py)                                                             # docs/FACTS.md
+python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 --out demo/replay.html
+```
+
+Full message logs for every run are in `results/trajectories/<phase>.tar.xz` (API keys redacted).
+
+Offline tests: `.venv/bin/python -m pytest -q tests/test_arms.py`.

@@ -1,0 +1,1 @@
+{"t": 1796182086.1167922, "event": "compaction", "step": 38, "policy": "truncate", "n": 1, "counted_before": 48355, "counted_after": 23297, "dropped_messages": 50, "dropped_tokens_est": 26046, "full_history_tokens_est": 49404, "seconds": 0.08, "artifact_tokens": 0}

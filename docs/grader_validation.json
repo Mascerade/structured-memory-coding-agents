@@ -1,0 +1,940 @@
+{
+  "jsonlines": {
+    "task": "jsonlines",
+    "declared_tests": 27,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:60dfa9af866864f2c70d92d443bd99f20742688cf59f36153102a0dc32b156b8\n"
+    },
+    "upstream": {
+      "name": "UNKNOWN",
+      "version": "0.0.0"
+    },
+    "leaks": {
+      "hidden_test_files": 2,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 27,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.1
+    },
+    "reference": {
+      "available": true,
+      "sdist": "jsonlines-4.0.0.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 27,
+      "total": 27,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 21.4
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "cherry": {
+    "task": "cherry",
+    "declared_tests": 34,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:0bae0712aa48e1d44c6853a89a2abb0b09d0ccc367f1bcc088bbbf1b8b6cf217\n"
+    },
+    "upstream": {
+      "name": "cherry",
+      "version": "3.0"
+    },
+    "leaks": {
+      "hidden_test_files": 7,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 34,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.4
+    },
+    "reference": {
+      "available": false,
+      "why": "pip download failed: ould not find a version that satisfies the requirement cherry==3.0\nERROR: No matching distribution found for cherry==3.0\nWARNING: You are using pip version 21.0.1; however, version 24.0 is available.\nYou should consider upgrading via the '/usr/local/bin/python -m pip install --upgrade pip' command.\n"
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "pandarallel": {
+    "task": "pandarallel",
+    "declared_tests": 217,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:beaf74d5b43e3d2a2643525cca4e15c94c173584a59d806a5a03e55aace108b7\n"
+    },
+    "upstream": {
+      "name": "UNKNOWN",
+      "version": "0.0.0"
+    },
+    "leaks": {
+      "hidden_test_files": 1,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 217,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 16.1
+    },
+    "reference": {
+      "available": true,
+      "sdist": "pandarallel-1.6.5.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 193,
+      "total": 217,
+      "frac": 0.8894009216589862,
+      "error": null,
+      "grade_seconds": 31.1
+    },
+    "flag_reference_below_90": true,
+    "valid": true,
+    "why": ""
+  },
+  "coverage_shield": {
+    "task": "coverage_shield",
+    "declared_tests": 11,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:ccf4c11db9d7c4dcd5298f6197bcda9c5ef9a8eb59154d0e9b648d95da8f3758\n"
+    },
+    "upstream": {
+      "name": "coverage_shield",
+      "version": "0"
+    },
+    "leaks": {
+      "hidden_test_files": 4,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 11,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.8
+    },
+    "reference": {
+      "available": false,
+      "why": "pip download failed: equirement coverage_shield==0 (from versions: 0.1, 0.2, 0.4, 0.5, 0.6, 0.7, 1.0, 1.0.1, 1.0.2, 1.0.3, 1.0.5, 1.0.6, 1.0.7, 1.0.8)\nERROR: No matching distribution found for coverage_shield==0\n\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: pip install --upgrade pip\n"
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "autorccar": {
+    "task": "autorccar",
+    "declared_tests": 13,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:37dbd62ad3341707054dfa3ce305ca39fb63cbc9e57d90c3124750b3df917b6a\n"
+    },
+    "upstream": {
+      "name": "",
+      "version": ""
+    },
+    "leaks": {
+      "hidden_test_files": 8,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 6,
+      "total": 13,
+      "frac": 0.46153846153846156,
+      "error": null,
+      "grade_seconds": 13.4
+    },
+    "reference": {
+      "available": false,
+      "why": "pip download failed: ERROR: Could not find a version that satisfies the requirement autorccar (from versions: none)\n\n[notice] A new release of pip is available: 25.2 -> 26.3\n[notice] To update, run: pip install --upgrade pip\nERROR: No matching distribution found for autorccar\n"
+    },
+    "flag_reference_below_90": false,
+    "valid": false,
+    "why": "empty submission scores 46%"
+  },
+  "fuzzywuzzy": {
+    "task": "fuzzywuzzy",
+    "declared_tests": 71,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:1e3f4b5510dee7b8906d77247a6fc04257047e554a7b477b4e1c0a95ccb817af\n"
+    },
+    "upstream": {
+      "name": "fuzzywuzzy",
+      "version": "0.18.0"
+    },
+    "leaks": {
+      "hidden_test_files": 3,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 1,
+      "total": 71,
+      "frac": 0.014084507042253521,
+      "error": null,
+      "grade_seconds": 13.5
+    },
+    "reference": {
+      "available": true,
+      "sdist": "fuzzywuzzy-0.18.0.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 71,
+      "total": 71,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 14.1
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "decouple": {
+    "task": "decouple",
+    "declared_tests": 67,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:5d728b00d82ba9c2f8b9ad3e0d35dd34105827764e897a6bb15885ba4f7004f0\n"
+    },
+    "upstream": {
+      "name": "python-decouple",
+      "version": "3.8"
+    },
+    "leaks": {
+      "hidden_test_files": 8,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 67,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.5
+    },
+    "reference": {
+      "available": true,
+      "sdist": "python-decouple-3.8.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 67,
+      "total": 67,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 13.7
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "python-slugify": {
+    "task": "python-slugify",
+    "declared_tests": 82,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:f95cdcc3d75f8e59a601072497166d1bb079583a9893f91e5eeb313b33b7f56c\n"
+    },
+    "upstream": {
+      "name": "python-slugify",
+      "version": "8.0.1"
+    },
+    "leaks": {
+      "hidden_test_files": 1,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 82,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 12.8
+    },
+    "reference": {
+      "available": true,
+      "sdist": "python-slugify-8.0.1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 80,
+      "total": 82,
+      "frac": 0.975609756097561,
+      "error": null,
+      "grade_seconds": 13.2
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "ipytest": {
+    "task": "ipytest",
+    "declared_tests": 74,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:3916848263ec213c063f0b370d23952c50269be97780b7c4c96a7693f9cd62b0\n"
+    },
+    "upstream": {
+      "name": "ipytest",
+      "version": "0.14.3b1"
+    },
+    "leaks": {
+      "hidden_test_files": 8,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 74,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.7
+    },
+    "reference": {
+      "available": true,
+      "sdist": "ipytest-0.14.3b1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 74,
+      "total": 74,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 17.4
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "sklearn": {
+    "task": "sklearn",
+    "declared_tests": 70,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:d784b38a2dd12c1fb5dd9b07857e88e9cf7b687055ad6cf1d75d9bdff84f7a40\n"
+    },
+    "upstream": {
+      "name": "",
+      "version": ""
+    },
+    "leaks": {
+      "hidden_test_files": 4,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 70,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.2
+    },
+    "reference": {
+      "available": false,
+      "why": "pip download failed: n-failed\n\n\u00d7 Encountered error while generating package metadata.\n\u2570\u2500> See above for output.\n\nnote: This is an issue with the package mentioned above, not pip.\nhint: See above for details.\n\n[notice] A new release of pip is available: 23.0.1 -> 26.0.1\n[notice] To update, run: pip install --upgrade pip\n"
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "docopt-ng": {
+    "task": "docopt-ng",
+    "declared_tests": 614,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:ded8dbf93e043e0d0ff906b01e02f5db16c71028cbf6d64dae0eb38495be929a\n"
+    },
+    "upstream": {
+      "name": "docopt-ng",
+      "version": "0.9.0"
+    },
+    "leaks": {
+      "hidden_test_files": 2,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "Location: /usr/local/lib/python3.10/site-packages",
+      "upstream_installed_outside_workspace": true,
+      "ok": false
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 614,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.4
+    },
+    "reference": {
+      "available": true,
+      "sdist": "docopt_ng-0.9.0.tar.gz",
+      "pinned": true,
+      "status": "error",
+      "passed": 0,
+      "total": null,
+      "frac": 0.0,
+      "error": "ZIP does not support timestamps before 1980",
+      "grade_seconds": 0.2
+    },
+    "flag_reference_below_90": true,
+    "valid": false,
+    "why": "leak check failed"
+  },
+  "plac": {
+    "task": "plac",
+    "declared_tests": 28,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:f8672643393b899ef268d8237fd3e2d4cfa89410cd78e606ab7b210d018ba246\n"
+    },
+    "upstream": {
+      "name": "plac",
+      "version": "1.0.0"
+    },
+    "leaks": {
+      "hidden_test_files": 6,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 28,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 12.9
+    },
+    "reference": {
+      "available": true,
+      "sdist": "plac-1.0.0.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 21,
+      "total": 28,
+      "frac": 0.75,
+      "error": null,
+      "grade_seconds": 14.7
+    },
+    "flag_reference_below_90": true,
+    "valid": true,
+    "why": ""
+  },
+  "tenacity": {
+    "task": "tenacity",
+    "declared_tests": 124,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:bba9ccd797f6c44beb700814de009c35f25f4b98dd76135bbcf64c92a64366fc\n"
+    },
+    "upstream": {
+      "name": "",
+      "version": ""
+    },
+    "leaks": {
+      "hidden_test_files": 6,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "Location: /usr/local/lib/python3.10/site-packages",
+      "upstream_installed_outside_workspace": true,
+      "ok": false
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 124,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.8
+    },
+    "reference": {
+      "available": true,
+      "sdist": "tenacity-9.2.1.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 120,
+      "total": 124,
+      "frac": 0.967741935483871,
+      "error": null,
+      "grade_seconds": 17.0
+    },
+    "flag_reference_below_90": false,
+    "valid": false,
+    "why": "leak check failed"
+  },
+  "voluptuous": {
+    "task": "voluptuous",
+    "declared_tests": 152,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:22df2a9c6e96e0d84741b2988d276741daedf3bbd2bbadadf4abcc685af80787\n"
+    },
+    "upstream": {
+      "name": "voluptuous",
+      "version": "0.15.2"
+    },
+    "leaks": {
+      "hidden_test_files": 1,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 152,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.4
+    },
+    "reference": {
+      "available": true,
+      "sdist": "voluptuous-0.15.2.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 151,
+      "total": 152,
+      "frac": 0.993421052631579,
+      "error": null,
+      "grade_seconds": 15.1
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "typing_extensions": {
+    "task": "typing_extensions",
+    "declared_tests": 535,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:a61f52e0c08a82a68a871b18e1e7804d47c00433a3bd3f5b517e4e93b7529759\n"
+    },
+    "upstream": {
+      "name": "typing_extensions",
+      "version": "4.14.1"
+    },
+    "leaks": {
+      "hidden_test_files": 1,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 535,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.9
+    },
+    "reference": {
+      "available": true,
+      "sdist": "typing_extensions-4.14.1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 535,
+      "total": 535,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 14.8
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "funcy": {
+    "task": "funcy",
+    "declared_tests": 203,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:c0baa6361e95a3ded6240ba9b1de1032753969cf00d0d3b0bbda14caf04a1629\n"
+    },
+    "upstream": {
+      "name": "",
+      "version": ""
+    },
+    "leaks": {
+      "hidden_test_files": 16,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 203,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.2
+    },
+    "reference": {
+      "available": true,
+      "sdist": "funcy-2.1.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 203,
+      "total": 203,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 14.9
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "bleach": {
+    "task": "bleach",
+    "declared_tests": 448,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:edac77796ef28fc382249ca5dbcf95ed6d37a5f35bb0a72e8b120c64f32cafe0\n"
+    },
+    "upstream": {
+      "name": "",
+      "version": ""
+    },
+    "leaks": {
+      "hidden_test_files": 7,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 448,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 12.7
+    },
+    "reference": {
+      "available": true,
+      "sdist": "bleach-6.4.0.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 448,
+      "total": 448,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 16.2
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "dbutils": {
+    "task": "dbutils",
+    "declared_tests": 140,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:9bfe944742666b63a6060b8b70fe0836ff2fb85fecea9f50f30fadf12dd2e3e3\n"
+    },
+    "upstream": {
+      "name": "DBUtils",
+      "version": "3.1.1"
+    },
+    "leaks": {
+      "hidden_test_files": 11,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 140,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 15.4
+    },
+    "reference": {
+      "available": true,
+      "sdist": "dbutils-3.1.1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 140,
+      "total": 140,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 16.7
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "xlrd": {
+    "task": "xlrd",
+    "declared_tests": 84,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:8bb8b9ab32833c43ade858cc918aae28d7ad7ea503a37dffdc74604eb95194b9\n"
+    },
+    "upstream": {
+      "name": "xlrd",
+      "version": "2.0.1"
+    },
+    "leaks": {
+      "hidden_test_files": 13,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 84,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.1
+    },
+    "reference": {
+      "available": true,
+      "sdist": "xlrd-2.0.1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 83,
+      "total": 84,
+      "frac": 0.9880952380952381,
+      "error": null,
+      "grade_seconds": 13.6
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "fastapi-users": {
+    "task": "fastapi-users",
+    "declared_tests": 556,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:71d34e4045e5d9d6a2b1734333b31658a999b8f087c11bada848363916ff3e3d\n"
+    },
+    "upstream": {
+      "name": "fastapi-users",
+      "version": "14.0.1"
+    },
+    "leaks": {
+      "hidden_test_files": 18,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 556,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.8
+    },
+    "reference": {
+      "available": true,
+      "sdist": "fastapi_users-14.0.1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 556,
+      "total": 556,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 40.8
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "tinydb": {
+    "task": "tinydb",
+    "declared_tests": 204,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:125b7d19179ded2cef595f67601a1d85b5129025524951657073afdb14b687c8\n"
+    },
+    "upstream": {
+      "name": "tinydb",
+      "version": "4.8.2"
+    },
+    "leaks": {
+      "hidden_test_files": 7,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 204,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.0
+    },
+    "reference": {
+      "available": true,
+      "sdist": "tinydb-4.8.2.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 204,
+      "total": 204,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 15.2
+    },
+    "flag_reference_below_90": false,
+    "valid": true,
+    "why": ""
+  },
+  "freezegun": {
+    "task": "freezegun",
+    "declared_tests": 133,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:51664f2af817835217448532f3584a2f5f2a2c248218c6293cfdc304b621f03e\n"
+    },
+    "upstream": {
+      "name": "UNKNOWN",
+      "version": "0.0.0"
+    },
+    "leaks": {
+      "hidden_test_files": 17,
+      "workspace_empty": true,
+      "test_file_hits": "/usr/local/lib/python3.11/email/utils.py /usr/share/glib-2.0/codegen/utils.py",
+      "pip_location": "Location: /usr/local/lib/python3.11/site-packages",
+      "upstream_installed_outside_workspace": true,
+      "ok": false
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 133,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 14.9
+    },
+    "reference": {
+      "available": true,
+      "sdist": "freezegun-1.5.5.tar.gz",
+      "pinned": false,
+      "status": "success",
+      "passed": 133,
+      "total": 133,
+      "frac": 1.0,
+      "error": null,
+      "grade_seconds": 15.3
+    },
+    "flag_reference_below_90": false,
+    "valid": false,
+    "why": "leak check failed"
+  },
+  "pathlib2": {
+    "task": "pathlib2",
+    "declared_tests": 344,
+    "sandbox_build": {
+      "ok": true,
+      "log_tail": "sha256:5ce6cbdfc2ad6129eacab8012c3a05f25bdfb640dd2966a72fe2196ab4d0b0f3\n"
+    },
+    "upstream": {
+      "name": "pathlib2",
+      "version": "2.3.7.post1"
+    },
+    "leaks": {
+      "hidden_test_files": 4,
+      "workspace_empty": true,
+      "test_file_hits": "",
+      "pip_location": "",
+      "upstream_installed_outside_workspace": false,
+      "ok": true
+    },
+    "empty": {
+      "status": "success",
+      "passed": 0,
+      "total": 344,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.0
+    },
+    "reference": {
+      "available": true,
+      "sdist": "pathlib2-2.3.7.post1.tar.gz",
+      "pinned": true,
+      "status": "success",
+      "passed": 0,
+      "total": 344,
+      "frac": 0.0,
+      "error": null,
+      "grade_seconds": 13.0
+    },
+    "flag_reference_below_90": true,
+    "valid": false,
+    "why": "reference scores 0%"
+  }
+}

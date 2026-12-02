@@ -1,0 +1,9 @@
+{
+  "status": "grader_timeout",
+  "error": "grading exceeded 1800s",
+  "passed": 0,
+  "frac": 0.0,
+  "task": "plac",
+  "grade_id": "plac--a--64k--r1",
+  "grade_seconds": 1800.2
+}

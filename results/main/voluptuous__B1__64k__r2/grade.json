@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 0,
+  "failed": 1,
+  "errors": 2,
+  "total": 152,
+  "frac": 0.0,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: voluptuous\n  Building editable for voluptuous (pyproject.toml): started\n  Building editable for voluptuous (pyproject.toml): finished with status 'done'\n  Created wheel for voluptuous: filename=voluptuous-0.15.2-0.editable-py3-none-any.whl size=3893 sha256=77ae09e060ec4220239267d82b1393d8f84ffbdb95ef89bca188e37dd6b85b72\n  Stored in directory: /tmp/pip-ephem-wheel-cache-1egp8n1z/wheels/80/75/f6/d63789e3414f7f88206102fa596a8ddafc889f48984e8712b3\nSuccessfully built voluptuous\nInstalling collected packages: voluptuous\nSuccessfully installed voluptuous-0.15.2"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-voluptuous--b1--64k--r2 pytest --continue-on-collection-errors tests`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.10.11, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nconfigfile: pyproject.toml\nplugins: cov-6.2.1\ncollecting ... collected 1 item / 1 error\n\ntests/tests.md::tests.md FAILED                                          [100%]\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting tests/tests.py ________________________\nImportError while importing test module '/workspace/tests/tests.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.10/importlib/__init__.py:126: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\ntests/tests.py:10: in <module>\n    from voluptuous import *\nvoluptuous/__init__.py:48: in <module>\n    from voluptuous.validators import (\nE   ImportError: cannot import name 'Required' from 'voluptuous.validators' (/workspace/voluptuous/validators.py)\n=================================== FAILURES ===================================\n______________________________ [doctest] tests.md ______________________________\n001 Error reporting should be accurate:\n002 \n003     >>> from voluptuous import *\nUNEXPECTED EXCEPTION: ImportError(\"cannot import name 'Required' from 'voluptuous.validators' (/workspace/voluptuous/validators.py)\")\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.10/doctest.py\", line 1350, in __run\n    exec(compile(example.source, filename, \"single\",\n  File \"<doctest tests.md[0]>\", line 1, in <module>\n  File \"/workspace/voluptuous/__init__.py\", line 48, in <module>\n    from voluptuous.validators import (\nImportError: cannot import name 'Required' from 'voluptuous.validators' (/workspace/voluptuous/validators.py)\n/workspace/tests/tests.md:3: UnexpectedException\n=========================== short test summary info ============================\nFAILED tests/tests.md::tests.md\nERROR tests/tests.py\n========================== 1 failed, 1 error in 0.19s ==========================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "voluptuous",
+  "grade_id": "voluptuous--b1--64k--r2",
+  "grade_seconds": 14.7
+}

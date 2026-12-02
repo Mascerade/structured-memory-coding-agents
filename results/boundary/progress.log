@@ -1,0 +1,74 @@
+2026-12-02 07:44:45 36 runs in schedule, 36 to do, workers=8
+2026-12-02 07:44:45 START jsonlines__B1__128k__r2
+2026-12-02 07:44:45 START pandarallel__B1__128k__r2
+2026-12-02 07:44:45 START jsonlines__B1__128k__r1
+2026-12-02 07:44:45 START pandarallel__B1__128k__r1
+2026-12-02 07:44:45 START xlrd__B1__128k__r2
+2026-12-02 07:44:45 START voluptuous__T__128k__r3
+2026-12-02 07:44:45 START typing_extensions__B1__128k__r3
+2026-12-02 07:44:45 START dbutils__B1__128k__r2
+2026-12-02 08:08:14 END   pandarallel__B1__128k__r2 exit=ContextExhausted steps=77 comp=0 passed=156/217 (72%) 23.5 min
+2026-12-02 08:08:14 START typing_extensions__B1__128k__r1
+2026-12-02 08:11:45 END   xlrd__B1__128k__r2 exit=ContextExhausted steps=37 comp=0 passed=8/84 (10%) 27.0 min
+2026-12-02 08:11:45 START typing_extensions__T__128k__r1
+2026-12-02 08:13:16 END   pandarallel__B1__128k__r1 exit=ContextExhausted steps=98 comp=0 passed=137/217 (63%) 28.5 min
+2026-12-02 08:13:16 START jsonlines__T__128k__r3
+2026-12-02 08:14:44 END   jsonlines__B1__128k__r2 exit=ContextExhausted steps=88 comp=0 passed=19/27 (70%) 30.0 min
+2026-12-02 08:14:44 START jsonlines__T__128k__r2
+2026-12-02 08:15:02 END   typing_extensions__B1__128k__r3 exit=ContextExhausted steps=142 comp=0 passed=0/535 (0%) 30.3 min
+2026-12-02 08:15:02 START voluptuous__B1__128k__r1
+2026-12-02 08:15:33 END   jsonlines__B1__128k__r1 exit=ContextExhausted steps=74 comp=0 passed=13/27 (48%) 30.8 min
+2026-12-02 08:15:34 START voluptuous__T__128k__r2
+2026-12-02 08:17:56 END   voluptuous__T__128k__r3 exit=Submitted steps=145 comp=1 passed=32/152 (21%) 33.2 min
+2026-12-02 08:17:56 START pandarallel__T__128k__r3
+2026-12-02 08:25:19 END   dbutils__B1__128k__r2 exit=Submitted steps=77 comp=0 passed=0/140 (0%) 40.6 min
+2026-12-02 08:25:19 START typing_extensions__T__128k__r2
+2026-12-02 08:27:41 END   typing_extensions__B1__128k__r1 exit=Submitted steps=86 comp=0 passed=0/535 (0%) 19.4 min
+2026-12-02 08:27:41 START xlrd__T__128k__r2
+2026-12-02 08:39:42 END   voluptuous__B1__128k__r1 exit=ContextExhausted steps=90 comp=0 passed=0/152 (0%) 24.7 min
+2026-12-02 08:39:42 START jsonlines__T__128k__r1
+2026-12-02 08:42:57 END   typing_extensions__T__128k__r1 exit=Submitted steps=138 comp=1 passed=0/535 (0%) 31.2 min
+2026-12-02 08:42:57 START pandarallel__T__128k__r2
+2026-12-02 08:43:35 END   jsonlines__T__128k__r2 exit=Submitted steps=64 comp=1 passed=19/27 (70%) 28.9 min
+2026-12-02 08:43:36 START jsonlines__B1__128k__r3
+2026-12-02 08:45:55 END   voluptuous__T__128k__r2 exit=LimitsExceeded steps=150 comp=1 passed=40/152 (26%) 30.4 min
+2026-12-02 08:45:56 START voluptuous__T__128k__r1
+2026-12-02 08:47:46 END   jsonlines__T__128k__r3 exit=Submitted steps=87 comp=1 passed=20/27 (74%) 34.5 min
+2026-12-02 08:47:46 START xlrd__T__128k__r3
+2026-12-02 08:56:43 END   pandarallel__T__128k__r3 exit=Submitted steps=115 comp=1 passed=161/217 (74%) 38.8 min
+2026-12-02 08:56:44 START voluptuous__B1__128k__r3
+2026-12-02 09:02:17 END   typing_extensions__T__128k__r2 exit=LimitsExceeded steps=150 comp=1 passed=0/535 (0%) 37.0 min
+2026-12-02 09:02:17 START xlrd__B1__128k__r3
+2026-12-02 09:11:53 END   jsonlines__B1__128k__r3 exit=ContextExhausted steps=46 comp=0 passed=15/27 (56%) 28.3 min
+2026-12-02 09:11:53 START dbutils__B1__128k__r1
+2026-12-02 09:16:08 END   xlrd__T__128k__r2 exit=LimitsExceeded steps=150 comp=2 passed=2/84 (2%) 48.4 min
+2026-12-02 09:16:08 START voluptuous__B1__128k__r2
+2026-12-02 09:18:14 END   voluptuous__T__128k__r1 exit=LimitsExceeded steps=150 comp=1 passed=51/152 (34%) 32.3 min
+2026-12-02 09:18:14 START pandarallel__T__128k__r1
+2026-12-02 09:21:53 END   pandarallel__T__128k__r2 exit=Submitted steps=141 comp=1 passed=181/217 (83%) 38.9 min
+2026-12-02 09:21:54 START typing_extensions__B1__128k__r2
+2026-12-02 09:23:48 END   voluptuous__B1__128k__r3 exit=ContextExhausted steps=38 comp=0 passed=0/152 (0%) 27.1 min
+2026-12-02 09:23:48 START dbutils__T__128k__r1
+2026-12-02 09:29:15 END   xlrd__B1__128k__r3 exit=ContextExhausted steps=45 comp=0 passed=7/84 (8%) 27.0 min
+2026-12-02 09:29:15 START pandarallel__B1__128k__r3
+2026-12-02 09:32:46 END   xlrd__T__128k__r3 exit=Submitted steps=86 comp=1 passed=6/84 (7%) 45.0 min
+2026-12-02 09:32:46 START dbutils__T__128k__r3
+2026-12-02 09:34:43 END   jsonlines__T__128k__r1 exit=Submitted steps=121 comp=2 passed=15/27 (56%) 55.0 min
+2026-12-02 09:34:43 START xlrd__B1__128k__r1
+2026-12-02 09:39:47 END   dbutils__B1__128k__r1 exit=Submitted steps=79 comp=0 passed=8/140 (6%) 27.9 min
+2026-12-02 09:39:47 START dbutils__B1__128k__r3
+2026-12-02 09:40:04 END   voluptuous__B1__128k__r2 exit=ContextExhausted steps=51 comp=0 passed=0/152 (0%) 23.9 min
+2026-12-02 09:40:05 START typing_extensions__T__128k__r3
+2026-12-02 09:46:31 END   typing_extensions__B1__128k__r2 exit=Submitted steps=68 comp=0 passed=0/535 (0%) 24.6 min
+2026-12-02 09:46:31 START dbutils__T__128k__r2
+2026-12-02 09:50:37 END   pandarallel__B1__128k__r3 exit=ContextExhausted steps=95 comp=0 passed=76/217 (35%) 21.4 min
+2026-12-02 09:50:37 START xlrd__T__128k__r1
+2026-12-02 09:55:13 END   dbutils__T__128k__r1 exit=Submitted steps=75 comp=0 passed=0/140 (0%) 31.4 min
+2026-12-02 09:55:42 END   dbutils__T__128k__r3 exit=Submitted steps=100 comp=1 passed=14/140 (10%) 22.9 min
+2026-12-02 09:58:43 END   xlrd__B1__128k__r1 exit=ContextExhausted steps=70 comp=0 passed=4/84 (5%) 24.0 min
+2026-12-02 10:04:30 END   typing_extensions__T__128k__r3 exit=Submitted steps=130 comp=1 passed=0/535 (0%) 24.4 min
+2026-12-02 10:09:44 END   dbutils__B1__128k__r3 exit=ContextExhausted steps=100 comp=0 passed=0/140 (0%) 29.9 min
+2026-12-02 10:10:21 END   xlrd__T__128k__r1 exit=Submitted steps=65 comp=1 passed=12/84 (14%) 19.7 min
+2026-12-02 10:11:27 END   pandarallel__T__128k__r1 exit=Submitted steps=150 comp=2 passed=200/217 (92%) 53.2 min
+2026-12-02 10:33:35 END   dbutils__T__128k__r2 exit=LimitsExceeded steps=150 comp=2 passed=0/140 (0%) 47.1 min
+2026-12-02 10:33:35 phase done

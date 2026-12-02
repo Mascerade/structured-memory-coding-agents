@@ -1,0 +1,20 @@
+# The basic SGLang setup's launch flags for Assignment 4. Flags may span lines, and # starts a comment.
+# The course sets --model-path, --served-model-name, --host, --port and --api-key itself.
+--moe-runner-backend flashinfer_cutlass --attention-backend flashinfer --sampling-backend pytorch
+--mamba-ssm-dtype bfloat16 --reasoning-parser qwen3 --tool-call-parser qwen3_coder
+--enable-metrics --enable-cache-report
+--context-length 262144 --mem-fraction-static 0.90 --mamba-radix-cache-strategy extra_buffer
+# opt1 (Nov 5): host-memory prefix cache. In start-1 the 25 agents' contexts (about 725k tokens) did not fit the
+# 391k-token KV cache, so each agent's context was evicted before its next turn (prefix cache 11%, 20.8 M tokens
+# evicted, about half the GPU's time spent re-prefilling). HiCache keeps evicted KV and mamba state in host RAM
+# (split between the KV and mamba host pools in proportion to their GPU pools) and loads it back instead.
+# Size: SGLang lets HiCache take MemAvailable minus a fixed 10 GiB (pool_host/base.py). 14 GB failed to start on
+# the leaderboard (submission #2: budget about 13.4 GB there); our node's budget is about 11-13 GB. 10 GB fits both:
+# KV host pool 5.27 GB (about 554k tokens, 1.4x the GPU's), mamba host pool 4.73 GB (about 150 slots).
+--enable-hierarchical-cache --hicache-size 10
+# opt2 (Nov 6): write evicted prefixes to host instead of every prefix on insert. opt1's default write_through copied
+# each prefix to host as it was cached, so the host pool mostly duplicated the GPU's (distinct capacity about 515k
+# tokens against about 780k of live context; host pool full, cached share 4-38% mid-run). With write_back the two
+# pools hold different prefixes (about 391k + 515k). Bench replay of start-1's shape, same spec, cold servers:
+# replay 33.2 min vs 54.6 (write_through), prompt tokens cached 78% vs 33%, prefill computed 6.4 M vs 19.5 M.
+--hicache-write-policy write_back

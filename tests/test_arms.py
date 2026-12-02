@@ -1,0 +1,218 @@
+"""Offline checks of the four context policies (fake model, fake environment, fake tokenizer).
+
+Run: PYTHONDONTWRITEBYTECODE=1 .venv/bin/python -m pytest -q tests/test_arms.py
+"""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
+
+import agents  # noqa: E402
+import prompts  # noqa: E402
+from minisweagent.exceptions import Submitted  # noqa: E402
+from minisweagent.models.utils.actions_toolcall import format_toolcall_observation_messages  # noqa: E402
+from state import ProjectState, last_test_result, parse_json_object  # noqa: E402
+
+TRIGGER = 6_000
+
+
+class FakeCounter:
+    """~4 chars per token, plus a fixed per-message overhead."""
+
+    def text_tokens(self, text: str) -> int:
+        return len(text) // 4
+
+    def message_tokens(self, m: dict) -> int:
+        parts = [m.get("content") or "", m.get("reasoning_content") or ""]
+        parts += [tc["function"]["arguments"] for tc in m.get("tool_calls") or []]
+        return sum(len(p) for p in parts) // 4 + 6
+
+    def count(self, messages, tools=None) -> int:
+        return sum(self.message_tokens(m) for m in messages if m.get("role") != "exit") + 50
+
+
+class FakeModel:
+    """Each call writes a file and runs pytest; submits after `n_steps` calls."""
+
+    def __init__(self, n_steps: int = 40, out_chars: int = 1600):
+        self.config = SimpleNamespace(model_name="openai/fake", model_kwargs={})
+        self.n_steps, self.out_chars, self.i = n_steps, out_chars, 0
+        self.requests: list[list[dict]] = []
+
+    def query(self, messages, **kwargs):
+        self.requests.append([{k: v for k, v in m.items() if k != "extra"} for m in messages])
+        self.i += 1
+        cmd = ("echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT" if self.i >= self.n_steps
+               else f"cat > f{self.i}.py <<'EOF'\n{'x' * self.out_chars}\nEOF\npytest -q")
+        tc = {"id": f"call_{self.i}", "type": "function",
+              "function": {"name": "bash", "arguments": json.dumps({"command": cmd})}}
+        return {"role": "assistant", "content": f"step {self.i}", "tool_calls": [tc],
+                "extra": {"actions": [{"command": cmd, "tool_call_id": tc["id"]}], "cost": 0.0,
+                          "response": {"usage": {"prompt_tokens": 1, "completion_tokens": 1},
+                                       "choices": [{"finish_reason": "tool_calls"}]}}}
+
+    def format_message(self, **kw):
+        return kw
+
+    def format_observation_messages(self, message, outputs, template_vars=None):
+        return format_toolcall_observation_messages(
+            actions=message["extra"]["actions"], outputs=outputs,
+            observation_template="{{output.output}}", template_vars=template_vars)
+
+    def get_template_vars(self, **kw):
+        return {}
+
+    def serialize(self):
+        return {}
+
+
+class FakeEnv:
+    def __init__(self):
+        self.files: list[str] = []
+
+    def execute(self, action, cwd="", *, timeout=None):
+        c = action["command"]
+        if c.startswith("echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT"):
+            raise Submitted({"role": "exit", "content": "",
+                             "extra": {"exit_status": "Submitted", "submission": ""}})
+        if c.startswith("cd /workspace && find"):
+            return {"output": "".join(f"  10 ./{f}\n" for f in self.files) + "  10 total\n",
+                    "returncode": 0, "exception_info": ""}
+        name = c.split()[2]
+        self.files.append(name)
+        n = len(self.files)
+        out = (c[: 2000] + f"\nFAILED tests/test_a.py::test_{n}\n"
+               f"========== {n} passed, 1 failed in 0.12s ==========\n")
+        return {"output": out, "returncode": 0, "exception_info": ""}
+
+    def get_template_vars(self, **kw):
+        return {}
+
+    def serialize(self):
+        return {}
+
+
+@pytest.fixture
+def fake_completion(monkeypatch):
+    calls = []
+
+    def completion(**kw):
+        calls.append(kw)
+        last = kw["messages"][-1]["content"]
+        if "PROJECT STATE" in last:
+            text = json.dumps({"requirements": [{"id": "R1", "text": "implement f", "status": "partial",
+                                                 "evidence": "f1.py"}],
+                               "decisions": ["flat layout"], "open_work": ["fix test_a"]})
+        else:
+            text = "Wrote f1..fN; tests mostly pass."
+        msg = SimpleNamespace(content=text, tool_calls=None)
+        return SimpleNamespace(choices=[SimpleNamespace(message=msg, finish_reason="stop")],
+                               usage=SimpleNamespace(prompt_tokens=10, completion_tokens=5),
+                               model_dump=lambda: {"usage": {"prompt_tokens": 10, "completion_tokens": 5},
+                                                   "choices": [{"finish_reason": "stop"}]})
+
+    monkeypatch.setattr(agents.litellm, "completion", completion)
+    return calls
+
+
+def make_agent(policy: str, model=None, tmp_path: Path | None = None, **kw):
+    model = model or FakeModel()
+    a = agents.ContextAgent(
+        model, FakeEnv(), counter=FakeCounter(), system_template=prompts.SYSTEM_TEMPLATE,
+        instance_template="{{task}}\n{{spec}}", step_limit=200, cost_limit=0, policy=policy,
+        trigger_tokens=TRIGGER, reply_tokens=1000, tail_tokens=TRIGGER // 4, artifact_tokens=500,
+        artifact_chars=4000,
+        calls_log=(tmp_path / f"{policy}.calls.jsonl") if tmp_path else None,
+        events_log=(tmp_path / f"{policy}.events.jsonl") if tmp_path else None, **kw)
+    return a, model
+
+
+def run(policy, tmp_path, n_steps=40):
+    a, m = make_agent(policy, FakeModel(n_steps=n_steps), tmp_path)
+    info = a.run(task="build it", spec="SPEC " * 200)
+    return a, m, info
+
+
+def first_trigger_index(model: FakeModel) -> int:
+    c = FakeCounter()
+    for i, req in enumerate(model.requests):
+        if c.count(req) >= TRIGGER * 0.9:
+            return i
+    return len(model.requests)
+
+
+def test_b1_stops_at_trigger(tmp_path, fake_completion):
+    a, m, info = run("unmodified", tmp_path)
+    assert info["exit_status"] == "ContextExhausted"
+    assert a.reached_trigger and a.n_compactions == 0
+    assert all(FakeCounter().count(r) < TRIGGER for r in m.requests)
+    assert not fake_completion
+
+
+def test_b2_truncates_without_artifact(tmp_path, fake_completion):
+    a, m, info = run("truncate", tmp_path)
+    assert info["exit_status"] == "Submitted"
+    assert a.n_compactions >= 1 and a.artifact is None and not fake_completion
+    events = [json.loads(x) for x in (tmp_path / "truncate.events.jsonl").read_text().splitlines()]
+    comp = [e for e in events if e["event"] == "compaction"]
+    assert comp and all(e["counted_after"] <= TRIGGER * 0.5 for e in comp)
+
+
+@pytest.mark.parametrize("policy", ["truncate", "summary", "state"])
+def test_views_are_well_formed(tmp_path, fake_completion, policy):
+    a, m, info = run(policy, tmp_path)
+    for req in m.requests:
+        assert FakeCounter().count(req) < TRIGGER
+        assert req[0]["role"] == "system" and req[1]["role"] == "user"
+        # a tool result always follows the assistant message that called it
+        for i, msg in enumerate(req):
+            if msg["role"] == "tool":
+                prev = [r for r in req[:i] if r["role"] == "assistant"][-1]
+                assert msg["tool_call_id"] in {tc["id"] for tc in prev["tool_calls"]}
+
+
+def test_summary_artifact(tmp_path, fake_completion):
+    a, m, info = run("summary", tmp_path)
+    assert a.n_compactions >= 1
+    assert a.artifact.startswith(prompts.SUMMARY_HEADER)
+    assert len(fake_completion) == a.n_compactions  # exactly one extra call per compaction
+    assert fake_completion[0]["max_tokens"] == 500
+    assert fake_completion[0]["extra_body"]["chat_template_kwargs"]["enable_thinking"] is False
+
+
+def test_state_artifact_has_harness_fields(tmp_path, fake_completion):
+    a, m, info = run("state", tmp_path)
+    assert a.n_compactions >= 1 and len(fake_completion) == a.n_compactions
+    art = a.artifact
+    assert art.startswith(prompts.STATE_HEADER)
+    assert "[partial] R1: implement f" in art
+    assert "## Files in /workspace (harness" in art and "f1.py" in art
+    assert "passed, 1 failed" in art and "FAILED tests/test_a.py" in art
+    assert len(art) <= 4000 + 100
+
+
+def test_state_and_summary_identical_before_first_compaction(tmp_path, fake_completion):
+    _, ms, _ = run("summary", tmp_path)
+    _, mt, _ = run("state", tmp_path)
+    _, mb, _ = run("unmodified", tmp_path)
+    k = min(first_trigger_index(ms), first_trigger_index(mt), len(mb.requests))
+    assert k > 3
+    assert ms.requests[:k] == mt.requests[:k] == mb.requests[:k]
+
+
+def test_last_test_result_and_json_parse():
+    msgs = [{"role": "assistant", "tool_calls": [{"id": "a", "function": {"arguments": json.dumps({"command": "pytest -q"})}}]},
+            {"role": "tool", "tool_call_id": "a", "content": "FAILED t.py::x\n==== 3 passed, 1 failed in 1.0s ===="}]
+    tr = last_test_result(msgs)
+    assert tr and tr.passed == 3 and tr.failed == 1 and tr.command == "pytest -q" and tr.failing == ["t.py::x"]
+    assert parse_json_object('blah ```json\n{"a": 1}\n``` x') == {"a": 1}
+    assert parse_json_object("no json") is None
+    st = ProjectState()
+    st.apply_model_update({"requirements": [{"text": "r", "status": "weird"}]}, 10)
+    assert st.requirements[0]["status"] == "todo"

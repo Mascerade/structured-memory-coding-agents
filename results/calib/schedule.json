@@ -1,0 +1,79 @@
+{
+ "seed": 2680,
+ "step_limit": 150,
+ "wall_time": 3600,
+ "runs": [
+  {
+   "task": "cherry",
+   "arm": "B1",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "bleach",
+   "arm": "B2",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "cherry",
+   "arm": "B2",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "cherry",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "bleach",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "plac",
+   "arm": "B1",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "cherry",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "bleach",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "plac",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "plac",
+   "arm": "B2",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "plac",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "bleach",
+   "arm": "B1",
+   "budget": "64k",
+   "rep": 1
+  }
+ ]
+}

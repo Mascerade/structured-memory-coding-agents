@@ -1,0 +1,105 @@
+task,tier,tests,spec_bytes,spec_tokens_est,test_commands,test_files,image_mb,python,arch
+aiofiles,Medium,211,49082,12270,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",97,3.11.7,amd64
+arguably,Medium,70,69806,17451,"[""pip install -e ."", ""pytest --continue-on-collection-errors test""]","[""test""]",362,3.10.11,amd64
+arxiv-mcp-server,Easy,23,29948,7487,"[""touch README.md && pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",483,3.12.4,amd64
+asteval,Medium,227,69486,17371,"[""echo \""version = '0.0.1'\"" > asteval/version.py"", ""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",440,3.11.7,amd64
+autojump,Medium,23,77830,19457,"[""python install.py"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",60,3.13.4,amd64
+autopep8,Hard,564,120965,30241,"[""pip install -e ."", ""pytest --continue-on-collection-errors test""]","[""test""]",360,3.10.11,amd64
+autorccar,Easy,13,36329,9082,"[""pip install -e ."", ""pytest --continue-on-collection-errors test""]","[""test""]",451,3.11.7,amd64
+binaryalert,Medium,77,66742,16685,"[""set AWS_DEFAULT_REGION=us-east-1"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",455,3.7.9,amd64
+bleach,Hard,448,28166,7041,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",457,3.10.11,amd64
+boltons,Hard,423,311414,77853,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",405,3.12.4,amd64
+boto,Hard,1014,273298,68324,"[""echo 'This is sample RST text.' >> README.rst"", ""pip install  -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",378,3.11.7,amd64
+box,Medium,147,55605,13901,"[""pip install -e ."", ""pytest --continue-on-collection-errors test""]","[""test""]",459,3.12.4,amd64
+cachier,Hard,180,113289,28322,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",835,3.11.14,amd64
+cerberus,Hard,249,70710,17677,"[""pip install -e ."", ""pytest --continue-on-collection-errors cerberus/tests cerberus/benchmarks/test_overall_performance_1.py cerberus/benchmarks/test_overall_performance_2.py""]","[""cerberus/tests"", ""cerberus/benchmarks/test_overall_performance_1.py"", ""cerberus/benchmarks/test_overall_performance_2.py""]",458,3.12.4,amd64
+cherry,Easy,34,43852,10963,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",691,3.7.9,amd64
+cookiecutter,Hard,381,97517,24379,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",171,3.13.4,amd64
+coverage_shield,Easy,11,42950,10737,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",535,3.12.4,amd64
+databases,Medium,154,135566,33891,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",489,3.11.4,amd64
+dbutils,Hard,140,43558,10889,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",424,3.12.4,amd64
+decouple,Easy,67,39203,9800,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",448,3.10.18,amd64
+deepdiff,Hard,970,229079,57269,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",526,3.10.11,amd64
+deslib,Hard,532,266495,66623,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",646,3.12.4,amd64
+dictdatabase,Medium,594,176709,44177,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",424,3.12.4,amd64
+docopt-ng,Medium,614,44347,11086,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",412,3.10.11,amd64
+emoji,Medium,102,74810,18702,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests"", ""utils/testutils.py""]",783,3.11.7,amd64
+fastapi-users,Hard,556,75228,18807,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",437,3.10.11,amd64
+flask-restful,Medium,362,62838,15709,"[""pip install -e ."", ""pytest --continue-on-collection-errors""]","[""tests""]",351,3.7.9,amd64
+flasky,Medium,34,58717,14679,"[""pytest --continue-on-collection-errors tests""]","[""tests""]",63,3.9.23,amd64
+freezegun,Medium,133,48118,12029,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",391,3.11.4,amd64
+frontmatter,Easy,55,44346,11086,"[""pip install -e ."", ""pytest --continue-on-collection-errors /workspace/tests""]","[""tests""]",437,3.13.5,amd64
+ftfy,Medium,336,85268,21317,"[""pip install  -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",77,3.9.23,amd64
+funcy,Medium,203,50951,12737,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",390,3.13.0,amd64
+fuzzywuzzy,Easy,71,40802,10200,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",369,3.10.11,amd64
+gitingest,Medium,133,111417,27854,"[""pip install -e ."", ""pip install gitpython"", ""pip install loguru strenum eval-type-backport"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",497,3.10.19,amd64
+google-images-download,Easy,30,21097,5274,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",552,3.10.11,amd64
+graphneuralnetwork,Easy,4,31705,7926,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",1919,3.10.11,amd64
+humanize,Medium,607,56853,14213,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests/test_filesize.py"", ""tests/test_i18n.py"", ""tests/test_lists.py"", ""tests/test_number.py"", ""tests/test_time.py""]",467,3.10.11,amd64
+icecream,Medium,40,27425,6856,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",60,3.10.18,amd64
+ipytest,Easy,74,31444,7861,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",416,3.10.11,amd64
+jinja,Hard,911,160065,40016,"[""echo 'This is sample license text.' >> LICENSE.txt"", ""echo 'This is sample README text.' >> README.md"", ""pip install  -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",237,3.10.1,amd64
+jsonlines,Easy,27,16149,4037,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",485,3.10.18,amd64
+justext,Easy,61,22930,5732,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",815,3.11.7,amd64
+markdownify,Easy,83,43767,10941,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",56,3.13.5,amd64
+markupsafe,Easy,39,16563,4140,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",359,3.10.11,amd64
+math-verify,Medium,192,47514,11878,"[""pip install -e ."", ""python -m pytest --continue-on-collection-errors -n 0 tests/test_all.py  -v -s""]","[""tests""]",511,3.10.18,amd64
+mechanicalsoup,Medium,121,49513,12378,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",432,3.10.18,amd64
+mootdx,Hard,92,153768,38442,"[""pip install -e ."", ""pip install requests"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",339,3.11.7,amd64
+more-Itertools,Hard,682,183483,45870,"[""pip install -e ."", ""pip install -r requirements/development.txt"", ""pip install pytest"", ""pytest --continue-on-collection-errors""]","[""tests/test_more.py"", ""tests/test_recipes.py""]",502,3.12.4,amd64
+paillier,Medium,234,48000,12000,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",233,3.10.18,amd64
+pandarallel,Easy,217,19173,4793,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",575,3.10.18,amd64
+parse,Easy,96,32875,8218,"[""pip install -e . & pip install -r tests/requirements.txt"", ""pytest --continue-on-collection-errors""]","[""tests""]",56,3.13.4,amd64
+pathlib2,Medium,344,52392,13098,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",424,3.11.13,amd64
+pdfplumber-stable,Hard,171,135011,33752,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",726,3.12.4,amd64
+plac,Medium,28,48603,12150,"[""pip install -e ."", ""pytest --continue-on-collection-errors doc""]","[""doc/test_ishelve.py"", ""doc/test_ishelve_more.py"", ""doc/test_pi.py"", ""doc/test_plac.py"", ""doc/test_runp.py"", ""doc/test_server.py""]",360,3.10.11,amd64
+pss,Medium,46,36785,9196,"[""pip install -e ."", ""pytest --continue-on-collection-errors test""]","[""test""]",358,3.10.11,amd64
+pyautogui,Medium,28,41870,10467,"[""pip install ."", ""xvfb-run -a pytest --continue-on-collection-errors tests""]","[""tests""]",523,3.9.23,amd64
+pyjwt,Hard,299,91075,22768,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests/test_advisory.py"", ""tests/test_algorithms.py"", ""tests/test_api_jwk.py"", ""tests/test_api_jws.py"", ""tests/test_api_jwt.py"", ""tests/test_compressed_jwt.py"", ""tests/test_exceptions.py"", ""tests/test_jwks_client.py"", ""tests/test_jwt.py"", ""tests/test_utils.py"", ""tests/utils.py"", ""tests/keys/""]",491,3.10.11,amd64
+pylama,Medium,34,58834,14708,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests/""]","[""tests""]",463,3.13.7,amd64
+pyperclip,Easy,2,42203,10550,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",387,3.10.11,amd64
+pypinyin,Hard,966,81860,20465,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",464,3.10.11,amd64
+pyquery,Medium,74,109591,27397,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",80,3.13.4,amd64
+pysondb-v2,Medium,96,38570,9642,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",403,3.10.11,amd64
+pytest-cov,Medium,184,73059,18264,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",411,3.12.4,amd64
+pytestify,Easy,122,43514,10878,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",384,3.9.23,amd64
+python-dotenv,Medium,209,31628,7907,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",502,3.12.4,amd64
+python-fsutil,Medium,153,40694,10173,"[""pip install  -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",438,3.12.4,amd64
+python-jose,Medium,458,64808,16202,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",378,3.10.11,amd64
+python-pathspec,Medium,119,47556,11889,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests/test_01_util.py"", ""tests/test_02_gitwildmatch.py"", ""tests/test_03_pathspec.py"", ""tests/test_04_gitignore.py""]",390,3.10.11,amd64
+python-patterns,Medium,68,36208,9052,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",410,3.10.11,amd64
+python-pytest-cases,Hard,1372,224975,56243,"[""pip install -e ."", ""pytest --continue-on-collection-errors""]","[""tests""]",464,3.12.4,amd64
+python-slugify,Easy,82,26851,6712,"[""pip install -e ."", ""pytest --continue-on-collection-errors test.py""]","[""test.py""]",376,3.10.11,amd64
+pythonprojecttemplate,Easy,36,27682,6920,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",454,3.10.18,amd64
+pytorch-grad-cam,Medium,178,26293,6573,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests"", ""examples""]",9393,3.10.18,amd64
+pytz,Medium,235,27296,6824,"[""pytest --continue-on-collection-errors -v""]","[""src/pytz/tests/test_docs.py"", ""src/pytz/tests/test_lazy.py"", ""src/pytz/tests/test_tzinfo.py"", ""test_zdump.py""]",433,3.10.18,amd64
+records,Easy,31,15379,3844,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",413,3.12.4,amd64
+requests-html,Easy,41,21974,5493,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",721,3.12.4,amd64
+retrying,Easy,23,30166,7541,"[""pip install -e ."", ""pytest --continue-on-collection-errors test_retrying.py""]","[""test_retrying.py""]",358,3.10.11,amd64
+rich-click,Hard,145,224426,56106,"[""pip install 'setuptools>=45'"", ""pip install click"", ""pip install --no-build-isolation -e .[dev]"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",512,3.13.5,amd64
+schedule-master,Medium,81,28474,7118,"[""pytest --continue-on-collection-errors test_schedule.py""]","[""test_schedule.py""]",236,3.12.3,amd64
+schema,Medium,118,31940,7985,"[""pip install -e ."", ""pytest --continue-on-collection-errors test_schema.py""]","[""tests""]",404,3.10.11,amd64
+six,Medium,200,45488,11372,"[""pip install -e ."", ""pytest --continue-on-collection-errors test_six.py""]","[""test_six.py""]",478,3.12.4,amd64
+sklearn,Easy,70,52980,13245,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",252,3.9.24,amd64
+sortedcontainers,Hard,296,148319,37079,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",717,3.10.11,amd64
+sqlparse,Hard,461,106363,26590,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",359,3.10.11,amd64
+stable-baselines3,Hard,798,369014,92253,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",1344,3.12.4,amd64
+stamina,Medium,129,42239,10559,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",391,3.11.7,amd64
+structlog,Hard,828,162142,40535,"[""pip install -e ."", ""pip install colorama"", ""pytest --continue-on-collection-errors tests""]","[""tests""]",55,3.13.0,amd64
+synthetic,Hard,93,107127,26781,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",264,3.13.0,amd64
+tablib,Medium,172,63828,15957,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",401,3.13.5,amd64
+tenacity,Medium,124,62284,15571,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",362,3.10.11,amd64
+tinydb,Medium,204,44542,11135,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",80,3.11.4,amd64
+tqdm,Hard,139,94972,23743,"[""echo \""__version__ = '0.0.1'\"" > tqdm/version.py"", ""SETUPTOOLS_SCM_PRETEND_VERSION_FOR_TQDM=0.0.1 pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",818,3.11.7,amd64
+trimming,Easy,10,30331,7582,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",611,3.10.18,amd64
+tsfresh,Hard,317,145900,36475,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",846,3.10.18,amd64
+typing_extensions,Medium,535,42244,10561,"[""pip install -e ."", ""pytest --continue-on-collection-errors src""]","[""src/test_typing_extensions.py"", ""test_typing_extensions.py""]",465,3.12.4,amd64
+uiautomator,Medium,101,86937,21734,"[""pip install -e ."", ""pytest --continue-on-collection-errors""]","[""test""]",415,3.12.4,amd64
+unidecode,Hard,65,39354,9838,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",402,3.10.11,amd64
+unittest-parametrize,Easy,26,35381,8845,"[""pip install -e ."", ""pytest --continue-on-collection-errors /workspace/tests""]","[""tests""]",53,3.10.18,amd64
+verifiers,Hard,171,36403,9100,"[""pip install  -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",638,3.11.14,amd64
+voluptuous,Medium,152,62360,15590,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",392,3.10.11,amd64
+wifiphisher,Hard,43,79760,19940,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",453,3.11.13,amd64
+wsgidav,Hard,36,175430,43857,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",409,3.11.4,amd64
+xlrd,Hard,84,39527,9881,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",342,3.7.9,amd64
+ydata-profiling,Hard,2182,393036,98259,"[""pip install -e ."", ""pytest --continue-on-collection-errors tests""]","[""tests""]",782,3.11.7,amd64

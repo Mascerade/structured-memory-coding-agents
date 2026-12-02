@@ -1,0 +1,223 @@
+{
+ "seed": 2680,
+ "step_limit": 150,
+ "wall_time": 3600,
+ "runs": [
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "jsonlines",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "pandarallel",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "pandarallel",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "dbutils",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "voluptuous",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "jsonlines",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "voluptuous",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "pandarallel",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 1
+  },
+  {
+   "task": "dbutils",
+   "arm": "B1",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "128k",
+   "rep": 1
+  }
+ ]
+}

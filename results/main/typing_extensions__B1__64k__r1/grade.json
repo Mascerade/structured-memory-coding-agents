@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 0,
+  "failed": 0,
+  "errors": 2,
+  "total": 535,
+  "frac": 0.0,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: typing_extensions\n  Building editable for typing_extensions (pyproject.toml): started\n  Building editable for typing_extensions (pyproject.toml): finished with status 'done'\n  Created wheel for typing_extensions: filename=typing_extensions-4.14.1-py3-none-any.whl size=1496 sha256=f36f7f95b250e3806c14cfe629a47c980f0268ced6938af4cc5f8be90e7a6482\n  Stored in directory: /tmp/pip-ephem-wheel-cache-lfd19xfk/wheels/b0/41/ab/4e04a8678980f3355548f1261923479fbf2a713a7393a7dea8\nSuccessfully built typing_extensions\nInstalling collected packages: typing_extensions\nSuccessfully installed typing_extensions-4.14.1"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors src",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-typing-extensions--b1--64k--r1 pytest --continue-on-collection-errors src`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\nconfigfile: pyproject.toml\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n________________ ERROR collecting src/test_typing_extensions.py ________________\nImportError while importing test module '/workspace/src/test_typing_extensions.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/local/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsrc/test_typing_extensions.py:32: in <module>\n    from _typed_dict_test_helper import Foo, FooGeneric, VeryAnnotated\nE   ModuleNotFoundError: No module named '_typed_dict_test_helper'\n=========================== short test summary info ============================\nERROR src/test_typing_extensions.py\n=============================== 1 error in 0.44s ===============================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "typing_extensions",
+  "grade_id": "typing-extensions--b1--64k--r1",
+  "grade_seconds": 14.6
+}

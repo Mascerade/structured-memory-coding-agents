@@ -1,0 +1,2 @@
+{"t": 1796188493.0196593, "event": "compaction", "step": 34, "policy": "truncate", "n": 1, "counted_before": 49517, "counted_after": 23176, "dropped_messages": 46, "dropped_tokens_est": 27596, "full_history_tokens_est": 51137, "seconds": 0.08, "artifact_tokens": 0}
+{"t": 1796189182.234053, "event": "compaction", "step": 64, "policy": "truncate", "n": 2, "counted_before": 48887, "counted_after": 22822, "dropped_messages": 62, "dropped_tokens_est": 27069, "full_history_tokens_est": 77765, "seconds": 0.07, "artifact_tokens": 0}

@@ -1,0 +1,9 @@
+{
+  "status": "grader_timeout",
+  "error": "grading exceeded 600s",
+  "passed": 0,
+  "frac": 0.0,
+  "task": "dbutils",
+  "grade_id": "dbutils--a--64k--r2",
+  "grade_seconds": 600.3
+}

@@ -1,0 +1,19 @@
+{
+ "cherry": 10611,
+ "plac": 11854,
+ "bleach": 7277,
+ "jsonlines": 3969,
+ "pandarallel": 4652,
+ "coverage_shield": 9618,
+ "fuzzywuzzy": 10290,
+ "decouple": 9716,
+ "python-slugify": 7054,
+ "ipytest": 7528,
+ "sklearn": 13230,
+ "voluptuous": 16047,
+ "typing_extensions": 10552,
+ "funcy": 12657,
+ "tinydb": 12120,
+ "dbutils": 9840,
+ "xlrd": 10265
+}

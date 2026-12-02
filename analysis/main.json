@@ -1,0 +1,1322 @@
+{
+ "tasks": [
+  "coverage_shield",
+  "dbutils",
+  "decouple",
+  "funcy",
+  "fuzzywuzzy",
+  "ipytest",
+  "jsonlines",
+  "pandarallel",
+  "python-slugify",
+  "sklearn",
+  "tinydb",
+  "typing_extensions",
+  "voluptuous",
+  "xlrd"
+ ],
+ "arms": [
+  "B1",
+  "B2",
+  "A",
+  "T"
+ ],
+ "per_task": {
+  "coverage_shield": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.8181818181818182,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 42.666666666666664,
+    "compactions": 0.0,
+    "reached_trigger": 0.3333333333333333,
+    "max_counted_input": 39561.666666666664,
+    "max_full_history_est": 39844.666666666664,
+    "input_tokens": 1016935.0,
+    "output_tokens": 21629.666666666668,
+    "wall_min": 18.481111111111108,
+    "exit": [
+     "ContextExhausted",
+     "Submitted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.8787878787878789,
+    "frac_sd": 0.08570991287109665,
+    "full_pass": 0.3333333333333333,
+    "install_ok": 0.6666666666666666,
+    "steps": 45.333333333333336,
+    "compactions": 0.3333333333333333,
+    "reached_trigger": 0.3333333333333333,
+    "max_counted_input": 39638.666666666664,
+    "max_full_history_est": 46160.0,
+    "input_tokens": 1156648.6666666667,
+    "output_tokens": 26037.666666666668,
+    "wall_min": 16.060555555555556,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.9393939393939394,
+    "frac_sd": 0.08570991287109665,
+    "full_pass": 0.6666666666666666,
+    "install_ok": 0.3333333333333333,
+    "steps": 54.666666666666664,
+    "compactions": 0.3333333333333333,
+    "reached_trigger": 0.3333333333333333,
+    "max_counted_input": 36796.0,
+    "max_full_history_est": 39902.0,
+    "input_tokens": 1361628.0,
+    "output_tokens": 20524.333333333332,
+    "wall_min": 11.968333333333334,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.9393939393939394,
+    "frac_sd": 0.08570991287109665,
+    "full_pass": 0.6666666666666666,
+    "install_ok": 0.0,
+    "steps": 59.0,
+    "compactions": 0.0,
+    "reached_trigger": 0.0,
+    "max_counted_input": 39498.0,
+    "max_full_history_est": 39248.0,
+    "input_tokens": 1592569.6666666667,
+    "output_tokens": 20911.666666666668,
+    "wall_min": 15.175555555555555,
+    "exit": [
+     "Submitted"
+    ]
+   }
+  },
+  "dbutils": {
+   "tier": "Hard",
+   "B1": {
+    "n": 3,
+    "frac": 0.049999999999999996,
+    "frac_sd": 0.03547539148988414,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 28.333333333333332,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 46970.666666666664,
+    "max_full_history_est": 48697.0,
+    "input_tokens": 820276.3333333334,
+    "output_tokens": 35670.666666666664,
+    "wall_min": 21.19388888888889,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.021428571428571425,
+    "frac_sd": 0.03030457633656632,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 91.66666666666667,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47808.666666666664,
+    "max_full_history_est": 127237.66666666667,
+    "input_tokens": 2881491.6666666665,
+    "output_tokens": 83913.66666666667,
+    "wall_min": 50.08277777777778,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 0.0,
+    "steps": 81.0,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47463.0,
+    "max_full_history_est": 114805.0,
+    "input_tokens": 2702558.6666666665,
+    "output_tokens": 83354.66666666667,
+    "wall_min": 56.55499999999999,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.05238095238095238,
+    "frac_sd": 0.03883215816738117,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 90.66666666666667,
+    "compactions": 4.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47461.0,
+    "max_full_history_est": 156729.66666666666,
+    "input_tokens": 3128211.6666666665,
+    "output_tokens": 113988.66666666667,
+    "wall_min": 57.52,
+    "exit": [
+     "Submitted"
+    ]
+   }
+  },
+  "decouple": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.9850746268656717,
+    "frac_sd": 0.012186516133249631,
+    "full_pass": 0.3333333333333333,
+    "install_ok": 1.0,
+    "steps": 40.333333333333336,
+    "compactions": 0.0,
+    "reached_trigger": 0.3333333333333333,
+    "max_counted_input": 42511.0,
+    "max_full_history_est": 43022.333333333336,
+    "input_tokens": 1022850.6666666666,
+    "output_tokens": 25444.333333333332,
+    "wall_min": 13.331666666666667,
+    "exit": [
+     "ContextExhausted",
+     "Submitted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.9950248756218905,
+    "frac_sd": 0.007035888370015418,
+    "full_pass": 0.6666666666666666,
+    "install_ok": 1.0,
+    "steps": 61.666666666666664,
+    "compactions": 1.0,
+    "reached_trigger": 0.6666666666666666,
+    "max_counted_input": 46665.0,
+    "max_full_history_est": 62935.666666666664,
+    "input_tokens": 1825209.3333333333,
+    "output_tokens": 38859.0,
+    "wall_min": 21.54,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.9850746268656717,
+    "frac_sd": 0.021107665110046202,
+    "full_pass": 0.6666666666666666,
+    "install_ok": 1.0,
+    "steps": 68.33333333333333,
+    "compactions": 0.6666666666666666,
+    "reached_trigger": 0.6666666666666666,
+    "max_counted_input": 45492.0,
+    "max_full_history_est": 60734.666666666664,
+    "input_tokens": 1946354.6666666667,
+    "output_tokens": 32354.0,
+    "wall_min": 18.24777777777778,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.9950248756218905,
+    "frac_sd": 0.007035888370015418,
+    "full_pass": 0.6666666666666666,
+    "install_ok": 1.0,
+    "steps": 54.333333333333336,
+    "compactions": 1.0,
+    "reached_trigger": 0.6666666666666666,
+    "max_counted_input": 46567.333333333336,
+    "max_full_history_est": 61479.0,
+    "input_tokens": 1642007.6666666667,
+    "output_tokens": 36384.0,
+    "wall_min": 20.192777777777778,
+    "exit": [
+     "Submitted"
+    ]
+   }
+  },
+  "funcy": {
+   "tier": "Medium",
+   "B1": {
+    "n": 3,
+    "frac": 0.07881773399014778,
+    "frac_sd": 0.05702382710734101,
+    "full_pass": 0.0,
+    "install_ok": 0.3333333333333333,
+    "steps": 35.0,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47611.0,
+    "max_full_history_est": 49563.666666666664,
+    "input_tokens": 1069953.3333333333,
+    "output_tokens": 33545.333333333336,
+    "wall_min": 15.905555555555557,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.1395730706075534,
+    "frac_sd": 0.006143936595687922,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 143.66666666666666,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47885.666666666664,
+    "max_full_history_est": 159534.33333333334,
+    "input_tokens": 4859878.0,
+    "output_tokens": 112472.66666666667,
+    "wall_min": 57.26944444444444,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.10180623973727422,
+    "frac_sd": 0.03649607679949567,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 115.66666666666667,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47436.333333333336,
+    "max_full_history_est": 122238.33333333333,
+    "input_tokens": 3948891.3333333335,
+    "output_tokens": 92214.33333333333,
+    "wall_min": 46.25722222222222,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.07389162561576355,
+    "frac_sd": 0.05228795838453418,
+    "full_pass": 0.0,
+    "install_ok": 0.0,
+    "steps": 90.33333333333333,
+    "compactions": 3.6666666666666665,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47914.666666666664,
+    "max_full_history_est": 123209.33333333333,
+    "input_tokens": 3198813.0,
+    "output_tokens": 92311.0,
+    "wall_min": 49.65555555555556,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   }
+  },
+  "fuzzywuzzy": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.7136150234741784,
+    "frac_sd": 0.05672791536898858,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 33.333333333333336,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 45766.333333333336,
+    "max_full_history_est": 46702.666666666664,
+    "input_tokens": 896314.6666666666,
+    "output_tokens": 32476.0,
+    "wall_min": 15.683333333333334,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.6901408450704225,
+    "frac_sd": 0.17963499032590605,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 101.66666666666667,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47895.666666666664,
+    "max_full_history_est": 111125.33333333333,
+    "input_tokens": 3235103.6666666665,
+    "output_tokens": 79869.66666666667,
+    "wall_min": 40.11166666666667,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.7699530516431925,
+    "frac_sd": 0.028940910812060926,
+    "full_pass": 0.0,
+    "install_ok": 0.3333333333333333,
+    "steps": 94.33333333333333,
+    "compactions": 3.6666666666666665,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47754.666666666664,
+    "max_full_history_est": 130455.33333333333,
+    "input_tokens": 3164552.3333333335,
+    "output_tokens": 98984.33333333333,
+    "wall_min": 48.42944444444444,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.6244131455399061,
+    "frac_sd": 0.1261505055637972,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 100.0,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47515.666666666664,
+    "max_full_history_est": 125459.33333333333,
+    "input_tokens": 3346765.0,
+    "output_tokens": 85541.0,
+    "wall_min": 42.91222222222222,
+    "exit": [
+     "Submitted"
+    ]
+   }
+  },
+  "ipytest": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.5900900900900901,
+    "frac_sd": 0.03185165681020483,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 35.0,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 46917.333333333336,
+    "max_full_history_est": 49103.333333333336,
+    "input_tokens": 925376.6666666666,
+    "output_tokens": 35505.0,
+    "wall_min": 16.81222222222222,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.481981981981982,
+    "frac_sd": 0.09889413693738805,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 142.0,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47691.666666666664,
+    "max_full_history_est": 173839.66666666666,
+    "input_tokens": 4631611.333333333,
+    "output_tokens": 115705.0,
+    "wall_min": 56.48166666666667,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.5900900900900901,
+    "frac_sd": 0.07827994232875118,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 82.0,
+    "compactions": 2.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47799.333333333336,
+    "max_full_history_est": 94676.66666666667,
+    "input_tokens": 2433825.0,
+    "output_tokens": 63230.666666666664,
+    "wall_min": 36.587222222222216,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.6621621621621622,
+    "frac_sd": 0.029192525668503902,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 141.66666666666666,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47762.0,
+    "max_full_history_est": 140026.0,
+    "input_tokens": 4627556.333333333,
+    "output_tokens": 94222.0,
+    "wall_min": 54.272222222222226,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   }
+  },
+  "jsonlines": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.43209876543209874,
+    "frac_sd": 0.017459426695964137,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 30.333333333333332,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 46159.666666666664,
+    "max_full_history_est": 47369.666666666664,
+    "input_tokens": 736568.3333333334,
+    "output_tokens": 40201.0,
+    "wall_min": 19.14888888888889,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.7654320987654321,
+    "frac_sd": 0.06295085819250353,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 117.0,
+    "compactions": 3.6666666666666665,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47481.0,
+    "max_full_history_est": 142153.66666666666,
+    "input_tokens": 3585122.3333333335,
+    "output_tokens": 107814.0,
+    "wall_min": 52.24055555555555,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.7407407407407408,
+    "frac_sd": 0.05237828008789238,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 126.66666666666667,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47761.0,
+    "max_full_history_est": 130275.33333333333,
+    "input_tokens": 3798127.6666666665,
+    "output_tokens": 104851.33333333333,
+    "wall_min": 52.88777777777777,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.7530864197530863,
+    "frac_sd": 0.06295085819250353,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 97.33333333333333,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47585.333333333336,
+    "max_full_history_est": 139588.66666666666,
+    "input_tokens": 2846146.6666666665,
+    "output_tokens": 119754.0,
+    "wall_min": 56.94555555555556,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   }
+  },
+  "pandarallel": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.24423963133640555,
+    "frac_sd": 0.16179425336355863,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 40.333333333333336,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47049.0,
+    "max_full_history_est": 48697.0,
+    "input_tokens": 979433.6666666666,
+    "output_tokens": 41794.666666666664,
+    "wall_min": 22.087222222222223,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.6927803379416283,
+    "frac_sd": 0.13573408316051933,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 138.0,
+    "compactions": 4.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47923.666666666664,
+    "max_full_history_est": 152942.66666666666,
+    "input_tokens": 4367313.666666667,
+    "output_tokens": 105872.0,
+    "wall_min": 54.48166666666667,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.5668202764976958,
+    "frac_sd": 0.15440653607531876,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 134.66666666666666,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47636.333333333336,
+    "max_full_history_est": 143746.66666666666,
+    "input_tokens": 3977309.3333333335,
+    "output_tokens": 88909.33333333333,
+    "wall_min": 47.33444444444445,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.5069124423963133,
+    "frac_sd": 0.056439855824497176,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 141.66666666666666,
+    "compactions": 4.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47664.0,
+    "max_full_history_est": 152340.33333333334,
+    "input_tokens": 4404004.0,
+    "output_tokens": 110624.33333333333,
+    "wall_min": 58.779999999999994,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   }
+  },
+  "python-slugify": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.6422764227642276,
+    "frac_sd": 0.02505859350800399,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 46.666666666666664,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 46978.666666666664,
+    "max_full_history_est": 47242.666666666664,
+    "input_tokens": 1150389.0,
+    "output_tokens": 37905.666666666664,
+    "wall_min": 19.013333333333332,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.23170731707317072,
+    "frac_sd": 0.32768363030596104,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 138.0,
+    "compactions": 3.6666666666666665,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47789.666666666664,
+    "max_full_history_est": 136828.0,
+    "input_tokens": 4285974.0,
+    "output_tokens": 110794.0,
+    "wall_min": 56.647222222222226,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.7479674796747968,
+    "frac_sd": 0.04145544319994138,
+    "full_pass": 0.0,
+    "install_ok": 0.0,
+    "steps": 114.33333333333333,
+    "compactions": 2.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47694.333333333336,
+    "max_full_history_est": 100460.33333333333,
+    "input_tokens": 3322954.3333333335,
+    "output_tokens": 75793.0,
+    "wall_min": 43.11555555555556,
+    "exit": [
+     "Submitted"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.48373983739837395,
+    "frac_sd": 0.34296032711373087,
+    "full_pass": 0.0,
+    "install_ok": 0.6666666666666666,
+    "steps": 120.0,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47643.0,
+    "max_full_history_est": 124819.0,
+    "input_tokens": 3677936.3333333335,
+    "output_tokens": 98374.33333333333,
+    "wall_min": 47.77444444444445,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   }
+  },
+  "sklearn": {
+   "tier": "Easy",
+   "B1": {
+    "n": 3,
+    "frac": 0.5,
+    "frac_sd": 0.020203050891044197,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 25.333333333333332,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 44724.333333333336,
+    "max_full_history_est": 45553.666666666664,
+    "input_tokens": 723887.0,
+    "output_tokens": 31102.333333333332,
+    "wall_min": 14.908333333333333,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.5619047619047619,
+    "frac_sd": 0.06424160744396211,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 111.66666666666667,
+    "compactions": 4.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47864.666666666664,
+    "max_full_history_est": 137808.0,
+    "input_tokens": 3735213.3333333335,
+    "output_tokens": 85468.66666666667,
+    "wall_min": 45.15777777777778,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.6190476190476191,
+    "frac_sd": 0.0374952755905324,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 143.0,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47913.0,
+    "max_full_history_est": 153039.66666666666,
+    "input_tokens": 5154051.666666667,
+    "output_tokens": 102351.0,
+    "wall_min": 52.88666666666667,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.6952380952380953,
+    "frac_sd": 0.0642416074439621,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 132.66666666666666,
+    "compactions": 4.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47732.666666666664,
+    "max_full_history_est": 142755.66666666666,
+    "input_tokens": 4782871.0,
+    "output_tokens": 93920.33333333333,
+    "wall_min": 45.542777777777786,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   }
+  },
+  "tinydb": {
+   "tier": "Medium",
+   "B1": {
+    "n": 3,
+    "frac": 0.33660130718954245,
+    "frac_sd": 0.07576485698934399,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 33.333333333333336,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 45246.0,
+    "max_full_history_est": 46318.666666666664,
+    "input_tokens": 1049163.0,
+    "output_tokens": 33273.0,
+    "wall_min": 15.509444444444444,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.3447712418300654,
+    "frac_sd": 0.1895283970424709,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 121.33333333333333,
+    "compactions": 4.333333333333333,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47911.666666666664,
+    "max_full_history_est": 151250.33333333334,
+    "input_tokens": 4025400.0,
+    "output_tokens": 115737.33333333333,
+    "wall_min": 57.465,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.5245098039215687,
+    "frac_sd": 0.22995717524742842,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 124.66666666666667,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47679.666666666664,
+    "max_full_history_est": 160828.66666666666,
+    "input_tokens": 4293504.666666667,
+    "output_tokens": 117139.0,
+    "wall_min": 58.291111111111114,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.5294117647058824,
+    "frac_sd": 0.15203982763991003,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 146.33333333333334,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47789.333333333336,
+    "max_full_history_est": 153415.0,
+    "input_tokens": 5152439.666666667,
+    "output_tokens": 106037.66666666667,
+    "wall_min": 56.19500000000001,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   }
+  },
+  "typing_extensions": {
+   "tier": "Medium",
+   "B1": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 22.333333333333332,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 45807.666666666664,
+    "max_full_history_est": 48029.0,
+    "input_tokens": 690471.6666666666,
+    "output_tokens": 36090.0,
+    "wall_min": 17.56888888888889,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 131.0,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47873.333333333336,
+    "max_full_history_est": 128441.0,
+    "input_tokens": 4453731.666666667,
+    "output_tokens": 92128.66666666667,
+    "wall_min": 40.485,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 150.0,
+    "compactions": 3.3333333333333335,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47776.0,
+    "max_full_history_est": 124924.0,
+    "input_tokens": 5158777.0,
+    "output_tokens": 93250.33333333333,
+    "wall_min": 48.59888888888888,
+    "exit": [
+     "LimitsExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 143.66666666666666,
+    "compactions": 3.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47492.0,
+    "max_full_history_est": 118203.33333333333,
+    "input_tokens": 4926692.333333333,
+    "output_tokens": 92696.33333333333,
+    "wall_min": 50.105,
+    "exit": [
+     "LimitsExceeded",
+     "Submitted"
+    ]
+   }
+  },
+  "voluptuous": {
+   "tier": "Medium",
+   "B1": {
+    "n": 3,
+    "frac": 0.0,
+    "frac_sd": 0.0,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 15.666666666666666,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 44471.333333333336,
+    "max_full_history_est": 46118.666666666664,
+    "input_tokens": 490282.0,
+    "output_tokens": 33498.666666666664,
+    "wall_min": 14.699444444444445,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.2149122807017544,
+    "frac_sd": 0.011182060336826283,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 150.0,
+    "compactions": 4.333333333333333,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47832.333333333336,
+    "max_full_history_est": 154078.33333333334,
+    "input_tokens": 5123167.333333333,
+    "output_tokens": 103018.33333333333,
+    "wall_min": 53.666111111111114,
+    "exit": [
+     "LimitsExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.1425438596491228,
+    "frac_sd": 0.10168441332780377,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 150.0,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47899.666666666664,
+    "max_full_history_est": 144569.0,
+    "input_tokens": 5905324.666666667,
+    "output_tokens": 100453.66666666667,
+    "wall_min": 55.071666666666665,
+    "exit": [
+     "LimitsExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.22587719298245615,
+    "frac_sd": 0.03885974812866086,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 133.33333333333334,
+    "compactions": 4.333333333333333,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47718.333333333336,
+    "max_full_history_est": 138563.33333333334,
+    "input_tokens": 5080659.666666667,
+    "output_tokens": 103864.66666666667,
+    "wall_min": 45.24722222222223,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   }
+  },
+  "xlrd": {
+   "tier": "Hard",
+   "B1": {
+    "n": 3,
+    "frac": 0.031746031746031744,
+    "frac_sd": 0.02446196032924197,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 14.666666666666666,
+    "compactions": 0.0,
+    "reached_trigger": 1.0,
+    "max_counted_input": 46392.666666666664,
+    "max_full_history_est": 48309.0,
+    "input_tokens": 382831.0,
+    "output_tokens": 37328.666666666664,
+    "wall_min": 16.05611111111111,
+    "exit": [
+     "ContextExhausted"
+    ]
+   },
+   "B2": {
+    "n": 3,
+    "frac": 0.059523809523809514,
+    "frac_sd": 0.009720197391996739,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 120.33333333333333,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47799.666666666664,
+    "max_full_history_est": 170467.66666666666,
+    "input_tokens": 3935515.3333333335,
+    "output_tokens": 107246.33333333333,
+    "wall_min": 53.208333333333336,
+    "exit": [
+     "Submitted",
+     "TimeExceeded"
+    ]
+   },
+   "A": {
+    "n": 3,
+    "frac": 0.13095238095238096,
+    "frac_sd": 0.051434449987363975,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 107.33333333333333,
+    "compactions": 4.666666666666667,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47633.666666666664,
+    "max_full_history_est": 160383.33333333334,
+    "input_tokens": 3816510.6666666665,
+    "output_tokens": 121412.0,
+    "wall_min": 60.74055555555555,
+    "exit": [
+     "TimeExceeded"
+    ]
+   },
+   "T": {
+    "n": 3,
+    "frac": 0.07539682539682539,
+    "frac_sd": 0.05859056769933889,
+    "full_pass": 0.0,
+    "install_ok": 1.0,
+    "steps": 102.0,
+    "compactions": 5.333333333333333,
+    "reached_trigger": 1.0,
+    "max_counted_input": 47742.0,
+    "max_full_history_est": 172204.66666666666,
+    "input_tokens": 3710264.0,
+    "output_tokens": 135517.66666666666,
+    "wall_min": 62.00055555555556,
+    "exit": [
+     "LimitsExceeded",
+     "TimeExceeded"
+    ]
+   }
+  }
+ },
+ "overall": {
+  "B1": {
+   "tasks": 14,
+   "mean_frac": 0.38733867507644376,
+   "full_pass_runs": 1,
+   "runs": 42,
+   "mean_input_tokens": 853909.4523809524,
+   "mean_output_tokens": 33961.78571428572,
+   "mean_wall_min": 17.171388888888888,
+   "trigger_rate": 0.9047619047619048
+  },
+  "B2": {
+   "tasks": 14,
+   "mean_frac": 0.4341406479456372,
+   "full_pass_runs": 3,
+   "runs": 42,
+   "mean_input_tokens": 3721527.1666666665,
+   "mean_output_tokens": 91781.21428571429,
+   "mean_wall_min": 46.7784126984127,
+   "trigger_rate": 0.9285714285714286
+  },
+  "A": {
+   "tasks": 14,
+   "mean_frac": 0.48992143630100665,
+   "full_pass_runs": 4,
+   "runs": 42,
+   "mean_input_tokens": 3641740.714285714,
+   "mean_output_tokens": 85344.42857142857,
+   "mean_wall_min": 45.49797619047619,
+   "trigger_rate": 0.9285714285714286
+  },
+  "T": {
+   "tasks": 14,
+   "mean_frac": 0.47263780561326046,
+   "full_pass_runs": 4,
+   "runs": 42,
+   "mean_input_tokens": 3722638.3571428573,
+   "mean_output_tokens": 93153.40476190476,
+   "mean_wall_min": 47.30849206349207,
+   "trigger_rate": 0.9047619047619048
+  }
+ },
+ "pairs": {
+  "T-B1": {
+   "tasks": 14,
+   "mean": 0.08529913053681677,
+   "ci95": [
+    0.015174460894933916,
+    0.1563332026697523
+   ],
+   "wins": 10,
+   "losses": 3,
+   "ties": 1
+  },
+  "T-B2": {
+   "tasks": 14,
+   "mean": 0.03849715766762328,
+   "ci95": [
+    -0.021296867445051212,
+    0.096984827442971
+   ],
+   "wins": 8,
+   "losses": 4,
+   "ties": 2
+  },
+  "T-A": {
+   "tasks": 14,
+   "mean": -0.017283630687746143,
+   "ci95": [
+    -0.06776205260578591,
+    0.024640815906632578
+   ],
+   "wins": 7,
+   "losses": 5,
+   "ties": 2
+  },
+  "A-B1": {
+   "tasks": 14,
+   "mean": 0.1025827612245629,
+   "ci95": [
+    0.05028044575873346,
+    0.16250299512787167
+   ],
+   "wins": 10,
+   "losses": 1,
+   "ties": 3
+  },
+  "B2-B1": {
+   "tasks": 14,
+   "mean": 0.04680197286919348,
+   "ci95": [
+    -0.05516077626855838,
+    0.1485809683456103
+   ],
+   "wins": 9,
+   "losses": 4,
+   "ties": 1
+  }
+ },
+ "pressure": {
+  "T-B1:high": {
+   "tasks": [
+    "xlrd",
+    "voluptuous",
+    "typing_extensions",
+    "sklearn",
+    "dbutils",
+    "jsonlines",
+    "fuzzywuzzy"
+   ],
+   "mean": 0.09984754437700183,
+   "ci95": [
+    0.0002746218329190043,
+    0.20315935340997998
+   ]
+  },
+  "T-B1:low": {
+   "tasks": [
+    "tinydb",
+    "funcy",
+    "ipytest",
+    "pandarallel",
+    "python-slugify",
+    "decouple",
+    "coverage_shield"
+   ],
+   "mean": 0.07075071669663169,
+   "ci95": [
+    -0.026815335958673674,
+    0.16619157547613664
+   ]
+  },
+  "T-A:high": {
+   "tasks": [
+    "xlrd",
+    "voluptuous",
+    "typing_extensions",
+    "sklearn",
+    "dbutils",
+    "jsonlines",
+    "fuzzywuzzy"
+   ],
+   "mean": 0.003307854179752221,
+   "ci95": [
+    -0.05664232307424798,
+    0.053628117913832214
+   ]
+  },
+  "T-A:low": {
+   "tasks": [
+    "tinydb",
+    "funcy",
+    "ipytest",
+    "pandarallel",
+    "python-slugify",
+    "decouple",
+    "coverage_shield"
+   ],
+   "mean": -0.03787511555524451,
+   "ci95": [
+    -0.11979455804515303,
+    0.023030048985592497
+   ]
+  },
+  "T-B2:high": {
+   "tasks": [
+    "xlrd",
+    "voluptuous",
+    "typing_extensions",
+    "sklearn",
+    "dbutils",
+    "jsonlines",
+    "fuzzywuzzy"
+   ],
+   "mean": 0.016150037699509987,
+   "ci95": [
+    -0.021676924071113757,
+    0.061480752144912575
+   ]
+  },
+  "T-B2:low": {
+   "tasks": [
+    "tinydb",
+    "funcy",
+    "ipytest",
+    "pandarallel",
+    "python-slugify",
+    "decouple",
+    "coverage_shield"
+   ],
+   "mean": 0.06084427763573658,
+   "ci95": [
+    -0.046131214413432785,
+    0.1666163499018592
+   ]
+  },
+  "median_b1_steps_to_trigger": 33.333333333333336,
+  "b1_steps_to_trigger": {
+   "coverage_shield": 117.66666666666667,
+   "dbutils": 28.333333333333332,
+   "decouple": 115.33333333333333,
+   "funcy": 35.0,
+   "fuzzywuzzy": 33.333333333333336,
+   "ipytest": 35.0,
+   "jsonlines": 30.333333333333332,
+   "pandarallel": 40.333333333333336,
+   "python-slugify": 46.666666666666664,
+   "sklearn": 25.333333333333332,
+   "tinydb": 33.333333333333336,
+   "typing_extensions": 22.333333333333332,
+   "voluptuous": 15.666666666666666,
+   "xlrd": 14.666666666666666
+  }
+ },
+ "n_runs": 168
+}
