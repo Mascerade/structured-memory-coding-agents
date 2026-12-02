@@ -1,7 +1,7 @@
-% CS2680 final project poster, 24 x 36 in portrait.
-% Build: cd poster && latexmk -pdf poster.tex      (figures from ../figs/, made by analysis/figs.py)
-\documentclass[18pt, portrait, margin=0mm, innermargin=12mm, blockverticalspace=5mm, colspace=12mm, subcolspace=6mm]{tikzposter}
-\geometry{paperwidth=24in, paperheight=36in}
+% CS2680 final project poster, 36 x 24 in landscape.
+% Build: cd poster && latexmk -pdf poster.tex      (figures from ../figs_poster/, made by analysis/figs.py)
+\documentclass[18pt, margin=0mm, innermargin=12mm, blockverticalspace=5mm, colspace=12mm, subcolspace=6mm]{tikzposter}
+\geometry{paperwidth=36in, paperheight=24in}
 \makeatletter
 \setlength{\TP@visibletextwidth}{\textwidth-2\TP@innermargin}
 \setlength{\TP@visibletextheight}{\textheight-2\TP@innermargin}
@@ -30,7 +30,7 @@
 }
 \usecolorstyle{fp}
 \usetitlestyle{Filled}
-\useblockstyle{Minimal}
+\useblockstyle[titleinnersep=5mm, bodyinnersep=6mm]{Minimal}
 \setlist{leftmargin=1.1em, itemsep=0.25em, topsep=0.2em}
 \newcommand{\hl}[1]{{\color{crimson}\bfseries #1}}
 
@@ -40,10 +40,11 @@
 \institute{}
 
 \begin{document}
-\maketitle[width=0.98\linewidth, linewidth=0pt, titletotopverticalspace=0mm, titletoblockverticalspace=6mm, innersep=10mm]
+\maketitle[width=0.98\linewidth, linewidth=0pt, titletotopverticalspace=0mm, titletoblockverticalspace=6mm, innersep=6mm]
 
 \begin{columns}
-\column{0.5}
+% ---- left: question and method ------------------------------------------------------------
+\column{0.33}
 \block{The question}{
 Building a whole repository from a spec overflows any context window, so something must be dropped.
 \textbf{Under a 64k-token budget per call, does an explicit project state beat truncating or summarizing
@@ -64,26 +65,25 @@ A  & extra call: \emph{generic summary} + newest 12k\\
 \textbf{Project state (T):} spec requirements with status + evidence, decisions, open work (model); files, last pytest result (harness).\\
 \small e.g.\ ``R16 [todo] write cache with zlib --- Bug: zlib.compress has no compresslevel''
 }
-\vspace{0.3em}\textbf{Setup:} Qwen3.6-35B-A3B (NVFP4) self-served on one RTX PRO 4500; 14 held-out tasks (8 Easy / 4 Medium / 2 Hard) after a grader check; no network; 14 $\times$ 4 $\times$ 3 = 168 runs, shuffled, 150 steps / 60 min, pre-registered.
 }
 
 \block{The mechanism at work}{
-\centering\includegraphics[width=0.9\linewidth]{\figdir/context_trace.pdf}
+\centering\includegraphics[width=0.85\linewidth]{\figdir/context_trace.pdf}
 }
 
-\block{Where it should help most}{
-\centering\includegraphics[width=0.7\linewidth]{\figdir/pressure.pdf}\\[0.2em]
-\raggedright\small Tasks split by how fast B1 filled its context (pre-registered): T$-$B1 is +10.0 vs +7.1 pp, but the
-CIs overlap. Cost: A and T use the same tokens per run ($\approx$3.7M in), but T's compaction call takes 40 s vs 23 s.
-}
-
-
-\column{0.5}
+% ---- middle: results -------------------------------------------------------------------------
+\column{0.35}
 \block{Results}{
 \centering\includegraphics[width=0.96\linewidth]{\figdir/paired_diffs.pdf}\\[0.2em]
 \raggedright \textbf{Compacting beats stopping; structure doesn't beat a summary.} Over 168 runs: B1 38.7\% · B2 43.4\% · A \textbf{49.0\%} · \textcolor{crimson}{T 47.3\%} of tests passed. T beats B1 by \textbf{+8.5 pp [+1.5, +15.6]} but is level with A (\textbf{$-$1.7 pp [$-$6.8, +2.5]}).
 }
 
+\block{Per task}{
+\centering\includegraphics[width=0.9\linewidth]{\figdir/pass_by_task.pdf}
+}
+
+% ---- right: takeaways and analysis -------------------------------------------------------------
+\column{0.32}
 \block{Takeaways}{
 \begin{itemize}
 \item \textbf{Keep going past the budget:} summarizing (A) or a state (T) adds 8--10 pp over stopping.
@@ -92,11 +92,17 @@ CIs overlap. Cost: A and T use the same tokens per run ($\approx$3.7M in), but T
 \item \textbf{128k boundary (6 tasks):} T$-$B1 shrinks from +14.3 to +10.7 pp as predicted, but the change ($-$3.6 pp) has a CI spanning 0.
 \item Limits: one model, one scaffold, 14 tasks; half the runs end at a step/time cap.
 \end{itemize}
-\small Code, raw results, figures: github.com/Mascerade/structured-memory-coding-agents
 }
 
-\block{Per task}{
-\centering\includegraphics[width=0.95\linewidth]{\figdir/pass_by_task.pdf}
+\block{Where it should help most}{
+\centering\includegraphics[width=0.66\linewidth]{\figdir/pressure.pdf}\\[0.2em]
+\raggedright\small Tasks split by how fast B1 filled its context (pre-registered): T$-$B1 is +10.0 vs +7.1 pp, but the
+CIs overlap. Cost: A and T use the same tokens per run ($\approx$3.7M in), but T's compaction call takes 40 s vs 23 s.
+}
+
+\block{Setup}{\raggedright
+Qwen3.6-35B-A3B (NVFP4) self-served on one RTX PRO 4500; 14 held-out tasks (8 Easy / 4 Medium / 2 Hard) after a grader check; no network; 14 $\times$ 4 $\times$ 3 = 168 runs, shuffled, 150 steps / 60 min, pre-registered.\\[0.2em]
+\small Code, raw results, figures: github.com/Mascerade/structured-memory-coding-agents
 }
 
 \end{columns}
