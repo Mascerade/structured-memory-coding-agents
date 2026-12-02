@@ -12,6 +12,7 @@ mkdir -p "$DEST"
 rsync -a --delete \
   --exclude '.venv/' --exclude 'third_party/' --exclude '__pycache__/' --exclude '.DS_Store' \
   --exclude 'project-info/' --exclude 'blog/' --exclude 'figs_calib/' --exclude 'docs/STATUS.md' --exclude 'docs/PLAN.md' --exclude 'docs/AI_USE_NOTES.md' \
+  --exclude 'research_notes/' --exclude 'reports/' \
   --exclude 'poster/*.aux' --exclude 'poster/*.log' --exclude 'poster/*.fls' --exclude 'poster/*.fdb_latexmk' \
   --exclude 'poster/*.out' --exclude 'results/**/traj.json' --exclude 'results/**/run.log' \
   --exclude 'results/**/workspace.tar.gz' --exclude 'results/*.out' --exclude 'results/smoke/*.log' \

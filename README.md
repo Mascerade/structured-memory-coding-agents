@@ -3,7 +3,8 @@
 CS2680 final project (research track, agent-side). Does a persistent, structured **project state**
 (requirements with status, decisions, open work, plus harness-measured files and test results) help a
 coding agent build a whole repository from a natural-language spec under a fixed per-call context
-budget, compared with the unmodified harness, NL2Repo's truncation policy, and a generic summary?
+budget, compared with the unmodified harness, OpenHands-style conversation-window truncation, and a
+generic summary?
 
 - Benchmark: [NL2Repo-Bench](https://github.com/multimodal-art-projection/NL2RepoBench) @ `781a1da`,
   official grader unchanged.
@@ -27,7 +28,9 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
 
 - **T − B1 = +8.5 pp [+1.5, +15.6]**: keeping a project state beats stopping at the budget (primary hypothesis, supported).
 - **T − A = −1.7 pp [−6.8, +2.5]**: the structured state did not beat a generic free-text summary (mechanism hypothesis, not supported).
-- **T − B2 = +3.8 pp [−2.1, +9.7]**: ahead of NL2Repo's truncation policy on average, inconclusive.
+- **T − B2 = +3.8 pp [−2.1, +9.7]**: ahead of conversation-window truncation on average, inconclusive.
+  (B2 is not NL2Repo's own policy: NL2Repo's released config, OpenHands 0.56 with `condenser = "noop"` and
+  `enable_history_truncation = true`, appears not to truncate at all in that version; see `docs/PREREG.md`.)
 - **128k boundary** (B1 vs T, 6 tasks): T − B1 = +14.3 pp at 64k vs +10.7 pp at 128k, change −3.6 pp
   [−12.1, +1.9] (`docs/results_boundary.md`; ran 8 concurrent instead of 16, see `docs/DEVIATIONS.md`).
 

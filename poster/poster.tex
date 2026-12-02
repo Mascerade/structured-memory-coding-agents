@@ -56,7 +56,7 @@ mini-swe-agent; same prompt (incl.\ the full spec), model, tools, limits; identi
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}>{\bfseries}l >{\raggedright\arraybackslash}p{0.86\linewidth}@{}}
 B1 & unmodified: the run ends (a 64k model is full)\\
-B2 & truncate oldest turns to 24k (NL2Repo policy)\\
+B2 & drop oldest turns to 24k (OpenHands-style)\\
 A  & extra call: \emph{generic summary} + newest 12k\\
 \textcolor{crimson}{T} & \textcolor{crimson}{same call updates a \emph{fixed-schema state}}\\
 \end{tabular}\\[0.4em]

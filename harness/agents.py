@@ -11,7 +11,9 @@ four arms send byte-identical requests. At counted input >= trigger_tokens:
   unmodified (B1)  the run ends (ContextExhausted), as an unmodified harness does when the
                    model's context is full; the workspace is graded as is.
   truncate   (B2)  the oldest turn groups are dropped until the view is <= truncate_to_frac *
-                   trigger (NL2Repo/OpenHands: condenser=noop, enable_history_truncation=true).
+                   trigger, like OpenHands' conversation-window condenser (counted in tokens).
+                   Not NL2Repo's released config: in OpenHands 0.56, condenser=noop with
+                   enable_history_truncation=true ignores the truncation request.
   summary    (A)   one extra call writes a generic free-text summary; the view keeps the most
                    recent ~tail_tokens of turns.
   state      (T)   same trigger, same tail and the same one extra call as A, but the call updates

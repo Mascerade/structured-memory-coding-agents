@@ -3,8 +3,15 @@
 **Frozen by commit a467ea7 at 2026-12-02 00:27:23 UTC**, after calibration; the first held-out run
 started at 00:27:33 UTC.
 
-_Erratum (only change after the freeze): the heading first said "~00:45 UTC"; corrected to the commit's
-timestamp. No protocol content changed._
+_Errata (the only changes after the freeze; no protocol content changed):_
+1. _The heading first said "~00:45 UTC"; corrected to the commit's timestamp._
+2. _(Dec 2, after all runs) H2 and the arm list below call B2 "the NL2Repo/OpenHands truncation policy".
+   B2's algorithm is unchanged, but the label is wrong. NL2Repo's released config pins OpenHands 0.56 with
+   `condenser = "noop"` and `enable_history_truncation = true`; in that version an overflow only emits a
+   condensation request, which the no-op condenser ignores, so nothing is truncated (source read, not run).
+   B2 matches OpenHands' conversation-window condenser, which keeps the system prompt and task plus the most
+   recent events (about half of them); B2 cuts by tokens, to half the trigger. Read "B2" as
+   "conversation-window truncation"._
 
 Changes from the draft, all decided on the 3 calibration tasks (`results/calib/`, `docs/results_calib.md`)
 before any held-out run: the pressure measure (H3), the grader timeout and its classification, the

@@ -30,7 +30,7 @@ FS = 1.0  # text scale (set by --font-scale; 1.6 for the poster): figure size is
           # so at the same printed width the text comes out FS times larger
 ARM_STYLE = {  # color, marker, linestyle, label
     "B1": ("#B9BEC6", "o", ":", "B1 unmodified"),
-    "B2": ("#7D838B", "s", "--", "B2 truncate (NL2Repo/OpenHands)"),
+    "B2": ("#7D838B", "s", "--", "B2 truncate"),
     "A": ("#3B4147", "^", "-.", "A generic summary"),
     "T": (CRIMSON, "D", "-", "T project state"),
 }
