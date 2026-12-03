@@ -44,7 +44,7 @@ for f in src.glob("*/*/traj.json"):
 print(f"redacted {n} trajectories")
 PY
 if grep -rl '"api_key": "[^R]' "$TMP" >/dev/null 2>&1; then echo "REFUSING: unredacted api_key in trajectories" >&2; exit 1; fi
-for phase in calib main boundary smoke; do
+for phase in calib main boundary ts smoke; do
   if ls "$TMP/$phase"/*/traj.json >/dev/null 2>&1; then
     tar -C "$TMP" -cJf "$DEST/results/trajectories/$phase.tar.xz" $(cd "$TMP" && ls -d "$phase"/*/traj.json)
   fi

@@ -15,3 +15,17 @@
 
 Nothing else deviated: same model, prompts, tools, caps, grader and analysis code as frozen; 0
 infrastructure reruns in any phase (`results/*/reruns.log` absent); no relay outages (`results/relay.log`).
+
+## Exploratory TS phase (`docs/PREREG_TS.md`, frozen 2c0b914)
+
+1. **One infrastructure rerun, under the rule.** `xlrd__T__64k__r2` finished (150 steps), but copying its
+   workspace out of the container failed (`docker cp` of the tarball returned 1), so there was nothing to
+   grade (`grade_status: no_workspace`). It was rerun with `--rerun-infra` at the end of the phase
+   (`results/ts/reruns.log`), alone on the GPU, so under a lighter load than the other 125 runs; the rerun
+   scored 0/84.
+2. **Load.** With no B1 arm, all 16 workers ran long runs, and more runs hit the 60-minute cap than in the
+   main phase (31 of 126 vs 16 of 84 for A and T in the main phase). This applies to all three arms alike
+   (shuffled order), which is why A and T were re-run in the same session rather than compared with the
+   main phase.
+
+Nothing else deviated: same model, server flags, prompts, caps, grader and analysis as frozen.

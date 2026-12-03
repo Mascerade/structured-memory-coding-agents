@@ -142,6 +142,55 @@ Per-task means (pass %):
 | voluptuous | Medium | 0.0% | 27.0% |
 | xlrd | Hard | 7.5% | 7.9% |
 
+## Exploratory: TS (state + summary) with same-session A and T (64k)
+
+**Exploratory** (decided after the pre-registered study; `docs/PREREG_TS.md`). Contrasts and mechanism tables: `docs/results_ts.md` (`analysis/ts.py`).
+
+Source: `results/ts/*/result.json` via `analysis/summarize.py` (126 runs, 14 tasks).
+
+| arm | runs | mean pass % (over tasks) | full-pass runs | trigger rate | mean steps | mean compactions | mean input tok | mean output tok | mean wall min |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 42 | 46.8% | 5 | 95.2% | 109.8 | 2.98 | 3,637,208 | 82,470 | 45.3 |
+| T | 42 | 47.7% | 2 | 90.5% | 107.5 | 3.24 | 3,620,861 | 89,697 | 47.3 |
+| TS | 42 | 46.2% | 2 | 92.9% | 106.3 | 3.19 | 3,710,655 | 87,813 | 47.3 |
+
+Paired differences (percentage points, 95% bootstrap CI over tasks, wins/losses/ties by task):
+
+- T-A: +0.9 pp [-5.7, +10.6], 3/9/2
+- TS-A: -0.6 pp [-9.8, +9.8], 5/8/1
+- TS-T: -1.5 pp [-6.3, +2.9], 6/7/1
+
+Exit status counts by arm: A: LimitsExceeded 13, Submitted 21, TimeExceeded 8; T: LimitsExceeded 11, Submitted 18, TimeExceeded 13; TS: LimitsExceeded 9, Submitted 23, TimeExceeded 10
+Grade status counts: {'success': 122, 'grader_timeout': 4}; install failures: 21
+Infrastructure reruns: 1 (`results/ts/reruns.log`)
+
+Mechanism probes (`analysis/probes.py`), mean per run:
+
+| arm | steps_to_trigger | spec_rereads_before_per100 | spec_rereads_after_per100 | rewrites_after_per100 | regression_rate | pytest_runs | early_submit |
+|---|---|---|---|---|---|---|---|
+| A | 41.65 | 0.65 | 0.05 | 17.10 | 0.05 | 3.45 | 0.19 |
+| T | 43.74 | 0.75 | 0.10 | 17.55 | 0.08 | 4.26 | 0.19 |
+| TS | 43.08 | 0.76 | 0.22 | 16.58 | 0.01 | 2.45 | 0.19 |
+
+Per-task means (pass %):
+
+| task | tier | A | T | TS |
+|---|---|---|---|---|
+| coverage_shield | Easy | 100.0% | 90.9% | 87.9% |
+| dbutils | Hard | 5.0% | 3.6% | 8.3% |
+| decouple | Easy | 99.5% | 99.0% | 98.5% |
+| funcy | Medium | 13.3% | 13.3% | 12.5% |
+| fuzzywuzzy | Easy | 54.0% | 62.9% | 73.7% |
+| ipytest | Easy | 64.9% | 54.5% | 51.4% |
+| jsonlines | Easy | 70.4% | 64.2% | 66.7% |
+| pandarallel | Easy | 85.3% | 72.8% | 55.9% |
+| python-slugify | Easy | 16.7% | 74.4% | 67.9% |
+| sklearn | Easy | 66.2% | 57.6% | 69.0% |
+| tinydb | Medium | 52.8% | 47.4% | 26.0% |
+| typing_extensions | Medium | 0.0% | 0.0% | 0.0% |
+| voluptuous | Medium | 14.7% | 18.9% | 19.3% |
+| xlrd | Hard | 13.1% | 8.7% | 10.3% |
+
 ## Calibration (not held-out; harness checks only)
 
 Source: `results/calib/*/result.json` via `analysis/summarize.py` (12 runs, 3 tasks).

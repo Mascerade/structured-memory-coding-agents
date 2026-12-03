@@ -34,7 +34,8 @@ os.environ.setdefault("MSWEA_SILENT_STARTUP", "1")
 import prompts  # noqa: E402
 from grade import grade, task_spec  # noqa: E402
 
-ARMS = {"B1": "unmodified", "B2": "truncate", "A": "summary", "T": "state"}
+ARMS = {"B1": "unmodified", "B2": "truncate", "A": "summary", "T": "state",
+        "TS": "state_summary"}  # TS: exploratory arm added after the pre-registered study
 BUDGETS = {  # total per-call budget = trigger (input) + reply allowance
     "64k": {"trigger_tokens": 48_000, "reply_tokens": 16_000},
     "128k": {"trigger_tokens": 96_000, "reply_tokens": 32_000},

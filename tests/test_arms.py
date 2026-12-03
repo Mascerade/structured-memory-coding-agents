@@ -164,7 +164,7 @@ def test_b2_truncates_without_artifact(tmp_path, fake_completion):
     assert comp and all(e["counted_after"] <= TRIGGER * 0.5 for e in comp)
 
 
-@pytest.mark.parametrize("policy", ["truncate", "summary", "state"])
+@pytest.mark.parametrize("policy", ["truncate", "summary", "state", "state_summary"])
 def test_views_are_well_formed(tmp_path, fake_completion, policy):
     a, m, info = run(policy, tmp_path)
     for req in m.requests:
@@ -200,10 +200,27 @@ def test_state_artifact_has_harness_fields(tmp_path, fake_completion):
 def test_state_and_summary_identical_before_first_compaction(tmp_path, fake_completion):
     _, ms, _ = run("summary", tmp_path)
     _, mt, _ = run("state", tmp_path)
+    _, mts, _ = run("state_summary", tmp_path)
     _, mb, _ = run("unmodified", tmp_path)
-    k = min(first_trigger_index(ms), first_trigger_index(mt), len(mb.requests))
+    k = min(first_trigger_index(ms), first_trigger_index(mt), first_trigger_index(mts), len(mb.requests))
     assert k > 3
-    assert ms.requests[:k] == mt.requests[:k] == mb.requests[:k]
+    assert ms.requests[:k] == mt.requests[:k] == mts.requests[:k] == mb.requests[:k]
+
+
+def test_state_summary_artifact_has_both(tmp_path, fake_completion):
+    a, m, info = run("state_summary", tmp_path)
+    assert info["exit_status"] == "Submitted" and a.n_compactions >= 1
+    assert len(fake_completion) == 2 * a.n_compactions  # A's call and T's call at each compaction
+    art = a.artifact
+    assert art.startswith(prompts.STATE_SUMMARY_HEADER)
+    assert "## Your summary of the work so far\nWrote f1..fN" in art
+    assert "[partial] R1: implement f" in art and "## Files in /workspace (harness" in art
+    assert art.index("Wrote f1..fN") < art.index("[partial] R1")
+    events = [json.loads(x) for x in (tmp_path / "state_summary.events.jsonl").read_text().splitlines()]
+    comp = [e for e in events if e["event"] == "compaction"]
+    assert comp and all(e["summary_ok"] and e["state_ok"] for e in comp)
+    calls = [json.loads(x) for x in (tmp_path / "state_summary.calls.jsonl").read_text().splitlines()]
+    assert sum(1 for c in calls if c["kind"] == "compaction") == 2 * a.n_compactions
 
 
 def test_last_test_result_and_json_parse():

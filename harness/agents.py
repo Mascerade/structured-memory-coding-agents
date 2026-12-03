@@ -19,13 +19,18 @@ four arms send byte-identical requests. At counted input >= trigger_tokens:
   state      (T)   same trigger, same tail and the same one extra call as A, but the call updates
                    a fixed-schema project state (requirements/decisions/open work), and the
                    harness adds measured fields (files, last pytest result).
+  state_summary (TS; exploratory, added after the pre-registered study) both at each compaction:
+                   A's summary call and T's state call, sent concurrently from the same view (so the
+                   wall time is about T's); the artifact is the summary followed by the state.
 
 Tool-call groups are never split: a tail always starts at an assistant (or user) message.
 """
 from __future__ import annotations
 
 import json
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import litellm
@@ -37,7 +42,7 @@ import prompts
 from state import FILES_CMD, ProjectState, parse_json_object
 from tokens import TokenCounter, api_view, default_counter
 
-POLICIES = ("unmodified", "truncate", "summary", "state")
+POLICIES = ("unmodified", "truncate", "summary", "state", "state_summary")
 
 
 class ContextExhausted(LimitsExceeded):
@@ -68,13 +73,14 @@ class ContextAgent(DefaultAgent):
         if self.config.policy not in POLICIES:
             raise ValueError(f"unknown policy {self.config.policy!r}")
         self.counter = counter or default_counter()
+        self._lock = threading.Lock()  # TS sends two compaction calls at once
         self._reset_context()
 
     # ---- bookkeeping ---------------------------------------------------------------------
     def _reset_context(self) -> None:
         self.tail_start = 2
         self.artifact: str | None = None
-        self.state = ProjectState() if self.config.policy == "state" else None
+        self.state = ProjectState() if self.config.policy in ("state", "state_summary") else None
         self.n_compactions = 0
         self.reached_trigger = False
         self.max_counted = 0
@@ -88,8 +94,9 @@ class ContextAgent(DefaultAgent):
     def _append_jsonl(self, path: Path | None, obj: dict) -> None:
         if path:
             path.parent.mkdir(parents=True, exist_ok=True)
-            with open(path, "a") as f:
-                f.write(json.dumps(obj, default=str) + "\n")
+            line = json.dumps(obj, default=str) + "\n"
+            with self._lock, open(path, "a") as f:
+                f.write(line)
 
     def _event(self, kind: str, **data) -> None:
         self._append_jsonl(self.config.events_log, {"t": time.time(), "event": kind, "step": self.n_calls,
@@ -201,6 +208,17 @@ class ContextAgent(DefaultAgent):
             artifact_info = {"summary_ok": bool(text), "summary": text}
         elif cfg.policy == "state":
             artifact_info = self._update_state(view_at_trigger, new_tail)
+        elif cfg.policy == "state_summary":
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                f_sum = pool.submit(self._compaction_call, view_at_trigger, prompts.SUMMARY_REQUEST)
+                f_state = pool.submit(self._update_state, view_at_trigger, new_tail, False)
+                text, artifact_info = f_sum.result(), f_state.result()
+            parts = [prompts.STATE_SUMMARY_HEADER]
+            if text:
+                parts.append("## Your summary of the work so far\n" + text.strip() + "\n\n")
+            parts.append(self.state.render("", cfg.artifact_chars).lstrip())
+            self.artifact = "".join(parts)
+            artifact_info = {**artifact_info, "summary_ok": bool(text), "summary": text}
 
         self.tail_start = new_tail
         self.n_compactions += 1
@@ -245,7 +263,7 @@ class ContextAgent(DefaultAgent):
         return bounds[-1]
 
     def _compaction_call(self, view: list[dict], instruction: str) -> str | None:
-        """One extra model call (no thinking, output capped at artifact_tokens). Same for A and T."""
+        """One extra model call (no thinking, output capped at artifact_tokens). Same for A and T (TS makes both)."""
         msgs = api_view(view) + [{"role": "user", "content": instruction}]
         kwargs = dict(self.model.config.model_kwargs)
         extra_body = dict(kwargs.pop("extra_body", None) or {})
@@ -262,10 +280,11 @@ class ContextAgent(DefaultAgent):
                 dt = time.time() - t0
                 self._log_call("compaction", msgs, counted, resp, dt)
                 u = resp.usage
-                self.compaction_usage["calls"] += 1
-                self.compaction_usage["prompt_tokens"] += getattr(u, "prompt_tokens", 0) or 0
-                self.compaction_usage["completion_tokens"] += getattr(u, "completion_tokens", 0) or 0
-                self.compaction_usage["seconds"] += dt
+                with self._lock:
+                    self.compaction_usage["calls"] += 1
+                    self.compaction_usage["prompt_tokens"] += getattr(u, "prompt_tokens", 0) or 0
+                    self.compaction_usage["completion_tokens"] += getattr(u, "completion_tokens", 0) or 0
+                    self.compaction_usage["seconds"] += dt
                 msg = resp.choices[0].message
                 text = msg.content or ""
                 if not text and msg.tool_calls:  # the model answered through the tool anyway
@@ -279,7 +298,7 @@ class ContextAgent(DefaultAgent):
                 time.sleep(5 * (attempt + 1))
         return None
 
-    def _update_state(self, view_at_trigger: list[dict], new_tail: int) -> dict:
+    def _update_state(self, view_at_trigger: list[dict], new_tail: int, render: bool = True) -> dict:
         cfg = self.config
         st = self.state
         before = st.model_json()
@@ -300,7 +319,8 @@ class ContextAgent(DefaultAgent):
         except Exception as e:  # noqa: BLE001 (e.g. Submitted can't happen here; be defensive)
             self._event("state_files_error", error=str(e)[:300])
         st.set_last_test(self.messages)
-        self.artifact = st.render(prompts.STATE_HEADER, cfg.artifact_chars)
+        if render:
+            self.artifact = st.render(prompts.STATE_HEADER, cfg.artifact_chars)
         return {"state_ok": obj is not None, "state_before": before, "state_after": st.model_json(),
                 "files": len(st.files),
                 "last_test": st.last_test.summary if st.last_test else None}

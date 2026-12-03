@@ -33,6 +33,9 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
   `enable_history_truncation = true`, appears not to truncate at all in that version; see `docs/PREREG.md`.)
 - **128k boundary** (B1 vs T, 6 tasks): T − B1 = +14.3 pp at 64k vs +10.7 pp at 128k, change −3.6 pp
   [−12.1, +1.9] (`docs/results_boundary.md`; ran 8 concurrent instead of 16, see `docs/DEVIATIONS.md`).
+- **Exploratory follow-up, TS = state + summary** (decided after the study; `docs/PREREG_TS.md`), 126 runs
+  with A and T re-run in the same session: TS − A = −0.6 pp [−9.8, +9.8], TS − T = −1.5 pp [−6.3, +2.9];
+  T − A came out at +0.9 pp [−5.7, +10.6] (main study −1.7). Adding the summary back did not help (`docs/results_ts.md`).
 
 ## Hardware and software
 
@@ -94,7 +97,7 @@ Figures and tables from the raw results (no GPU needed):
 python3 analysis/summarize.py results/main --md docs/results_main.md
 python3 analysis/probes.py results/main --md docs/probes_main.md
 .venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs        # blog
-.venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs_poster --font-scale 1.6
+.venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs_poster --font-scale 1.6 --style apple
 (cd analysis && python3 facts.py)                                                             # docs/FACTS.md
 python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 --out demo/replay.html
 ```

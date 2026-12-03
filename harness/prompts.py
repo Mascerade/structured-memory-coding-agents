@@ -198,3 +198,12 @@ applies in full. The PROJECT STATE below is maintained by the harness: fields ma
 measured from the workspace; the rest are your own records from earlier turns.]
 
 """
+
+# TS (exploratory): A's summary and T's state together, from the same two calls A and T make.
+STATE_SUMMARY_HEADER = """\
+[Earlier turns were removed to stay within the context limit. The task in the first message still \
+applies in full. Below are your summary of the work so far and the PROJECT STATE maintained by the \
+harness: fields marked (harness) are measured from the workspace; the rest are your own records from \
+earlier turns.]
+
+"""

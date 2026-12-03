@@ -1,108 +1,157 @@
-% CS2680 final project poster, 36 x 24 in landscape.
-% Build: cd poster && latexmk -pdf poster.tex      (figures from ../figs_poster/, made by analysis/figs.py)
-\documentclass[18pt, margin=0mm, innermargin=12mm, blockverticalspace=5mm, colspace=12mm, subcolspace=6mm]{tikzposter}
+% CS2680 final project poster, 36 x 24 in landscape. Clean style: Inter, white page, light-gray cards,
+% one blue accent (T and supported results).
+% Build: cd poster && latexmk -pdf poster.tex
+% Figures: .venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs_poster --font-scale 1.6 --style apple
+\documentclass[20pt, margin=0mm, innermargin=16mm, blockverticalspace=8mm, colspace=12mm, subcolspace=6mm]{tikzposter}
 \geometry{paperwidth=36in, paperheight=24in}
 \makeatletter
 \setlength{\TP@visibletextwidth}{\textwidth-2\TP@innermargin}
 \setlength{\TP@visibletextheight}{\textheight-2\TP@innermargin}
 \makeatother
 \usepackage[T1]{fontenc}
-\usepackage[default]{opensans}
-\usepackage{booktabs, graphicx, xcolor, enumitem, array}
+\usepackage[sfdefault]{inter}
+\usepackage{graphicx, xcolor, array}
 \newcommand{\figdir}{../figs_poster}
-\IfFileExists{\figdir/context_trace.pdf}{}{\renewcommand{\figdir}{../figs_calib}}
 
-\definecolor{crimson}{HTML}{8C1515}
-\definecolor{ink}{HTML}{1E2126}
-\definecolor{muted}{HTML}{646A72}
-\definecolor{hair}{HTML}{E6E8EC}
-\definecolor{paper}{HTML}{FFFFFF}
-\definecolorstyle{fp}{
-  \definecolor{colorOne}{named}{crimson}\definecolor{colorTwo}{named}{ink}\definecolor{colorThree}{named}{hair}
+% ---- palette ---------------------------------------------------------------------------------
+\definecolor{ink}{HTML}{1D1D1F}       % primary text
+\definecolor{secondary}{HTML}{6E6E73} % secondary text, labels
+\definecolor{card}{HTML}{F5F5F7}      % card fill
+\definecolor{accent}{HTML}{0071E3}    % T and supported results only
+\definecolor{hair}{HTML}{D2D2D7}
+\definecolorstyle{clean}{
+  \definecolor{colorOne}{named}{accent}\definecolor{colorTwo}{named}{ink}\definecolor{colorThree}{named}{card}
 }{
-  \colorlet{backgroundcolor}{paper}\colorlet{framecolor}{paper}
-  \colorlet{titlefgcolor}{white}\colorlet{titlebgcolor}{crimson}\colorlet{titlebgcolor}{crimson}
-  \colorlet{blocktitlebgcolor}{paper}\colorlet{blocktitlefgcolor}{crimson}
-  \colorlet{blockbodybgcolor}{paper}\colorlet{blockbodyfgcolor}{ink}
-  \colorlet{innerblocktitlebgcolor}{hair}\colorlet{innerblocktitlefgcolor}{ink}
-  \colorlet{innerblockbodybgcolor}{hair}\colorlet{innerblockbodyfgcolor}{ink}
-  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{hair}\colorlet{noteframecolor}{hair}
+  \colorlet{backgroundcolor}{white}\colorlet{framecolor}{white}
+  \colorlet{titlefgcolor}{ink}\colorlet{titlebgcolor}{white}
+  \colorlet{blocktitlebgcolor}{card}\colorlet{blocktitlefgcolor}{secondary}
+  \colorlet{blockbodybgcolor}{card}\colorlet{blockbodyfgcolor}{ink}
+  \colorlet{innerblocktitlebgcolor}{white}\colorlet{innerblocktitlefgcolor}{ink}
+  \colorlet{innerblockbodybgcolor}{white}\colorlet{innerblockbodyfgcolor}{ink}
+  \colorlet{notefgcolor}{ink}\colorlet{notebgcolor}{white}\colorlet{noteframecolor}{white}
 }
-\usecolorstyle{fp}
-\usetitlestyle{Filled}
-\useblockstyle[titleinnersep=5mm, bodyinnersep=6mm]{Minimal}
-\setlist{leftmargin=1.1em, itemsep=0.25em, topsep=0.2em}
-\newcommand{\hl}[1]{{\color{crimson}\bfseries #1}}
+\usecolorstyle{clean}
 
-\title{\parbox{0.94\linewidth}{\centering What should a coding agent remember?\\[0.15em]
-  \large Structured project state vs.\ truncation and summaries on NL2Repo-Bench}}
-\author{\normalsize Kojo Acheampong \quad·\quad CS2680 Modern AI Systems, Harvard \quad·\quad research track (agent-side)}
-\institute{}
+% ---- styles: no title banner, rounded cards, white insets --------------------------------------
+\newlength{\cleantitlewidth}\setlength{\cleantitlewidth}{\paperwidth-16mm} % title text lines up with the cards
+\definetitlestyle{Clean}{
+  width=\cleantitlewidth, roundedcorners=0, linewidth=0pt, innersep=0pt,
+  titletotopverticalspace=0mm, titletoblockverticalspace=10mm, titlegraphictotitledistance=0pt
+}{
+  \draw[draw=none, fill=titlebgcolor] (\titleposleft,\titleposbottom) rectangle (\titleposright,\titlepostop);
+}
+\usetitlestyle{Clean}
+\defineblockstyle{Card}{
+  titlewidthscale=1, bodywidthscale=1, titleleft,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=-10mm, roundedcorners=30, linewidth=0pt,
+  titleinnersep=11mm, bodyinnersep=11mm
+}{
+  \begin{scope}[line width=0pt, rounded corners=\blockroundedcorners]
+    \ifBlockHasTitle
+      \fill[blockbodybgcolor] (blockbody.south west) rectangle (blocktitle.north east);
+    \else
+      \fill[blockbodybgcolor] (blockbody.south west) rectangle (blockbody.north east);
+    \fi
+  \end{scope}
+}
+\useblockstyle{Card}
+\defineinnerblockstyle{Inset}{
+  titlewidthscale=1, bodywidthscale=1, titleleft,
+  titleoffsetx=0pt, titleoffsety=0pt, bodyoffsetx=0pt, bodyoffsety=0pt,
+  bodyverticalshift=0pt, roundedcorners=20, linewidth=0pt, titleinnersep=8mm, bodyinnersep=10mm
+}{
+  \fill[innerblockbodybgcolor, rounded corners=\innerblockroundedcorners]
+    (innerblockbody.south west) rectangle (innerblockbody.north east);
+}
+\useinnerblockstyle{Inset}
 
+% ---- type ------------------------------------------------------------------------------------
+\newcommand{\sbseries}{\fontseries{sb}\selectfont}
+\newcommand{\eyebrow}[1]{{\mdseries\sbseries\large\color{secondary}#1}}
+\newcommand{\headline}[1]{{\sbseries\LARGE\color{ink}\setlength{\baselineskip}{1.12em}#1\par}\vspace{0.45em}}
+\newcommand{\muted}[1]{{\color{secondary}#1}}
+\newcommand{\stat}[4]{% color, number, label, CI
+  \begin{minipage}[t]{0.32\linewidth}\raggedright
+    {\bfseries\fontsize{84}{88}\selectfont\color{#1}#2}\\[0.25em]
+    {\sbseries #3}\\[0.1em]
+    {\small\color{secondary}#4}
+  \end{minipage}}
+\newcommand{\takeaway}[2]{{\sbseries #1}\ \muted{#2}\par\vspace{0.6em}}
+
+\makeatletter
+\renewcommand{\TP@maketitle}{\raggedright
+  {\sbseries\Large\color{secondary}Kojo Acheampong \quad·\quad CS2680 Modern AI Systems, Harvard \quad·\quad Research track}\\[0.3em]
+  {\bfseries\fontsize{104}{108}\selectfont\color{ink}What should a coding agent remember?}\\[0.35em]
+  {\fontsize{40}{48}\selectfont\color{secondary}Under a 64k-token budget per call, does an explicit project state beat truncating or summarizing the history?}\par}
+\makeatother
+
+\tikzposterlatexaffectionproofoff
 \begin{document}
-\maketitle[width=0.98\linewidth, linewidth=0pt, titletotopverticalspace=0mm, titletoblockverticalspace=6mm, innersep=6mm]
+\maketitle[innersep=8mm, titletotopverticalspace=14mm]
 
 \begin{columns}
-% ---- left: question and method ------------------------------------------------------------
-\column{0.33}
-\block{The question}{
-Building a whole repository from a spec overflows any context window, so something must be dropped.
-\textbf{Under a 64k-token budget per call, does an explicit project state beat truncating or summarizing
-the history?} Benchmark: NL2Repo-Bench (spec of 4--16k tokens + an empty folder, graded by the original
-project's hidden tests).
-}
-
-\block{Four arms, one agent}{
-mini-swe-agent; same prompt (incl.\ the full spec), model, tools, limits; identical code below 48k tokens. At 48k:\\[0.3em]
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}>{\bfseries}l >{\raggedright\arraybackslash}p{0.86\linewidth}@{}}
-B1 & unmodified: the run ends (a 64k model is full)\\
-B2 & drop oldest turns to 24k (OpenHands-style)\\
-A  & extra call: \emph{generic summary} + newest 12k\\
-\textcolor{crimson}{T} & \textcolor{crimson}{same call updates a \emph{fixed-schema state}}\\
-\end{tabular}\\[0.4em]
-\innerblock{}{\raggedright
-\textbf{Project state (T):} spec requirements with status + evidence, decisions, open work (model); files, last pytest result (harness).\\
-\small e.g.\ ``R16 [todo] write cache with zlib --- Bug: zlib.compress has no compresslevel''
-}
-}
-
-\block{The mechanism at work}{
-\centering\includegraphics[width=0.85\linewidth]{\figdir/context_trace.pdf}
-}
-
-% ---- middle: results -------------------------------------------------------------------------
-\column{0.35}
-\block{Results}{
-\centering\includegraphics[width=0.96\linewidth]{\figdir/paired_diffs.pdf}\\[0.2em]
-\raggedright \textbf{Compacting beats stopping; structure doesn't beat a summary.} Over 168 runs: B1 38.7\% · B2 43.4\% · A \textbf{49.0\%} · \textcolor{crimson}{T 47.3\%} of tests passed. T beats B1 by \textbf{+8.5 pp [+1.5, +15.6]} but is level with A (\textbf{$-$1.7 pp [$-$6.8, +2.5]}).
-}
-
-\block{Per task}{
-\centering\includegraphics[width=0.9\linewidth]{\figdir/pass_by_task.pdf}
-}
-
-% ---- right: takeaways and analysis -------------------------------------------------------------
+% ---- left: question and method ------------------------------------------------------------------
 \column{0.32}
-\block{Takeaways}{
-\begin{itemize}
-\item \textbf{Keep going past the budget:} summarizing (A) or a state (T) adds 8--10 pp over stopping.
-\item \textbf{Structure did not help beyond a summary} (T$-$A $-$1.7 pp, CI spans 0); vs.\ truncation +3.8 pp (inconclusive).
-\item \textbf{Why:} the spec stays in every prompt, so the checklist adds little; 62\% of T's compactions had no test result yet.
-\item \textbf{128k boundary (6 tasks):} T$-$B1 shrinks from +14.3 to +10.7 pp as predicted, but the change ($-$3.6 pp) has a CI spanning 0.
-\item Limits: one model, one scaffold, 14 tasks; half the runs end at a step/time cap.
-\end{itemize}
+\block{\eyebrow{Four arms, one agent}}{\raggedright
+\muted{Building a whole repository from a spec overflows any context window, so something must be dropped.
+NL2Repo-Bench gives the agent a 4--16k-token spec and an empty folder and grades the result with the original
+project's hidden tests. One agent (mini-swe-agent), same prompt with the full spec, model, tools and limits;
+identical code below 48k tokens. At 48k:}\\[0.5em]
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\sbseries}l >{\raggedright\arraybackslash}p{0.84\linewidth}@{}}
+B1 & Unmodified: the run ends, as on a 64k model.\\
+B2 & Drop the oldest turns to 24k (OpenHands-style).\\
+A  & One extra call writes a \emph{generic summary}; keep the newest 12k.\\
+\textcolor{accent}{T} & \textcolor{accent}{The same call updates a \emph{fixed-schema project state}.}\\
+\end{tabular}\\[0.6em]
+\innerblock{}{\raggedright
+{\sbseries Project state (T).} Spec requirements with status and evidence, decisions and open work (written by the
+model); files and the last pytest result (measured by the harness).\\[0.3em]
+\small\muted{e.g.\ ``R16 [todo] write cache with zlib --- Bug: zlib.compress has no compresslevel''}
+}
 }
 
-\block{Where it should help most}{
-\centering\includegraphics[width=0.66\linewidth]{\figdir/pressure.pdf}\\[0.2em]
-\raggedright\small Tasks split by how fast B1 filled its context (pre-registered): T$-$B1 is +10.0 vs +7.1 pp, but the
-CIs overlap. Cost: A and T use the same tokens per run ($\approx$3.7M in), but T's compaction call takes 40 s vs 23 s.
+\block{\eyebrow{The mechanism at work}}{
+\centering\includegraphics[width=\linewidth]{\figdir/context_trace.pdf}
 }
 
-\block{Setup}{\raggedright
-Qwen3.6-35B-A3B (NVFP4) self-served on one RTX PRO 4500; 14 held-out tasks (8 Easy / 4 Medium / 2 Hard) after a grader check; no network; 14 $\times$ 4 $\times$ 3 = 168 runs, shuffled, 150 steps / 60 min, pre-registered.\\[0.2em]
-\small Code, raw results, figures: github.com/Mascerade/structured-memory-coding-agents
+% ---- middle: results -------------------------------------------------------------------------------
+\column{0.36}
+\block{\eyebrow{Results}}{\raggedright
+\headline{Compacting beats stopping.\\ Structure doesn't beat a summary.}
+\stat{accent}{+8.5}{T vs stopping (B1)}{pp, 95\% CI +1.5 to +15.6}\hfill
+\stat{ink}{\textendash1.7}{T vs summary (A)}{pp, 95\% CI $-$6.8 to +2.5}\hfill
+\stat{ink}{+3.8}{T vs truncation (B2)}{pp, 95\% CI $-$2.1 to +9.7}\\[0.6em]
+\centering\includegraphics[width=0.8\linewidth]{\figdir/paired_diffs.pdf}\\[0.3em]
+\raggedright\small\muted{Mean tests passed over 168 runs: B1 38.7\% · B2 43.4\% · A 49.0\% · T 47.3\%.}
+}
+
+\block{\eyebrow{Per task}}{
+\centering\includegraphics[width=0.74\linewidth]{\figdir/pass_by_task.pdf}
+}
+
+% ---- right: takeaways and analysis ------------------------------------------------------------------
+\column{0.32}
+\block{\eyebrow{Takeaways}}{\raggedright
+\takeaway{Keep going past the budget.}{Summarizing (A) or a state (T) adds 8--10 points over stopping.}
+\takeaway{Structure did not help beyond a summary.}{T$-$A is $-$1.7 points (CI spans 0); against truncation +3.8 (inconclusive).}
+\takeaway{Why.}{The spec stays in every prompt, so the checklist adds little; 62\% of T's compactions had no test result yet.}
+\takeaway{Follow-up: state + summary (TS).}{Giving T the summary too didn't help: TS$-$A is $-$0.6 points, CI spans 0 (exploratory).}
+\takeaway{128k boundary (6 tasks).}{T$-$B1 shrinks from +14.3 to +10.7 points, as predicted, but the change ($-$3.6) has a CI spanning 0.}
+\takeaway{Limits.}{One model, one scaffold, 14 tasks; half the runs end at a step or time cap.}
+}
+
+\block{\eyebrow{Where it should help most}}{
+\centering\includegraphics[width=0.62\linewidth]{\figdir/pressure.pdf}\\[0.3em]
+\raggedright\small\muted{Tasks split by how fast B1 filled its context (pre-registered): T$-$B1 is +10.0 vs +7.1 points, but
+the CIs overlap. A and T use the same tokens per run ($\approx$3.7M in), but T's compaction call takes 40 s vs 23 s.}
+}
+
+\block{\eyebrow{Setup}}{\raggedright
+Qwen3.6-35B-A3B (NVFP4), self-served on one RTX PRO 4500. 14 held-out tasks (8 Easy, 4 Medium, 2 Hard) after a
+grader check; no network. 14 $\times$ 4 arms $\times$ 3 runs = 168, shuffled; 150 steps or 60 min; pre-registered.\\[0.3em]
+\small\muted{Code, raw results, figures: github.com/Mascerade/structured-memory-coding-agents}
 }
 
 \end{columns}

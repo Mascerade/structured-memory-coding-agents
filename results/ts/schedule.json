@@ -1,0 +1,763 @@
+{
+ "seed": 2681,
+ "step_limit": 150,
+ "wall_time": 3600,
+ "runs": [
+  {
+   "task": "fuzzywuzzy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "ipytest",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "dbutils",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "python-slugify",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "sklearn",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "decouple",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "sklearn",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "python-slugify",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "funcy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "dbutils",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "ipytest",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "sklearn",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "decouple",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "voluptuous",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "xlrd",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "funcy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "decouple",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "sklearn",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "tinydb",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "ipytest",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "decouple",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "xlrd",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "tinydb",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "python-slugify",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "funcy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "tinydb",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "voluptuous",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "ipytest",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "pandarallel",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "xlrd",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "sklearn",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "tinydb",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "decouple",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "funcy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "decouple",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "sklearn",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "sklearn",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "tinydb",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "dbutils",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "funcy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "pandarallel",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "ipytest",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "decouple",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "funcy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "voluptuous",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "decouple",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "python-slugify",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "ipytest",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "funcy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "tinydb",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "python-slugify",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "xlrd",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "python-slugify",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "python-slugify",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "ipytest",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "dbutils",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "python-slugify",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "decouple",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "funcy",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "jsonlines",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "tinydb",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "jsonlines",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "tinydb",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "dbutils",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "python-slugify",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "sklearn",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "ipytest",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "tinydb",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "fuzzywuzzy",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "coverage_shield",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "jsonlines",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "sklearn",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "funcy",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "voluptuous",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "ipytest",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  },
+  {
+   "task": "typing_extensions",
+   "arm": "A",
+   "budget": "64k",
+   "rep": 3
+  },
+  {
+   "task": "pandarallel",
+   "arm": "TS",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "jsonlines",
+   "arm": "T",
+   "budget": "64k",
+   "rep": 2
+  }
+ ]
+}

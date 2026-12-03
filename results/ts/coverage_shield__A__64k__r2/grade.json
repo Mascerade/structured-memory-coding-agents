@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 11,
+  "failed": 0,
+  "errors": 0,
+  "total": 11,
+  "frac": 1.0,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-coverage-shield--a--64k--r2 pip install -e .`.\nIt returned with code 1\nThe content of stdout is 'Obtaining file:///workspace\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'done'\nInstalling collected packages: coverage_shield\n  Attempting uninstall: coverage_shield\n    Found existing installation: coverage_shield 0.1.0\n'\nThe content of stderr is 'ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: '/coverage_shield'\n\n\n[notice] A new release of pip is available: 24.0 -> 26.3\n[notice] To update, run: pip install --upgrade pip\n'\n"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 0,
+      "output_tail": "============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\ncollected 11 items\n\ntests/test_command_line_interface_functions.py ..                        [ 18%]\ntests/test_git_functions.py ...                                          [ 45%]\ntests/test_main.py .                                                     [ 54%]\ntests/test_unittest_coverage_functions.py .....                          [100%]\n\n============================== 11 passed in 0.71s =============================="
+    }
+  ],
+  "task": "coverage_shield",
+  "grade_id": "coverage-shield--a--64k--r2",
+  "grade_seconds": 13.8
+}

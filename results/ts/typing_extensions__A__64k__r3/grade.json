@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 0,
+  "failed": 0,
+  "errors": 2,
+  "total": 535,
+  "frac": 0.0,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: typing_extensions\n  Building editable for typing_extensions (pyproject.toml): started\n  Building editable for typing_extensions (pyproject.toml): finished with status 'done'\n  Created wheel for typing_extensions: filename=typing_extensions-4.14.1-py3-none-any.whl size=2122 sha256=3483d33561e30d11b59c0bf7810db760ccd022b360bab031ee6c7396428d7868\n  Stored in directory: /tmp/pip-ephem-wheel-cache-oqthpu6u/wheels/b0/41/ab/4e04a8678980f3355548f1261923479fbf2a713a7393a7dea8\nSuccessfully built typing_extensions\nInstalling collected packages: typing_extensions\nSuccessfully installed typing_extensions-4.14.1"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors src",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-typing-extensions--a--64k--r3 pytest --continue-on-collection-errors src`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.12.4, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\nconfigfile: pyproject.toml\ncollected 0 items / 1 error\n\n==================================== ERRORS ====================================\n________________ ERROR collecting src/test_typing_extensions.py ________________\nsrc/test_typing_extensions.py:856: in <module>\n    @deprecated(\"depr\")\n     ^^^^^^^^^^^^^^^^^^\nE   TypeError: deprecated() takes 0 positional arguments but 1 was given\n=========================== short test summary info ============================\nERROR src/test_typing_extensions.py - TypeError: deprecated() takes 0 positio...\n=============================== 1 error in 0.41s ===============================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "typing_extensions",
+  "grade_id": "typing-extensions--a--64k--r3",
+  "grade_seconds": 14.4
+}

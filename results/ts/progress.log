@@ -1,0 +1,258 @@
+2026-12-02 20:54:54 126 runs in schedule, 126 to do, workers=16
+2026-12-02 20:54:54 START ipytest__A__64k__r1
+2026-12-02 20:54:54 START fuzzywuzzy__T__64k__r1
+2026-12-02 20:54:54 START coverage_shield__TS__64k__r1
+2026-12-02 20:54:54 START dbutils__T__64k__r1
+2026-12-02 20:54:54 START dbutils__TS__64k__r3
+2026-12-02 20:54:54 START decouple__A__64k__r1
+2026-12-02 20:54:54 START typing_extensions__T__64k__r2
+2026-12-02 20:54:54 START jsonlines__T__64k__r1
+2026-12-02 20:54:54 START xlrd__TS__64k__r3
+2026-12-02 20:54:54 START sklearn__A__64k__r3
+2026-12-02 20:54:54 START python-slugify__A__64k__r3
+2026-12-02 20:54:54 START voluptuous__T__64k__r2
+2026-12-02 20:54:54 START fuzzywuzzy__TS__64k__r2
+2026-12-02 20:54:55 START typing_extensions__A__64k__r1
+2026-12-02 20:54:55 START xlrd__T__64k__r2
+2026-12-02 20:54:55 START sklearn__A__64k__r2
+2026-12-02 21:00:36 END   coverage_shield__TS__64k__r1 exit=Submitted steps=37 comp=0 passed=11/11 (100%) 5.7 min
+2026-12-02 21:00:37 START python-slugify__T__64k__r2
+2026-12-02 21:29:32 END   fuzzywuzzy__TS__64k__r2 exit=Submitted steps=81 comp=2 passed=56/71 (79%) 34.6 min
+2026-12-02 21:29:32 START coverage_shield__A__64k__r2
+2026-12-02 21:38:04 END   dbutils__T__64k__r1 exit=Submitted steps=61 comp=2 passed=0/140 (0%) 43.2 min
+2026-12-02 21:38:05 START funcy__A__64k__r2
+2026-12-02 21:39:14 END   decouple__A__64k__r1 exit=Submitted steps=87 comp=3 passed=67/67 (100%) 44.3 min
+2026-12-02 21:39:14 START typing_extensions__T__64k__r1
+2026-12-02 21:41:51 END   coverage_shield__A__64k__r2 exit=Submitted steps=44 comp=0 passed=11/11 (100%) 12.3 min
+2026-12-02 21:41:52 START coverage_shield__A__64k__r1
+2026-12-02 21:43:29 END   xlrd__T__64k__r2 exit=LimitsExceeded steps=150 comp=3 passed=0/84 (0%) 48.6 min
+2026-12-02 21:43:29 START fuzzywuzzy__T__64k__r3
+2026-12-02 21:43:38 END   python-slugify__A__64k__r3 exit=Submitted steps=147 comp=3 passed=0/82 (0%) 48.7 min
+2026-12-02 21:43:39 START voluptuous__A__64k__r3
+2026-12-02 21:43:42 END   ipytest__A__64k__r1 exit=Submitted steps=133 comp=3 passed=39/74 (53%) 48.8 min
+2026-12-02 21:43:42 START pandarallel__T__64k__r3
+2026-12-02 21:43:57 END   sklearn__A__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=50/70 (71%) 49.0 min
+2026-12-02 21:43:57 START jsonlines__T__64k__r3
+2026-12-02 21:44:13 END   sklearn__A__64k__r3 exit=LimitsExceeded steps=150 comp=5 passed=47/70 (67%) 49.3 min
+2026-12-02 21:44:13 START coverage_shield__TS__64k__r3
+2026-12-02 21:45:34 END   fuzzywuzzy__T__64k__r1 exit=Submitted steps=115 comp=4 passed=47/71 (66%) 50.7 min
+2026-12-02 21:45:34 START pandarallel__A__64k__r2
+2026-12-02 21:47:57 END   typing_extensions__T__64k__r2 exit=LimitsExceeded steps=150 comp=3 passed=0/535 (0%) 53.0 min
+2026-12-02 21:47:57 START xlrd__A__64k__r1
+2026-12-02 21:48:11 END   typing_extensions__A__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=0/535 (0%) 53.3 min
+2026-12-02 21:48:11 START fuzzywuzzy__T__64k__r2
+2026-12-02 21:48:35 END   voluptuous__T__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=23/152 (15%) 53.7 min
+2026-12-02 21:48:35 START dbutils__TS__64k__r1
+2026-12-02 21:51:03 END   python-slugify__T__64k__r2 exit=Submitted steps=139 comp=3 passed=58/82 (71%) 50.4 min
+2026-12-02 21:51:03 START ipytest__TS__64k__r1
+2026-12-02 21:54:35 END   dbutils__TS__64k__r3 exit=LimitsExceeded steps=150 comp=5 passed=10/140 (7%) 59.7 min
+2026-12-02 21:54:35 START sklearn__T__64k__r2
+2026-12-02 21:55:17 END   jsonlines__T__64k__r1 exit=TimeExceeded steps=126 comp=3 passed=20/27 (74%) 60.4 min
+2026-12-02 21:55:17 START fuzzywuzzy__TS__64k__r1
+2026-12-02 21:55:17 END   coverage_shield__TS__64k__r3 exit=Submitted steps=38 comp=0 passed=8/11 (73%) 11.1 min
+2026-12-02 21:55:17 START decouple__TS__64k__r1
+2026-12-02 21:55:37 END   xlrd__TS__64k__r3 exit=TimeExceeded steps=85 comp=4 passed=6/84 (7%) 60.7 min
+2026-12-02 21:55:37 START coverage_shield__T__64k__r1
+2026-12-02 21:57:23 END   coverage_shield__A__64k__r1 exit=Submitted steps=51 comp=1 passed=11/11 (100%) 15.5 min
+2026-12-02 21:57:23 START voluptuous__A__64k__r1
+2026-12-02 21:58:49 END   fuzzywuzzy__T__64k__r3 exit=Submitted steps=36 comp=1 passed=53/71 (75%) 15.3 min
+2026-12-02 21:58:49 START xlrd__TS__64k__r1
+2026-12-02 22:15:43 END   funcy__A__64k__r2 exit=Submitted steps=89 comp=2 passed=33/203 (16%) 37.6 min
+2026-12-02 22:15:43 START voluptuous__T__64k__r3
+2026-12-02 22:16:19 END   fuzzywuzzy__TS__64k__r1 exit=Submitted steps=44 comp=1 passed=55/71 (77%) 21.0 min
+2026-12-02 22:16:19 START funcy__A__64k__r3
+2026-12-02 22:17:53 END   decouple__TS__64k__r1 exit=Submitted steps=47 comp=1 passed=67/67 (100%) 22.6 min
+2026-12-02 22:17:53 START dbutils__A__64k__r3
+2026-12-02 22:18:01 END   coverage_shield__T__64k__r1 exit=Submitted steps=40 comp=0 passed=9/11 (82%) 22.4 min
+2026-12-02 22:18:02 START pandarallel__TS__64k__r3
+2026-12-02 22:22:51 END   dbutils__TS__64k__r1 exit=Submitted steps=70 comp=2 passed=10/140 (7%) 34.3 min
+2026-12-02 22:22:52 START dbutils__T__64k__r3
+2026-12-02 22:26:42 END   ipytest__TS__64k__r1 exit=Submitted steps=79 comp=2 passed=33/74 (45%) 35.6 min
+2026-12-02 22:26:42 START decouple__T__64k__r1
+2026-12-02 22:32:36 END   voluptuous__A__64k__r3 exit=LimitsExceeded steps=150 comp=4 passed=28/152 (18%) 49.0 min
+2026-12-02 22:32:36 START sklearn__TS__64k__r1
+2026-12-02 22:32:51 END   typing_extensions__T__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=0/535 (0%) 53.6 min
+2026-12-02 22:32:51 START tinydb__A__64k__r3
+2026-12-02 22:41:23 END   pandarallel__A__64k__r2 exit=Submitted steps=110 comp=3 passed=153/217 (71%) 55.8 min
+2026-12-02 22:41:23 START pandarallel__T__64k__r2
+2026-12-02 22:43:24 END   jsonlines__T__64k__r3 exit=Submitted steps=107 comp=3 passed=16/27 (59%) 59.4 min
+2026-12-02 22:43:24 START ipytest__TS__64k__r2
+2026-12-02 22:43:56 END   pandarallel__T__64k__r3 exit=Submitted steps=146 comp=4 passed=185/217 (85%) 60.2 min
+2026-12-02 22:43:56 START decouple__T__64k__r3
+2026-12-02 22:44:23 END   decouple__T__64k__r1 exit=Submitted steps=44 comp=1 passed=67/67 (100%) 17.7 min
+2026-12-02 22:44:23 START jsonlines__TS__64k__r3
+2026-12-02 22:46:56 END   voluptuous__A__64k__r1 exit=LimitsExceeded steps=150 comp=4 passed=39/152 (26%) 49.6 min
+2026-12-02 22:46:57 START xlrd__A__64k__r2
+2026-12-02 22:48:39 END   xlrd__A__64k__r1 exit=TimeExceeded steps=104 comp=5 passed=10/84 (12%) 60.7 min
+2026-12-02 22:48:39 START tinydb__A__64k__r1
+2026-12-02 22:48:39 END   fuzzywuzzy__T__64k__r2 exit=TimeExceeded steps=126 comp=5 passed=34/71 (48%) 60.5 min
+2026-12-02 22:48:40 START fuzzywuzzy__A__64k__r1
+2026-12-02 22:55:11 END   sklearn__T__64k__r2 exit=TimeExceeded steps=96 comp=5 passed=41/70 (59%) 60.6 min
+2026-12-02 22:55:11 START python-slugify__T__64k__r1
+2026-12-02 22:59:43 END   funcy__A__64k__r3 exit=Submitted steps=138 comp=3 passed=22/203 (11%) 43.4 min
+2026-12-02 22:59:43 START funcy__T__64k__r1
+2026-12-02 23:01:09 END   xlrd__TS__64k__r1 exit=TimeExceeded steps=86 comp=4 passed=12/84 (14%) 62.3 min
+2026-12-02 23:01:09 START typing_extensions__TS__64k__r3
+2026-12-02 23:06:45 END   decouple__T__64k__r3 exit=Submitted steps=49 comp=1 passed=66/67 (99%) 22.8 min
+2026-12-02 23:06:45 START dbutils__A__64k__r2
+2026-12-02 23:12:00 END   fuzzywuzzy__A__64k__r1 exit=Submitted steps=56 comp=1 passed=28/71 (39%) 23.3 min
+2026-12-02 23:12:00 START tinydb__TS__64k__r1
+2026-12-02 23:12:24 END   pandarallel__TS__64k__r3 exit=LimitsExceeded steps=150 comp=3 passed=161/217 (74%) 54.4 min
+2026-12-02 23:12:25 START voluptuous__TS__64k__r1
+2026-12-02 23:16:01 END   dbutils__A__64k__r3 exit=LimitsExceeded steps=150 comp=3 passed=0/140 (0%) 58.1 min
+2026-12-02 23:16:02 START ipytest__A__64k__r2
+2026-12-02 23:16:25 END   voluptuous__T__64k__r3 exit=TimeExceeded steps=130 comp=5 passed=31/152 (20%) 60.7 min
+2026-12-02 23:16:25 START pandarallel__T__64k__r1
+2026-12-02 23:25:53 END   sklearn__TS__64k__r1 exit=LimitsExceeded steps=150 comp=4 passed=53/70 (76%) 53.3 min
+2026-12-02 23:25:53 START xlrd__TS__64k__r2
+2026-12-02 23:33:01 END   dbutils__T__64k__r3 exit=TimeExceeded steps=58 comp=2 passed=0/140 (0%) 70.1 min
+2026-12-02 23:33:01 START xlrd__T__64k__r3
+2026-12-02 23:33:12 END   tinydb__A__64k__r3 exit=TimeExceeded steps=62 comp=5 passed=73/204 (36%) 60.3 min
+2026-12-02 23:33:12 START typing_extensions__TS__64k__r1
+2026-12-02 23:35:28 END   jsonlines__TS__64k__r3 exit=Submitted steps=120 comp=3 passed=21/27 (78%) 51.1 min
+2026-12-02 23:35:28 START coverage_shield__T__64k__r3
+2026-12-02 23:35:36 END   python-slugify__T__64k__r1 exit=Submitted steps=128 comp=2 passed=61/82 (74%) 40.4 min
+2026-12-02 23:35:36 START coverage_shield__T__64k__r2
+2026-12-02 23:35:39 END   pandarallel__T__64k__r2 exit=LimitsExceeded steps=150 comp=3 passed=132/217 (61%) 54.3 min
+2026-12-02 23:35:40 START sklearn__TS__64k__r3
+2026-12-02 23:43:48 END   ipytest__TS__64k__r2 exit=TimeExceeded steps=92 comp=3 passed=45/74 (61%) 60.4 min
+2026-12-02 23:43:48 START tinydb__TS__64k__r2
+2026-12-02 23:44:08 END   coverage_shield__T__64k__r2 exit=Submitted steps=34 comp=0 passed=10/11 (91%) 8.5 min
+2026-12-02 23:44:08 START decouple__A__64k__r3
+2026-12-02 23:48:03 END   funcy__T__64k__r1 exit=Submitted steps=136 comp=5 passed=33/203 (16%) 48.3 min
+2026-12-02 23:48:03 START funcy__TS__64k__r1
+2026-12-02 23:48:05 END   xlrd__A__64k__r2 exit=TimeExceeded steps=143 comp=5 passed=15/84 (18%) 61.1 min
+2026-12-02 23:48:05 START decouple__T__64k__r2
+2026-12-02 23:48:45 END   tinydb__A__64k__r1 exit=LimitsExceeded steps=150 comp=5 passed=98/204 (48%) 60.1 min
+2026-12-02 23:48:45 START sklearn__TS__64k__r2
+2026-12-02 23:50:34 END   voluptuous__TS__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=21/152 (14%) 38.2 min
+2026-12-02 23:50:34 START sklearn__A__64k__r1
+2026-12-02 23:50:55 END   dbutils__A__64k__r2 exit=LimitsExceeded steps=150 comp=3 passed=9/140 (6%) 44.2 min
+2026-12-02 23:50:55 START tinydb__TS__64k__r3
+2026-12-02 23:55:26 END   coverage_shield__T__64k__r3 exit=Submitted steps=54 comp=0 passed=11/11 (100%) 20.0 min
+2026-12-02 23:55:26 START pandarallel__TS__64k__r2
+2026-12-02 23:56:39 END   decouple__T__64k__r2 exit=Submitted steps=25 comp=0 passed=66/67 (99%) 8.6 min
+2026-12-02 23:56:39 START dbutils__TS__64k__r2
+2026-12-02 23:58:35 END   typing_extensions__TS__64k__r3 exit=Submitted steps=110 comp=4 passed=0/535 (0%) 57.4 min
+2026-12-02 23:58:35 START funcy__A__64k__r1
+2026-12-03 00:01:49 END   decouple__A__64k__r3 exit=Submitted steps=58 comp=1 passed=66/67 (99%) 17.7 min
+2026-12-03 00:01:49 START pandarallel__A__64k__r1
+2026-12-03 00:02:38 END   ipytest__A__64k__r2 exit=LimitsExceeded steps=150 comp=3 passed=47/74 (64%) 46.6 min
+2026-12-03 00:02:38 START ipytest__TS__64k__r3
+2026-12-03 00:06:32 END   pandarallel__T__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=157/217 (72%) 50.1 min
+2026-12-03 00:06:32 START decouple__TS__64k__r2
+2026-12-03 00:12:32 END   tinydb__TS__64k__r1 exit=TimeExceeded steps=134 comp=5 passed=44/204 (22%) 60.5 min
+2026-12-03 00:12:32 START xlrd__A__64k__r3
+2026-12-03 00:19:12 END   typing_extensions__TS__64k__r1 exit=LimitsExceeded steps=150 comp=3 passed=0/535 (0%) 46.0 min
+2026-12-03 00:19:13 START jsonlines__TS__64k__r2
+2026-12-03 00:25:38 END   decouple__TS__64k__r2 exit=Submitted steps=43 comp=1 passed=65/67 (97%) 19.1 min
+2026-12-03 00:25:39 START typing_extensions__T__64k__r3
+2026-12-03 00:25:47 END   sklearn__A__64k__r1 exit=Submitted steps=73 comp=3 passed=42/70 (60%) 35.2 min
+2026-12-03 00:25:47 START typing_extensions__TS__64k__r2
+2026-12-03 00:26:15 END   xlrd__TS__64k__r2 exit=TimeExceeded steps=95 comp=4 passed=8/84 (10%) 60.4 min
+2026-12-03 00:26:15 START funcy__T__64k__r2
+2026-12-03 00:31:20 END   sklearn__TS__64k__r3 exit=Submitted steps=89 comp=4 passed=41/70 (59%) 55.7 min
+2026-12-03 00:31:20 START voluptuous__T__64k__r1
+2026-12-03 00:34:15 END   xlrd__T__64k__r3 exit=TimeExceeded steps=73 comp=4 passed=8/84 (10%) 61.2 min
+2026-12-03 00:34:15 START decouple__A__64k__r2
+2026-12-03 00:41:15 END   tinydb__TS__64k__r3 exit=LimitsExceeded steps=150 comp=4 passed=49/204 (24%) 50.3 min
+2026-12-03 00:41:15 START python-slugify__TS__64k__r3
+2026-12-03 00:43:12 END   funcy__A__64k__r1 exit=Submitted steps=107 comp=3 passed=26/203 (13%) 44.6 min
+2026-12-03 00:43:12 START ipytest__A__64k__r3
+2026-12-03 00:43:48 END   dbutils__TS__64k__r2 exit=Submitted steps=109 comp=4 passed=15/140 (11%) 47.2 min
+2026-12-03 00:43:48 START funcy__TS__64k__r3
+2026-12-03 00:45:28 END   tinydb__TS__64k__r2 exit=TimeExceeded steps=76 comp=4 passed=66/204 (32%) 61.7 min
+2026-12-03 00:45:29 START jsonlines__A__64k__r2
+2026-12-03 00:49:07 END   sklearn__TS__64k__r2 exit=Submitted steps=139 comp=5 passed=51/70 (73%) 60.4 min
+2026-12-03 00:49:07 START tinydb__T__64k__r3
+2026-12-03 00:49:41 END   funcy__TS__64k__r1 exit=TimeExceeded steps=113 comp=5 passed=28/203 (14%) 61.6 min
+2026-12-03 00:49:41 START voluptuous__A__64k__r2
+2026-12-03 00:50:39 END   ipytest__TS__64k__r3 exit=Submitted steps=94 comp=3 passed=36/74 (49%) 48.0 min
+2026-12-03 00:50:39 START fuzzywuzzy__TS__64k__r3
+2026-12-03 00:51:21 END   decouple__A__64k__r2 exit=Submitted steps=28 comp=1 passed=67/67 (100%) 17.1 min
+2026-12-03 00:51:21 START python-slugify__TS__64k__r2
+2026-12-03 00:56:02 END   pandarallel__TS__64k__r2 exit=TimeExceeded steps=146 comp=4 passed=66/217 (30%) 60.6 min
+2026-12-03 00:56:02 START xlrd__T__64k__r1
+2026-12-03 01:02:49 END   pandarallel__A__64k__r1 exit=TimeExceeded steps=100 comp=3 passed=189/217 (87%) 61.0 min
+2026-12-03 01:02:49 START python-slugify__TS__64k__r1
+2026-12-03 01:08:37 END   ipytest__A__64k__r3 exit=Submitted steps=81 comp=1 passed=58/74 (78%) 25.4 min
+2026-12-03 01:08:38 START fuzzywuzzy__A__64k__r2
+2026-12-03 01:10:43 END   jsonlines__TS__64k__r2 exit=Submitted steps=115 comp=2 passed=18/27 (67%) 51.5 min
+2026-12-03 01:10:43 START python-slugify__A__64k__r2
+2026-12-03 01:17:20 END   xlrd__A__64k__r3 exit=TimeExceeded steps=91 comp=4 passed=8/84 (10%) 64.8 min
+2026-12-03 01:17:20 START ipytest__T__64k__r3
+2026-12-03 01:19:04 END   typing_extensions__T__64k__r3 exit=Submitted steps=96 comp=3 passed=0/535 (0%) 53.4 min
+2026-12-03 01:19:04 START dbutils__T__64k__r2
+2026-12-03 01:19:37 END   funcy__T__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=22/203 (11%) 53.4 min
+2026-12-03 01:19:37 START python-slugify__A__64k__r1
+2026-12-03 01:21:44 END   typing_extensions__TS__64k__r2 exit=Submitted steps=82 comp=4 passed=0/535 (0%) 56.0 min
+2026-12-03 01:21:44 START coverage_shield__TS__64k__r2
+2026-12-03 01:32:08 END   voluptuous__T__64k__r1 exit=TimeExceeded steps=110 comp=5 passed=32/152 (21%) 60.8 min
+2026-12-03 01:32:08 START decouple__TS__64k__r3
+2026-12-03 01:32:30 END   python-slugify__TS__64k__r3 exit=Submitted steps=130 comp=3 passed=53/82 (65%) 51.3 min
+2026-12-03 01:32:30 START typing_extensions__A__64k__r2
+2026-12-03 01:38:25 END   coverage_shield__TS__64k__r2 exit=Submitted steps=49 comp=0 passed=10/11 (91%) 16.7 min
+2026-12-03 01:38:25 START funcy__TS__64k__r2
+2026-12-03 01:41:18 END   fuzzywuzzy__TS__64k__r3 exit=Submitted steps=125 comp=3 passed=46/71 (65%) 50.6 min
+2026-12-03 01:41:18 START jsonlines__A__64k__r3
+2026-12-03 01:43:47 END   funcy__TS__64k__r3 exit=Submitted steps=124 comp=3 passed=25/203 (12%) 60.0 min
+2026-12-03 01:43:47 START tinydb__T__64k__r2
+2026-12-03 01:46:04 END   python-slugify__A__64k__r1 exit=Submitted steps=85 comp=1 passed=0/82 (0%) 26.4 min
+2026-12-03 01:46:04 START jsonlines__A__64k__r1
+2026-12-03 01:46:30 END   jsonlines__A__64k__r2 exit=TimeExceeded steps=86 comp=3 passed=21/27 (78%) 61.0 min
+2026-12-03 01:46:30 START tinydb__T__64k__r1
+2026-12-03 01:47:16 END   voluptuous__A__64k__r2 exit=LimitsExceeded steps=150 comp=5 passed=0/152 (0%) 57.6 min
+2026-12-03 01:47:16 START dbutils__A__64k__r1
+2026-12-03 01:49:35 END   tinydb__T__64k__r3 exit=TimeExceeded steps=147 comp=5 passed=94/204 (46%) 60.5 min
+2026-12-03 01:49:35 START python-slugify__T__64k__r3
+2026-12-03 01:50:04 END   fuzzywuzzy__A__64k__r2 exit=Submitted steps=66 comp=3 passed=51/71 (72%) 41.4 min
+2026-12-03 01:50:04 START voluptuous__TS__64k__r3
+2026-12-03 01:51:47 END   python-slugify__TS__64k__r2 exit=TimeExceeded steps=126 comp=4 passed=52/82 (63%) 60.4 min
+2026-12-03 01:51:47 START sklearn__T__64k__r3
+2026-12-03 01:58:44 END   xlrd__T__64k__r1 exit=TimeExceeded steps=33 comp=4 passed=14/84 (17%) 62.7 min
+2026-12-03 01:58:44 START ipytest__T__64k__r1
+2026-12-03 02:02:32 END   python-slugify__TS__64k__r1 exit=Submitted steps=145 comp=3 passed=62/82 (76%) 59.7 min
+2026-12-03 02:02:32 START tinydb__A__64k__r2
+2026-12-03 02:07:24 END   ipytest__T__64k__r3 exit=Submitted steps=140 comp=3 passed=31/74 (42%) 50.1 min
+2026-12-03 02:07:24 START fuzzywuzzy__A__64k__r3
+2026-12-03 02:11:05 END   python-slugify__A__64k__r2 exit=TimeExceeded steps=135 comp=3 passed=41/82 (50%) 60.4 min
+2026-12-03 02:11:05 START coverage_shield__A__64k__r3
+2026-12-03 02:19:39 END   dbutils__T__64k__r2 exit=TimeExceeded steps=76 comp=3 passed=15/140 (11%) 60.6 min
+2026-12-03 02:19:39 START jsonlines__TS__64k__r1
+2026-12-03 02:20:23 END   decouple__TS__64k__r3 exit=Submitted steps=93 comp=3 passed=66/67 (99%) 48.3 min
+2026-12-03 02:20:23 START sklearn__T__64k__r1
+2026-12-03 02:32:04 END   typing_extensions__A__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=0/535 (0%) 59.6 min
+2026-12-03 02:32:04 START funcy__T__64k__r3
+2026-12-03 02:35:01 END   coverage_shield__A__64k__r3 exit=Submitted steps=44 comp=0 passed=11/11 (100%) 23.9 min
+2026-12-03 02:35:01 START pandarallel__A__64k__r3
+2026-12-03 02:35:03 END   python-slugify__T__64k__r3 exit=Submitted steps=90 comp=2 passed=64/82 (78%) 45.5 min
+2026-12-03 02:35:03 START voluptuous__TS__64k__r2
+2026-12-03 02:39:59 END   funcy__TS__64k__r2 exit=TimeExceeded steps=134 comp=4 passed=23/203 (11%) 61.6 min
+2026-12-03 02:39:59 START ipytest__T__64k__r2
+2026-12-03 02:40:05 END   jsonlines__A__64k__r3 exit=Submitted steps=112 comp=3 passed=18/27 (67%) 58.8 min
+2026-12-03 02:40:05 START typing_extensions__A__64k__r3
+2026-12-03 02:42:33 END   fuzzywuzzy__A__64k__r3 exit=Submitted steps=90 comp=2 passed=36/71 (51%) 35.1 min
+2026-12-03 02:42:33 START pandarallel__TS__64k__r1
+2026-12-03 02:43:19 END   dbutils__A__64k__r1 exit=Submitted steps=106 comp=4 passed=12/140 (9%) 56.0 min
+2026-12-03 02:43:19 START jsonlines__T__64k__r2
+2026-12-03 02:44:23 END   tinydb__T__64k__r2 exit=TimeExceeded steps=115 comp=5 passed=144/204 (71%) 60.6 min
+2026-12-03 02:47:13 END   tinydb__T__64k__r1 exit=TimeExceeded steps=131 comp=4 passed=52/204 (25%) 60.7 min
+2026-12-03 02:47:15 END   jsonlines__A__64k__r1 exit=TimeExceeded steps=87 comp=3 passed=18/27 (67%) 61.2 min
+2026-12-03 02:47:19 END   voluptuous__TS__64k__r3 exit=LimitsExceeded steps=150 comp=5 passed=31/152 (20%) 57.3 min
+2026-12-03 02:49:50 END   sklearn__T__64k__r3 exit=LimitsExceeded steps=150 comp=5 passed=41/70 (59%) 58.0 min
+2026-12-03 02:50:03 END   jsonlines__TS__64k__r1 exit=Submitted steps=63 comp=2 passed=15/27 (56%) 30.4 min
+2026-12-03 02:53:02 END   tinydb__A__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=152/204 (75%) 50.5 min
+2026-12-03 02:59:06 END   ipytest__T__64k__r1 exit=TimeExceeded steps=86 comp=3 passed=45/74 (61%) 60.4 min
+2026-12-03 03:10:26 END   sklearn__T__64k__r1 exit=LimitsExceeded steps=150 comp=6 passed=39/70 (56%) 50.0 min
+2026-12-03 03:10:30 END   funcy__T__64k__r3 exit=LimitsExceeded steps=150 comp=4 passed=26/203 (13%) 38.4 min
+2026-12-03 03:12:15 END   ipytest__T__64k__r2 exit=Submitted steps=120 comp=2 passed=45/74 (61%) 32.3 min
+2026-12-03 03:14:24 END   typing_extensions__A__64k__r3 exit=Submitted steps=150 comp=3 passed=0/535 (0%) 34.3 min
+2026-12-03 03:16:36 END   pandarallel__A__64k__r3 exit=LimitsExceeded steps=150 comp=3 passed=213/217 (98%) 41.6 min
+2026-12-03 03:22:15 END   jsonlines__T__64k__r2 exit=LimitsExceeded steps=150 comp=4 passed=16/27 (59%) 38.9 min
+2026-12-03 03:22:39 END   voluptuous__TS__64k__r2 exit=LimitsExceeded steps=150 comp=7 passed=36/152 (24%) 47.6 min
+2026-12-03 03:24:30 END   pandarallel__TS__64k__r1 exit=LimitsExceeded steps=150 comp=4 passed=137/217 (63%) 41.9 min
+2026-12-03 03:24:30 phase done
+2026-12-03 03:25:29 126 runs in schedule, 1 to do, workers=16
+2026-12-03 03:25:29 START xlrd__T__64k__r2
+2026-12-03 04:00:47 END   xlrd__T__64k__r2 exit=LimitsExceeded steps=150 comp=8 passed=0/84 (0%) 35.3 min
+2026-12-03 04:00:47 phase done

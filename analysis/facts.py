@@ -101,12 +101,18 @@ def main() -> int:
     L.append(f"- Relay log (`results/relay.log`): {len(relay)} lines; outages: "
              f"{sum(1 for x in relay if 'down' in x)}.")
     for name, title in (("main", "Main experiment (64k)"), ("boundary", "Boundary (128k)"),
+                        ("ts", "Exploratory: TS (state + summary) with same-session A and T (64k)"),
                         ("calib", "Calibration (not held-out; harness checks only)")):
+        if name == "ts" and not (RES / "ts").exists():
+            continue
         L += ["", f"## {title}", ""]
         bmd = ROOT / "docs" / "results_boundary.md"
         if name == "boundary" and bmd.exists():
             L += ["H4 analysis (`analysis/boundary.py` → `docs/results_boundary.md`; deviation: `docs/DEVIATIONS.md`):", ""]
             L += bmd.read_text().splitlines()[2:] + ["", "Phase summary:", ""]
+        if name == "ts":
+            L += ["**Exploratory** (decided after the pre-registered study; `docs/PREREG_TS.md`). Contrasts and "
+                  "mechanism tables: `docs/results_ts.md` (`analysis/ts.py`).", ""]
         L += phase_facts(name)
     OUT.write_text("\n".join(L) + "\n")
     print(f"wrote {OUT}")
