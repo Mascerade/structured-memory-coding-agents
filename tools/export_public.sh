@@ -50,6 +50,7 @@ for phase in calib main boundary ts e calib_e smoke; do
   fi
 done
 
+touch "$DEST/.nojekyll"   # GitHub Pages serves files as-is (the demo page)
 cat > "$DEST/.gitignore" <<'EOF'
 .venv/
 third_party/

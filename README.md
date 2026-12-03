@@ -15,6 +15,8 @@ generic summary?
 Protocol: `docs/PREREG.md` (frozen before any held-out run; deviations in `docs/DEVIATIONS.md`).
 Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis/facts.py`.
 
+Demo: [one task's A and T runs replayed side by side](https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html) (`demo/replay.html`, a single offline file).
+
 ## Result
 
 ![Paired differences between arms, 95% bootstrap CIs over 14 tasks](figs/paired_diffs.svg)
