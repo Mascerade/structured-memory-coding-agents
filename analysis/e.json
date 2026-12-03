@@ -2510,6 +2510,11 @@
    ]
   },
   "workspaces_checked": 42,
+  "project_commands": 18,
+  "project_runs": 13,
+  "tmp_commands": 3,
+  "tmp_runs": 1,
+  "project_never_rewritten": 3,
   "E runs that copied it": {
    "runs": 14,
    "mean": 0.25777102413552,

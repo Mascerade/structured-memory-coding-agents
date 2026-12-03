@@ -37,9 +37,10 @@ def copying(d: Path) -> dict:
     el = [e["step"] for e in jl(d / "events.jsonl") if e["event"] == "elision" and e.get("writes_stubbed")]
     hits = [(s_, c) for _, s_, c in acts if STUB_MARK in c]
     out = {"commands": len(hits), "destructive": sum(1 for _, c in hits if BODY_IS_STUB.search(c)),
-           "rewritten_after": [], "since_elision": [], "final_files": None}
+           "rewritten_after": [], "since_elision": [], "final_files": None, "tmp": []}
     for s_, c in hits:
         tg = targets(c)
+        out["tmp"].append(bool(tg) and all(t.startswith("/tmp/") for t in tg))  # scratch scripts, not project files
         nxt = [s2 for _, s2, c2 in acts if s2 > s_ and (targets(c2) & tg) and STUB_MARK not in c2]
         out["rewritten_after"].append(nxt[0] - s_ if nxt else None)
         prev = [s_ - e for e in el if e <= s_]
@@ -262,13 +263,22 @@ def analyse(phase: Path, main: Path, ts_phase: Path) -> tuple[dict, str]:
         rew = [x for c in cp.values() for x in c["rewritten_after"]]
         since = [x for c in cp.values() for x in c["since_elision"] if x is not None]
         final = {n: c["final_files"] for n, c in cp.items() if c["final_files"]}
+        proj = [(r, t) for c in cp.values() for r, t in zip(c["rewritten_after"], c["tmp"]) if not t]
+        n_tmp = sum(t for c in cp.values() for t in c["tmp"])
+        proj_runs = [n for n in cp if any(not t for t in cp[n]["tmp"])]
+        tmp_runs = [n for n in cp if any(cp[n]["tmp"])]
         checked = sum(1 for c in cp.values() if c["final_files"] is not None)
         out["copying"] = {"runs": len(withc), "commands": n_cmd, "destructive": n_destr,
                           "rewritten_after": rew, "since_elision": since, "final_files": final,
-                          "workspaces_checked": checked}
+                          "workspaces_checked": checked, "project_commands": len(proj), "project_runs": len(proj_runs),
+                          "tmp_commands": n_tmp, "tmp_runs": len(tmp_runs),
+                          "project_never_rewritten": sum(1 for r, _ in proj if r is None)}
         L += ["", "## Post hoc (not pre-registered): the agent copied the placeholder", "",
               f"- {n_cmd} commands in {len(withc)} of {len(edirs)} E runs contain the placeholder text; in {n_destr} of them the "
               "heredoc body is only the placeholder line, so the command overwrote a file with that one line.",
+              f"- {len(proj)} of them, in {len(proj_runs)} runs, wrote it into project files; {n_tmp}, in {len(tmp_runs)} run(s), "
+              "into scratch scripts under /tmp. Of the project-file writes, "
+              f"{sum(1 for r, _ in proj if r is None)} were never followed by another write to that path.",
               f"- The overwritten path was written again {sum(1 for x in rew if x is not None)} times "
               f"(after {f(st.median([x for x in rew if x is not None]) if any(x is not None for x in rew) else None, '{:.0f}')} "
               f"steps, median) and never in {sum(1 for x in rew if x is None)} cases. Copying came "

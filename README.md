@@ -38,8 +38,9 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
   T − A came out at +0.9 pp [−5.7, +10.6] (main study −1.7). Adding the summary back did not help (`docs/results_ts.md`).
 - **Exploratory follow-up, E = stub old file writes** (`docs/PREREG_E.md`), 84 runs with A re-run in the same
   session: at the trigger, old heredoc file bodies become a one-line placeholder; A's summary only if still
-  above 36k. Fewer summary calls (2.02 vs 2.83 per run) but E − A = −6.0 pp [−14.2, +1.9]; in 14 of 42 E runs
-  the agent copied the placeholder over real files (post hoc; `docs/results_e.md`).
+  above 36k. Fewer summary calls (2.02 vs 2.83 per run) but E − A = −6.0 pp [−14.2, +1.9]; in 13 of 42 E runs
+  the agent copied the placeholder over project files (post hoc; `docs/results_e.md`). Re-reads and blind
+  rewrites after an elision: `docs/reread_e.md` (post hoc).
 
 ## Hardware and software
 
@@ -66,7 +67,7 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
 | `harness/grade.py` | wrapper around NL2Repo's `post_process_task` (timeout, copy, slot limit) |
 | `harness/task_catalog.py`, `select_tasks.py`, `validate_grader.py` | task metadata, seeded selection, grader/sandbox validation |
 | `analysis/summarize.py` | per-task tables, paired differences with bootstrap CIs, pressure split |
-| `analysis/ts.py`, `analysis/elide_phase.py`, `analysis/replay_e.py` | exploratory TS and E phases (E's threshold from a replay) |
+| `analysis/ts.py`, `analysis/elide_phase.py`, `analysis/replay_e.py`, `analysis/reread_e.py` | exploratory TS and E phases (E's threshold from a replay; re-reads and blind rewrites after an elision, post hoc) |
 | `docs/` | plan, pre-registration, task catalog, grader validation, results |
 | `results/<phase>/<run>/` | `result.json`, `calls.jsonl`, `events.jsonl`, `grade.json` (raw data behind every number) |
 | `tests/test_arms.py` | offline tests of every policy (fake model) |
@@ -109,6 +110,7 @@ python3 analysis/probes.py results/main --md docs/probes_main.md
 (cd analysis && python3 facts.py)                                                             # docs/FACTS.md
 python3 analysis/ts.py --md docs/results_ts.md                                               # exploratory TS
 python3 analysis/elide_phase.py --md docs/results_e.md                                       # exploratory E
+(cd analysis && python3 reread_e.py --md ../docs/reread_e.md)                                 # E re-reads (post hoc)
 python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 --out demo/replay.html
 ```
 
