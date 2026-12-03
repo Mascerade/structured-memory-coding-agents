@@ -102,8 +102,9 @@ def main() -> int:
              f"{sum(1 for x in relay if 'down' in x)}.")
     for name, title in (("main", "Main experiment (64k)"), ("boundary", "Boundary (128k)"),
                         ("ts", "Exploratory: TS (state + summary) with same-session A and T (64k)"),
+                        ("e", "Exploratory: E (stub old file writes) with a same-session A (64k)"),
                         ("calib", "Calibration (not held-out; harness checks only)")):
-        if name == "ts" and not (RES / "ts").exists():
+        if name in ("ts", "e") and not (RES / name).exists():
             continue
         L += ["", f"## {title}", ""]
         bmd = ROOT / "docs" / "results_boundary.md"
@@ -113,6 +114,9 @@ def main() -> int:
         if name == "ts":
             L += ["**Exploratory** (decided after the pre-registered study; `docs/PREREG_TS.md`). Contrasts and "
                   "mechanism tables: `docs/results_ts.md` (`analysis/ts.py`).", ""]
+        if name == "e":
+            L += ["**Exploratory** (decided after the pre-registered study; `docs/PREREG_E.md`). Contrasts and "
+                  "mechanism tables: `docs/results_e.md` (`analysis/elide_phase.py`).", ""]
         L += phase_facts(name)
     OUT.write_text("\n".join(L) + "\n")
     print(f"wrote {OUT}")

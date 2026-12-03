@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 66,
+  "failed": 1,
+  "errors": 0,
+  "total": 67,
+  "frac": 0.9850746268656716,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'done'\nInstalling collected packages: python-decouple\n  Running setup.py develop for python-decouple\nSuccessfully installed python-decouple-3.8"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-decouple--a--64k--r1 pytest --continue-on-collection-errors tests`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.10.18, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\ncollected 67 items\n\ntests/test_autoconfig.py ...........                                     [ 16%]\ntests/test_env.py ..............                                         [ 37%]\ntests/test_helper_choices.py ......                                      [ 46%]\ntests/test_helper_csv.py ...                                             [ 50%]\ntests/test_ini.py .........F......                                       [ 74%]\ntests/test_secrets.py ....                                               [ 80%]\ntests/test_strtobool.py .............                                    [100%]\n\n=================================== FAILURES ===================================\n________________________ test_ini_default_invalid_bool _________________________\n\nconfig = <decouple.Config object at 0x72748cf98dc0>\n\n    def test_ini_default_invalid_bool(config):\n>       with pytest.raises(ValueError):\nE       Failed: DID NOT RAISE <class 'ValueError'>\n\n/workspace/tests/test_ini.py:98: Failed\n=========================== short test summary info ============================\nFAILED tests/test_ini.py::test_ini_default_invalid_bool - Failed: DID NOT RAI...\n========================= 1 failed, 66 passed in 0.15s =========================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "decouple",
+  "grade_id": "decouple--a--64k--r1",
+  "grade_seconds": 13.4
+}

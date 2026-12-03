@@ -11,6 +11,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[sfdefault]{inter}
 \usepackage{graphicx, xcolor, array}
+\usepackage{qrcode}
 \newcommand{\figdir}{../figs_poster}
 
 % ---- palette ---------------------------------------------------------------------------------
@@ -137,21 +138,26 @@ model); files and the last pytest result (measured by the harness).\\[0.3em]
 \takeaway{Keep going past the budget.}{Summarizing (A) or a state (T) adds 8--10 points over stopping.}
 \takeaway{Structure did not help beyond a summary.}{T$-$A is $-$1.7 points (CI spans 0); against truncation +3.8 (inconclusive).}
 \takeaway{Why.}{The spec stays in every prompt, so the checklist adds little; 62\% of T's compactions had no test result yet.}
-\takeaway{Follow-up: state + summary (TS).}{Giving T the summary too didn't help: TS$-$A is $-$0.6 points, CI spans 0 (exploratory).}
-\takeaway{128k boundary (6 tasks).}{T$-$B1 shrinks from +14.3 to +10.7 points, as predicted, but the change ($-$3.6) has a CI spanning 0.}
+\takeaway{Follow-ups (exploratory).}{TS (state + summary): $-$0.6 vs A. E (stub old writes): fewer summaries but $-$6.0 vs A; a third of E runs copied the placeholder over real files. CIs span 0.}
+\takeaway{128k boundary (6 tasks).}{T$-$B1 is +14.3 at 64k, +10.7 at 128k, as predicted; the change's CI spans 0.}
 \takeaway{Limits.}{One model, one scaffold, 14 tasks; half the runs end at a step or time cap.}
 }
 
 \block{\eyebrow{Where it should help most}}{
-\centering\includegraphics[width=0.62\linewidth]{\figdir/pressure.pdf}\\[0.3em]
+\centering\includegraphics[width=0.54\linewidth]{\figdir/pressure.pdf}\\[0.3em]
 \raggedright\small\muted{Tasks split by how fast B1 filled its context (pre-registered): T$-$B1 is +10.0 vs +7.1 points, but
 the CIs overlap. A and T use the same tokens per run ($\approx$3.7M in), but T's compaction call takes 40 s vs 23 s.}
 }
 
-\block{\eyebrow{Setup}}{\raggedright
+\block{\eyebrow{Setup}}{%
+\begin{minipage}[c]{0.77\linewidth}\raggedright
 Qwen3.6-35B-A3B (NVFP4), self-served on one RTX PRO 4500. 14 held-out tasks (8 Easy, 4 Medium, 2 Hard) after a
 grader check; no network. 14 $\times$ 4 arms $\times$ 3 runs = 168, shuffled; 150 steps or 60 min; pre-registered.\\[0.3em]
 \small\muted{Code, raw results, figures: github.com/Mascerade/structured-memory-coding-agents}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.2\linewidth}\centering
+\qrcode[height=1.75in]{https://github.com/Mascerade/structured-memory-coding-agents}
+\end{minipage}
 }
 
 \end{columns}

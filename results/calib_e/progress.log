@@ -1,0 +1,8 @@
+2026-12-03 06:25:56 3 runs in schedule, 3 to do, workers=3
+2026-12-03 06:25:56 START plac__E__64k__r1
+2026-12-03 06:25:56 START cherry__E__64k__r1
+2026-12-03 06:25:56 START bleach__E__64k__r1
+2026-12-03 06:48:16 END   cherry__E__64k__r1 exit=Submitted steps=88 comp=1 passed=5/34 (15%) 22.3 min
+2026-12-03 06:56:53 END   bleach__E__64k__r1 exit=Submitted steps=103 comp=2 passed=203/448 (45%) 30.9 min
+2026-12-03 07:19:41 END   plac__E__64k__r1 exit=LimitsExceeded steps=150 comp=2 passed=0/28 (0%) 53.8 min
+2026-12-03 07:19:41 phase done

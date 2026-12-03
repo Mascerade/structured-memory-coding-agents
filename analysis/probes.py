@@ -129,7 +129,7 @@ def main() -> int:
             "early_submit"]
     lines = ["# Mechanism probes", "", "| arm | runs | " + " | ".join(keys) + " |",
              "|---|---|" + "---|" * len(keys)]
-    for arm in ["B1", "B2", "A", "T", "TS"]:
+    for arm in ["B1", "B2", "A", "T", "TS", "E"]:
         if arm in by_arm:
             vals = [mean(arm, k) for k in keys]
             lines.append(f"| {arm} | {len(by_arm[arm])} | " +

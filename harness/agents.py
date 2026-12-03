@@ -22,6 +22,11 @@ four arms send byte-identical requests. At counted input >= trigger_tokens:
   state_summary (TS; exploratory, added after the pre-registered study) both at each compaction:
                    A's summary call and T's state call, sent concurrently from the same view (so the
                    wall time is about T's); the artifact is the summary followed by the state.
+  elide      (E; exploratory, docs/PREREG_E.md) at the trigger, the bodies of heredoc file writes in
+                   assistant messages older than the tail are replaced by a one-line placeholder
+                   naming the file (harness/elide.py; the full log keeps them). If that brings the
+                   view to <= elide_to_frac * trigger, the run continues with no model call;
+                   otherwise A's summary compaction follows, on the elided view.
 
 Tool-call groups are never split: a tail always starts at an assistant (or user) message.
 """
@@ -39,10 +44,11 @@ from minisweagent.exceptions import FormatError, LimitsExceeded, TimeExceeded
 from minisweagent.models.utils.actions_toolcall import BASH_TOOL
 
 import prompts
+from elide import stub_message
 from state import FILES_CMD, ProjectState, parse_json_object
 from tokens import TokenCounter, api_view, default_counter
 
-POLICIES = ("unmodified", "truncate", "summary", "state", "state_summary")
+POLICIES = ("unmodified", "truncate", "summary", "state", "state_summary", "elide")
 
 
 class ContextExhausted(LimitsExceeded):
@@ -62,6 +68,7 @@ class ContextAgentConfig(AgentConfig):
     artifact_tokens: int = 4_096      # A/T: max_tokens of the compaction call
     artifact_chars: int = 14_000      # T: render cap of the state (~ artifact_tokens)
     max_requirements: int = 40
+    elide_to_frac: float = 0.75       # E: eliding must bring the view to <= this * trigger, else summarize
     max_compactions: int = 100
     calls_log: Path | None = None     # one JSON line per model call
     events_log: Path | None = None    # compactions, state updates, exits
@@ -82,6 +89,9 @@ class ContextAgent(DefaultAgent):
         self.artifact: str | None = None
         self.state = ProjectState() if self.config.policy in ("state", "state_summary") else None
         self.n_compactions = 0
+        self.n_elisions = 0
+        self.elided: dict[int, dict] = {}   # E: message index -> copy with write bodies stubbed
+        self._etok: dict[int, int] = {}
         self.reached_trigger = False
         self.max_counted = 0
         self.compaction_usage = {"calls": 0, "prompt_tokens": 0, "completion_tokens": 0, "seconds": 0.0}
@@ -107,11 +117,20 @@ class ContextAgent(DefaultAgent):
             self._mtok.append(self.counter.message_tokens(self.messages[len(self._mtok)]))
         return self._mtok[i]
 
+    def _vmsg_tokens(self, i: int) -> int:
+        """Size of message i as the view carries it (the elided copy for E)."""
+        if i in self.elided:
+            if i not in self._etok:
+                self._etok[i] = self.counter.message_tokens(self.elided[i])
+            return self._etok[i]
+        return self._msg_tokens(i)
+
     # ---- the view --------------------------------------------------------------------------
     def _view(self, tail_start: int | None = None) -> list[dict]:
         ts = self.tail_start if tail_start is None else tail_start
         mid = [{"role": "user", "content": self.artifact}] if self.artifact else []
-        return self.messages[:2] + mid + [m for m in self.messages[ts:] if m.get("role") != "exit"]
+        return self.messages[:2] + mid + [self.elided.get(i, self.messages[i]) for i in range(ts, len(self.messages))
+                                          if self.messages[i].get("role") != "exit"]
 
     def _count(self, view: list[dict]) -> int:
         return self.counter.count(view, tools=[BASH_TOOL])
@@ -136,7 +155,7 @@ class ContextAgent(DefaultAgent):
             if cfg.policy == "unmodified":
                 self._event("context_exhausted", counted=n)
                 raise ContextExhausted(_exit("ContextExhausted"))
-            view, n = self._compact(n)
+            view, n = self._elide(n) if cfg.policy == "elide" else self._compact(n)
         self.max_counted = max(self.max_counted, n)
 
         self.n_calls += 1
@@ -177,7 +196,7 @@ class ContextAgent(DefaultAgent):
             "latency_s": round(seconds, 3),
             "full_history_tokens_est": full_est,
             "n_messages": len(self.messages), "tail_start": self.tail_start,
-            "n_compactions": self.n_compactions, **extra,
+            "n_compactions": self.n_compactions, "n_elisions": self.n_elisions, **extra,
         })
 
     # ---- compaction ------------------------------------------------------------------------
@@ -201,7 +220,7 @@ class ContextAgent(DefaultAgent):
         view_at_trigger = self._view()
         dropped_tokens = sum(self._msg_tokens(i) for i in range(old_tail, new_tail))
         artifact_info: dict = {}
-        if cfg.policy == "summary":
+        if cfg.policy in ("summary", "elide"):
             text = self._compaction_call(view_at_trigger, prompts.SUMMARY_REQUEST)
             if text:
                 self.artifact = prompts.SUMMARY_HEADER + text.strip()
@@ -237,12 +256,39 @@ class ContextAgent(DefaultAgent):
                     **artifact_info)
         return view, n
 
+    def _elide(self, n_before: int) -> tuple[list[dict], int]:
+        """E: stub old write bodies (no model call); summarize as A only if that is not enough."""
+        cfg = self.config
+        t0 = time.time()
+        bounds = self._boundaries()
+        keep_from = self._tail_boundary(bounds, cfg.tail_tokens) if bounds else len(self.messages)
+        stubbed: list[dict] = []
+        for i in range(self.tail_start, keep_from):
+            if i in self.elided:
+                continue
+            new, s = stub_message(self.messages[i])
+            if new is not None:
+                self.elided[i] = new
+                stubbed += s
+        view = self._view()
+        n = self._count(view)
+        enough = bool(stubbed) and n <= cfg.elide_to_frac * cfg.trigger_tokens
+        if stubbed:
+            self.n_elisions += 1
+        self._event("elision", n=self.n_elisions, counted_before=n_before, counted_after=n,
+                    writes_stubbed=len(stubbed), chars_removed=sum(x["chars"] for x in stubbed),
+                    paths=[x["path"] for x in stubbed], enough=enough, kept_from=keep_from,
+                    seconds=round(time.time() - t0, 2))
+        if enough:
+            return view, n
+        return self._compact(n)
+
     def _tail_boundary(self, bounds: list[int], tail_tokens: int) -> int:
         """Earliest boundary whose tail fits in tail_tokens (at least the newest turn group)."""
         best = bounds[-1]
-        total = sum(self._msg_tokens(i) for i in range(bounds[-1], len(self.messages)))
+        total = sum(self._vmsg_tokens(i) for i in range(bounds[-1], len(self.messages)))
         for b in reversed(bounds[:-1]):
-            total += sum(self._msg_tokens(i) for i in range(b, self._next_bound(bounds, b)))
+            total += sum(self._vmsg_tokens(i) for i in range(b, self._next_bound(bounds, b)))
             if total > tail_tokens:
                 break
             best = b
@@ -329,6 +375,7 @@ class ContextAgent(DefaultAgent):
     def serialize(self, *extra_dicts) -> dict:
         ctx = {"info": {"context": {
             "policy": self.config.policy, "n_compactions": self.n_compactions,
+            "n_elisions": self.n_elisions, "elided_messages": sorted(self.elided),
             "reached_trigger": self.reached_trigger, "max_counted_input": self.max_counted,
             "tail_start": self.tail_start, "artifact": self.artifact,
             "state": self.state.to_dict() if self.state else None,

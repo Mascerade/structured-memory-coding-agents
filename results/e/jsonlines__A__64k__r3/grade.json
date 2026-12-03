@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 23,
+  "failed": 4,
+  "errors": 0,
+  "total": 27,
+  "frac": 0.8518518518518519,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'done'\nInstalling collected packages: jsonlines\n  Attempting uninstall: jsonlines\n    Found existing installation: jsonlines 2.0.0\n    Can't uninstall 'jsonlines'. No files were found to uninstall.\n  Running setup.py develop for jsonlines\nSuccessfully installed jsonlines-0.0.0"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-jsonlines--a--64k--r3 pytest --continue-on-collection-errors tests`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.10.18, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\nplugins: cov-7.0.0\ncollected 27 items\n\ntests/test_jsonlines.py .F..........F..........FF..                      [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_reading_from_iterable __________________________\n\n    def test_reading_from_iterable() -> None:\n        with jsonlines.Reader([\"1\", b\"{}\"]) as reader:\n            assert list(reader) == [1, {}]\n>       assert \"wrapping <list at \" in repr(reader)\nE       AssertionError: assert 'wrapping <list at ' in '<Reader <list>>'\nE        +  where '<Reader <list>>' = repr(<Reader <list>>)\n\ntests/test_jsonlines.py:47: AssertionError\n______________________________ test_invalid_utf8 _______________________________\n\n    def test_invalid_utf8() -> None:\n        with jsonlines.Reader([b\"\\xff\\xff\"]) as reader:\n            with pytest.raises(jsonlines.InvalidLineError) as excinfo:\n>               reader.read()\n\ntests/test_jsonlines.py:164: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \njsonlines/jsonlines.py:461: in read\n    return next(iterator)\njsonlines/jsonlines.py:328: in iter\n    for raw_line in self._iter_lines():\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <Reader <list>>\n\n    def _iter_lines(self) -> Iterator[Union[str, bytes]]:\n        \"\"\"Iterate over lines from the underlying source.\"\"\"\n        if hasattr(self._fp, \"__iter__\") and not hasattr(self._fp, \"readline\"):\n            # It's an iterable (list, generator, etc.), not a file-like object\n            for line in self._fp:\n                if isinstance(line, bytes):\n>                   line = line.decode(\"utf-8\")\nE                   UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n\njsonlines/jsonlines.py:269: UnicodeDecodeError\n______________________________ test_open_writing _______________________________\n\n    def test_open_writing() -> None:\n        with tempfile.NamedTemporaryFile(\"w+b\") as fp:\n            with jsonlines.open(fp.name, mode=\"w\") as writer:\n                writer.write(123)\n>           assert fp.read() == b\"123\\n\"\nE           AssertionError: assert b'' == b'123\\n'\nE             \nE             Use -v to get more diff\n\ntests/test_jsonlines.py:288: AssertionError\n_________________________ test_open_and_append_writing _________________________\n\n    def test_open_and_append_writing() -> None:\n        with tempfile.NamedTemporaryFile(\"w+b\") as fp:\n            with jsonlines.open(fp.name, mode=\"w\") as writer:\n                nbytes = writer.write(123)\n                assert nbytes == len(str(123)) + 1\n            with jsonlines.open(fp.name, mode=\"a\") as writer:\n                nbytes = writer.write(456)\n                assert nbytes == len(str(456)) + 1\n>           assert fp.read() == b\"123\\n456\\n\"\nE           AssertionError: assert b'123\\n' == b'123\\n456\\n'\nE             \nE             Use -v to get more diff\n\ntests/test_jsonlines.py:300: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_jsonlines.py::test_reading_from_iterable - AssertionError: ...\nFAILED tests/test_jsonlines.py::test_invalid_utf8 - UnicodeDecodeError: 'utf-...\nFAILED tests/test_jsonlines.py::test_open_writing - AssertionError: assert b'...\nFAILED tests/test_jsonlines.py::test_open_and_append_writing - AssertionError...\n========================= 4 failed, 23 passed in 0.11s =========================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "jsonlines",
+  "grade_id": "jsonlines--a--64k--r3",
+  "grade_seconds": 13.4
+}

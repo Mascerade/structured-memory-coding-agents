@@ -36,6 +36,10 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
 - **Exploratory follow-up, TS = state + summary** (decided after the study; `docs/PREREG_TS.md`), 126 runs
   with A and T re-run in the same session: TS − A = −0.6 pp [−9.8, +9.8], TS − T = −1.5 pp [−6.3, +2.9];
   T − A came out at +0.9 pp [−5.7, +10.6] (main study −1.7). Adding the summary back did not help (`docs/results_ts.md`).
+- **Exploratory follow-up, E = stub old file writes** (`docs/PREREG_E.md`), 84 runs with A re-run in the same
+  session: at the trigger, old heredoc file bodies become a one-line placeholder; A's summary only if still
+  above 36k. Fewer summary calls (2.02 vs 2.83 per run) but E − A = −6.0 pp [−14.2, +1.9]; in 14 of 42 E runs
+  the agent copied the placeholder over real files (post hoc; `docs/results_e.md`).
 
 ## Hardware and software
 
@@ -52,7 +56,8 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
 
 | Path | What |
 |---|---|
-| `harness/agents.py` | `ContextAgent`: policies `unmodified` (B1), `truncate` (B2), `summary` (A), `state` (T) |
+| `harness/agents.py` | `ContextAgent`: policies `unmodified` (B1), `truncate` (B2), `summary` (A), `state` (T); exploratory `state_summary` (TS), `elide` (E) |
+| `harness/elide.py` | arm E: stubbing heredoc file-write bodies |
 | `harness/state.py` | the project-state schema, harness-measured fields, rendering |
 | `harness/tokens.py` | request token counting with the served model's tokenizer + chat template |
 | `harness/prompts.py` | agent prompt (NL2Repo instruction verbatim + start.md), summary / state prompts |
@@ -61,9 +66,10 @@ Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis
 | `harness/grade.py` | wrapper around NL2Repo's `post_process_task` (timeout, copy, slot limit) |
 | `harness/task_catalog.py`, `select_tasks.py`, `validate_grader.py` | task metadata, seeded selection, grader/sandbox validation |
 | `analysis/summarize.py` | per-task tables, paired differences with bootstrap CIs, pressure split |
+| `analysis/ts.py`, `analysis/elide_phase.py`, `analysis/replay_e.py` | exploratory TS and E phases (E's threshold from a replay) |
 | `docs/` | plan, pre-registration, task catalog, grader validation, results |
 | `results/<phase>/<run>/` | `result.json`, `calls.jsonl`, `events.jsonl`, `grade.json` (raw data behind every number) |
-| `tests/test_arms.py` | offline tests of the four policies (fake model) |
+| `tests/test_arms.py` | offline tests of every policy (fake model) |
 
 ## Reproduce
 
@@ -91,14 +97,18 @@ export FP_API_BASE=http://<server>:30000/v1 FP_API_KEY=<key>
 python3 analysis/summarize.py results/main --md docs/results_main.md
 ```
 
-Figures and tables from the raw results (no GPU needed):
+Figures and tables from the raw results (no GPU needed). The full message logs (`traj.json`) are
+shipped compressed; the probes, the fact sheet and the demo read them, so extract them first:
 
 ```bash
+for p in calib main boundary ts e calib_e smoke; do tar -xJf results/trajectories/$p.tar.xz -C results; done
 python3 analysis/summarize.py results/main --md docs/results_main.md
 python3 analysis/probes.py results/main --md docs/probes_main.md
 .venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs        # blog
 .venv/bin/python analysis/figs.py --phase results/main --trace-task sklearn --out figs_poster --font-scale 1.6 --style apple
 (cd analysis && python3 facts.py)                                                             # docs/FACTS.md
+python3 analysis/ts.py --md docs/results_ts.md                                               # exploratory TS
+python3 analysis/elide_phase.py --md docs/results_e.md                                       # exploratory E
 python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 --out demo/replay.html
 ```
 

@@ -1,0 +1,25 @@
+{
+ "seed": 2682,
+ "step_limit": 150,
+ "wall_time": 3600,
+ "runs": [
+  {
+   "task": "bleach",
+   "arm": "E",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "plac",
+   "arm": "E",
+   "budget": "64k",
+   "rep": 1
+  },
+  {
+   "task": "cherry",
+   "arm": "E",
+   "budget": "64k",
+   "rep": 1
+  }
+ ]
+}

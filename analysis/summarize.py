@@ -21,9 +21,9 @@ import statistics as st
 from collections import defaultdict
 from pathlib import Path
 
-ARMS = ["B1", "B2", "A", "T", "TS"]  # TS: exploratory arm (docs/PREREG_TS.md)
+ARMS = ["B1", "B2", "A", "T", "TS", "E"]  # TS, E: exploratory arms (docs/PREREG_TS.md, docs/PREREG_E.md)
 PAIRS = [("T", "B1"), ("T", "B2"), ("T", "A"), ("A", "B1"), ("B2", "B1"),
-         ("TS", "A"), ("TS", "T"), ("TS", "B1")]  # pairs with an absent arm are skipped
+         ("TS", "A"), ("TS", "T"), ("TS", "B1"), ("E", "A")]  # pairs with an absent arm are skipped
 N_BOOT, SEED = 10_000, 2680
 
 

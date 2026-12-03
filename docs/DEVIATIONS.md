@@ -29,3 +29,20 @@ infrastructure reruns in any phase (`results/*/reruns.log` absent); no relay out
    main phase.
 
 Nothing else deviated: same model, server flags, prompts, caps, grader and analysis as frozen.
+
+## Exploratory E phase (`docs/PREREG_E.md`, frozen c5df0af)
+
+1. **Freeze-time erratum.** The frozen line says "~06:40 UTC"; the commit is 06:34:25 UTC, two seconds before
+   the first held-out run (06:34:27). Logged as an erratum in `docs/PREREG_E.md`; nothing else in it changed.
+2. **Calibration overlapped the phase, as stated before the freeze.** The 3 calibration runs
+   (`results/calib_e`) were still running for the first 45 minutes of the phase (last one ended 07:19 UTC),
+   so up to 19 runs shared the server instead of 16. Both arms were affected alike (shuffled order). All 3
+   completed and were graded; no harness bug.
+3. **No infrastructure reruns.** 84/84 runs completed and were graded; 3 grader timeouts (dbutils A r3, E r1,
+   E r3) score 0 under the rule. No relay outages (`results/relay_e.log`; its one failed check is at
+   10:32 UTC, after the tunnel was closed at the end).
+4. **Load.** As in the TS phase (no short B1 runs), 19 of 84 runs hit the 60-minute cap (A 11, E 8).
+
+Nothing else deviated: same model, server flags, prompts, caps, grader and analysis as frozen. The
+placeholder-copying analysis in `docs/results_e.md` is post hoc and labelled so.
+

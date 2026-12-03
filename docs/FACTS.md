@@ -191,6 +191,51 @@ Per-task means (pass %):
 | voluptuous | Medium | 14.7% | 18.9% | 19.3% |
 | xlrd | Hard | 13.1% | 8.7% | 10.3% |
 
+## Exploratory: E (stub old file writes) with a same-session A (64k)
+
+**Exploratory** (decided after the pre-registered study; `docs/PREREG_E.md`). Contrasts and mechanism tables: `docs/results_e.md` (`analysis/elide_phase.py`).
+
+Source: `results/e/*/result.json` via `analysis/summarize.py` (84 runs, 14 tasks).
+
+| arm | runs | mean pass % (over tasks) | full-pass runs | trigger rate | mean steps | mean compactions | mean input tok | mean output tok | mean wall min |
+|---|---|---|---|---|---|---|---|---|---|
+| A | 42 | 46.4% | 2 | 88.1% | 101.6 | 2.83 | 3,353,922 | 82,289 | 43.7 |
+| E | 42 | 40.5% | 3 | 92.9% | 105.9 | 2.02 | 3,567,172 | 79,861 | 41.4 |
+
+Paired differences (percentage points, 95% bootstrap CI over tasks, wins/losses/ties by task):
+
+- E-A: -6.0 pp [-14.2, +1.9], 5/8/1
+
+Exit status counts by arm: A: LimitsExceeded 6, Submitted 25, TimeExceeded 11; E: LimitsExceeded 9, Submitted 25, TimeExceeded 8
+Grade status counts: {'success': 81, 'grader_timeout': 3}; install failures: 14
+Infrastructure reruns: 0 (`results/e/reruns.log`)
+
+Mechanism probes (`analysis/probes.py`), mean per run:
+
+| arm | steps_to_trigger | spec_rereads_before_per100 | spec_rereads_after_per100 | rewrites_after_per100 | regression_rate | pytest_runs | early_submit |
+|---|---|---|---|---|---|---|---|
+| A | 43.65 | 1.91 | 0.04 | 17.79 | 0.10 | 4.10 | 0.21 |
+| E | 45.28 | 0.30 | 0.03 | 15.63 | 0.08 | 3.24 | 0.26 |
+
+Per-task means (pass %):
+
+| task | tier | A | E |
+|---|---|---|---|
+| coverage_shield | Easy | 81.8% | 93.9% |
+| dbutils | Hard | 4.8% | 2.4% |
+| decouple | Easy | 99.5% | 81.6% |
+| funcy | Medium | 11.5% | 14.6% |
+| fuzzywuzzy | Easy | 71.4% | 68.1% |
+| ipytest | Easy | 59.5% | 55.4% |
+| jsonlines | Easy | 79.0% | 64.2% |
+| pandarallel | Easy | 75.4% | 35.3% |
+| python-slugify | Easy | 48.8% | 26.8% |
+| sklearn | Easy | 66.2% | 44.8% |
+| tinydb | Medium | 32.0% | 53.6% |
+| typing_extensions | Medium | 0.0% | 0.0% |
+| voluptuous | Medium | 15.1% | 16.9% |
+| xlrd | Hard | 4.8% | 8.7% |
+
 ## Calibration (not held-out; harness checks only)
 
 Source: `results/calib/*/result.json` via `analysis/summarize.py` (12 runs, 3 tasks).

@@ -23,6 +23,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+matplotlib.rcParams["svg.hashsalt"] = "cs2680"  # deterministic SVG ids: regenerated figures diff clean
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from summarize import load, summarize  # noqa: E402
@@ -37,6 +38,7 @@ ARM_STYLE = {  # color, marker, linestyle, label
     "A": ("#3B4147", "^", "-.", "A generic summary"),
     "T": (ACCENT, "D", "-", "T project state"),
     "TS": ("#C46A6A", "P", (0, (5, 1)), "TS state + summary"),
+    "E": ("#6A8F5A", "X", (0, (1, 1)), "E stub old writes"),
 }
 plt.rcParams.update({
     "font.family": ["Open Sans", "Helvetica Neue", "Helvetica", "Arial", "DejaVu Sans"],
@@ -53,9 +55,9 @@ def _fs(w: float, h: float) -> tuple[float, float]:
 def save(fig, out: Path, name: str) -> None:
     out.mkdir(parents=True, exist_ok=True)
     kw = {"bbox_inches": "tight", "transparent": TRANSPARENT}
-    fig.savefig(out / f"{name}.svg", **kw)
+    fig.savefig(out / f"{name}.svg", metadata={"Date": None}, **kw)
     fig.savefig(out / f"{name}.png", dpi=200, **kw)
-    fig.savefig(out / f"{name}.pdf", **kw)
+    fig.savefig(out / f"{name}.pdf", metadata={"CreationDate": None}, **kw)
     plt.close(fig)
 
 
@@ -160,11 +162,12 @@ def cost(rows: list[dict], out: Path) -> None:
             vals = [(r.get(key) or 0) / scale for r in rows if r["arm"] == a]
             color, marker, _, _ = ARM_STYLE[a]
             ax.bar(i, sum(vals) / len(vals), color=color, edgecolor=INK, linewidth=0.4,
-                   hatch={"B1": "", "B2": "//", "A": "..", "T": ""}[a])
+                   hatch={"B1": "", "B2": "//", "A": "..", "T": ""}.get(a, "xx"))
             ax.scatter([i] * len(vals), vals, marker=marker, color=INK, s=8, zorder=3, alpha=0.6)
         ax.set_xticks(range(len(arms)))
         ax.set_xticklabels(arms)
         ax.set_ylabel(label)
+    fig.subplots_adjust(wspace=0.2 * FS ** 2)  # default 0.2 at FS=1; more room for scaled-up labels
     save(fig, out, "cost")
 
 
@@ -176,7 +179,8 @@ def use_apple_style() -> None:
     ACCENT, INK, MUTED, HAIR, TRANSPARENT = "#0071E3", "#1D1D1F", "#6E6E73", "#D2D2D7", True
     ARM_STYLE.update({"B1": ("#C7C7CC", "o", ":", "B1 unmodified"), "B2": ("#8E8E93", "s", "--", "B2 truncate"),
                       "A": ("#3A3A3C", "^", "-.", "A generic summary"), "T": (ACCENT, "D", "-", "T project state"),
-                      "TS": ("#5856D6", "P", (0, (5, 1)), "TS state + summary")})
+                      "TS": ("#5856D6", "P", (0, (5, 1)), "TS state + summary"),
+                      "E": ("#34C759", "X", (0, (1, 1)), "E stub old writes")})
     try:
         reg = subprocess.run(["kpsewhich", "Inter-Regular.otf"], capture_output=True, text=True).stdout.strip()
     except OSError:

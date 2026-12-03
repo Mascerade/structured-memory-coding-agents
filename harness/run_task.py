@@ -35,7 +35,7 @@ import prompts  # noqa: E402
 from grade import grade, task_spec  # noqa: E402
 
 ARMS = {"B1": "unmodified", "B2": "truncate", "A": "summary", "T": "state",
-        "TS": "state_summary"}  # TS: exploratory arm added after the pre-registered study
+        "TS": "state_summary", "E": "elide"}  # TS, E: exploratory arms added after the pre-registered study
 BUDGETS = {  # total per-call budget = trigger (input) + reply allowance
     "64k": {"trigger_tokens": 48_000, "reply_tokens": 16_000},
     "128k": {"trigger_tokens": 96_000, "reply_tokens": 32_000},
@@ -154,7 +154,8 @@ def run(task: str, arm: str, budget: str, rep: int, out: Path, limits: dict) -> 
     finally:
         result["agent_seconds"] = round(time.time() - t_start, 1)
         if agent is not None:
-            result.update(n_compactions=agent.n_compactions, reached_trigger=agent.reached_trigger,
+            result.update(n_compactions=agent.n_compactions, n_elisions=agent.n_elisions,
+                          reached_trigger=agent.reached_trigger,
                           compaction_usage=agent.compaction_usage, steps=agent.n_calls)
         if env is not None and env.container_id:
             try:

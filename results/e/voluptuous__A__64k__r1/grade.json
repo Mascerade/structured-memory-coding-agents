@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 0,
+  "failed": 1,
+  "errors": 2,
+  "total": 152,
+  "frac": 0.0,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Installing build dependencies: started\n  Installing build dependencies: finished with status 'done'\n  Checking if build backend supports build_editable: started\n  Checking if build backend supports build_editable: finished with status 'done'\n  Getting requirements to build editable: started\n  Getting requirements to build editable: finished with status 'done'\n  Preparing editable metadata (pyproject.toml): started\n  Preparing editable metadata (pyproject.toml): finished with status 'done'\nBuilding wheels for collected packages: voluptuous\n  Building editable for voluptuous (pyproject.toml): started\n  Building editable for voluptuous (pyproject.toml): finished with status 'done'\n  Created wheel for voluptuous: filename=voluptuous-0.15.2-0.editable-py3-none-any.whl size=3019 sha256=69c7fef8162b4abf1097c1144e3559d66e32290652619a3512507753645c84b4\n  Stored in directory: /tmp/pip-ephem-wheel-cache-0ky1_a59/wheels/80/75/f6/d63789e3414f7f88206102fa596a8ddafc889f48984e8712b3\nSuccessfully built voluptuous\nInstalling collected packages: voluptuous\nSuccessfully installed voluptuous-0.15.2"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-voluptuous--a--64k--r1 pytest --continue-on-collection-errors tests`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.10.11, pytest-8.4.1, pluggy-1.6.0 -- /usr/local/bin/python\ncachedir: .pytest_cache\nrootdir: /workspace\nconfigfile: pyproject.toml\nplugins: cov-6.2.1\ncollecting ... collected 1 item / 1 error\n\ntests/tests.md::tests.md FAILED                                          [100%]\n\n==================================== ERRORS ====================================\n_______________________ ERROR collecting tests/tests.py ________________________\ntests/tests.py:10: in <module>\n    from voluptuous import *\nE   AttributeError: module 'voluptuous' has no attribute 'ExactSequenceInvalid'\n=================================== FAILURES ===================================\n______________________________ [doctest] tests.md ______________________________\n001 Error reporting should be accurate:\n002 \n003     >>> from voluptuous import *\nUNEXPECTED EXCEPTION: AttributeError(\"module 'voluptuous' has no attribute 'ExactSequenceInvalid'\")\nTraceback (most recent call last):\n  File \"/usr/local/lib/python3.10/doctest.py\", line 1350, in __run\n    exec(compile(example.source, filename, \"single\",\n  File \"<doctest tests.md[0]>\", line 1, in <module>\nAttributeError: module 'voluptuous' has no attribute 'ExactSequenceInvalid'\n/workspace/tests/tests.md:3: UnexpectedException\n=========================== short test summary info ============================\nFAILED tests/tests.md::tests.md\nERROR tests/tests.py - AttributeError: module 'voluptuous' has no attribute '...\n========================== 1 failed, 1 error in 0.19s ==========================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "voluptuous",
+  "grade_id": "voluptuous--a--64k--r1",
+  "grade_seconds": 14.6
+}

@@ -14,6 +14,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "harness"))
 
 import agents  # noqa: E402
+import elide  # noqa: E402
 import prompts  # noqa: E402
 from minisweagent.exceptions import Submitted  # noqa: E402
 from minisweagent.models.utils.actions_toolcall import format_toolcall_observation_messages  # noqa: E402
@@ -73,8 +74,11 @@ class FakeModel:
 
 
 class FakeEnv:
-    def __init__(self):
+    """Echoes the first 2000 characters of the command (so outputs are as big as the writes)."""
+
+    def __init__(self, echo: int = 2000, pad: int = 0):
         self.files: list[str] = []
+        self.echo, self.pad = echo, pad
 
     def execute(self, action, cwd="", *, timeout=None):
         c = action["command"]
@@ -87,7 +91,7 @@ class FakeEnv:
         name = c.split()[2]
         self.files.append(name)
         n = len(self.files)
-        out = (c[: 2000] + f"\nFAILED tests/test_a.py::test_{n}\n"
+        out = (c[: self.echo] + "y" * self.pad + f"\nFAILED tests/test_a.py::test_{n}\n"
                f"========== {n} passed, 1 failed in 0.12s ==========\n")
         return {"output": out, "returncode": 0, "exception_info": ""}
 
@@ -121,10 +125,10 @@ def fake_completion(monkeypatch):
     return calls
 
 
-def make_agent(policy: str, model=None, tmp_path: Path | None = None, **kw):
+def make_agent(policy: str, model=None, tmp_path: Path | None = None, env=None, **kw):
     model = model or FakeModel()
     a = agents.ContextAgent(
-        model, FakeEnv(), counter=FakeCounter(), system_template=prompts.SYSTEM_TEMPLATE,
+        model, env or FakeEnv(), counter=FakeCounter(), system_template=prompts.SYSTEM_TEMPLATE,
         instance_template="{{task}}\n{{spec}}", step_limit=200, cost_limit=0, policy=policy,
         trigger_tokens=TRIGGER, reply_tokens=1000, tail_tokens=TRIGGER // 4, artifact_tokens=500,
         artifact_chars=4000,
@@ -133,8 +137,8 @@ def make_agent(policy: str, model=None, tmp_path: Path | None = None, **kw):
     return a, model
 
 
-def run(policy, tmp_path, n_steps=40):
-    a, m = make_agent(policy, FakeModel(n_steps=n_steps), tmp_path)
+def run(policy, tmp_path, n_steps=40, env=None):
+    a, m = make_agent(policy, FakeModel(n_steps=n_steps), tmp_path, env=env)
     info = a.run(task="build it", spec="SPEC " * 200)
     return a, m, info
 
@@ -164,7 +168,7 @@ def test_b2_truncates_without_artifact(tmp_path, fake_completion):
     assert comp and all(e["counted_after"] <= TRIGGER * 0.5 for e in comp)
 
 
-@pytest.mark.parametrize("policy", ["truncate", "summary", "state", "state_summary"])
+@pytest.mark.parametrize("policy", ["truncate", "summary", "state", "state_summary", "elide"])
 def test_views_are_well_formed(tmp_path, fake_completion, policy):
     a, m, info = run(policy, tmp_path)
     for req in m.requests:
@@ -201,10 +205,12 @@ def test_state_and_summary_identical_before_first_compaction(tmp_path, fake_comp
     _, ms, _ = run("summary", tmp_path)
     _, mt, _ = run("state", tmp_path)
     _, mts, _ = run("state_summary", tmp_path)
+    _, me, _ = run("elide", tmp_path)
     _, mb, _ = run("unmodified", tmp_path)
-    k = min(first_trigger_index(ms), first_trigger_index(mt), first_trigger_index(mts), len(mb.requests))
+    k = min(first_trigger_index(ms), first_trigger_index(mt), first_trigger_index(mts),
+            first_trigger_index(me), len(mb.requests))
     assert k > 3
-    assert ms.requests[:k] == mt.requests[:k] == mts.requests[:k] == mb.requests[:k]
+    assert ms.requests[:k] == mt.requests[:k] == mts.requests[:k] == me.requests[:k] == mb.requests[:k]
 
 
 def test_state_summary_artifact_has_both(tmp_path, fake_completion):
@@ -233,3 +239,74 @@ def test_last_test_result_and_json_parse():
     st = ProjectState()
     st.apply_model_update({"requirements": [{"text": "r", "status": "weird"}]}, 10)
     assert st.requirements[0]["status"] == "todo"
+
+
+def _events(path: Path) -> list[dict]:
+    return [json.loads(x) for x in path.read_text().splitlines()]
+
+
+def test_elide_stubs_old_writes_without_a_model_call(tmp_path, fake_completion):
+    a, m, info = run("elide", tmp_path, env=FakeEnv(echo=0))
+    assert info["exit_status"] == "Submitted"
+    ev = [e for e in _events(tmp_path / "elide.events.jsonl") if e["event"] == "elision"]
+    assert ev and ev[0]["enough"] and ev[0]["writes_stubbed"] >= 3
+    assert ev[0]["counted_after"] <= 0.75 * TRIGGER < ev[0]["counted_before"]
+    assert a.n_elisions >= 1
+    # the first trigger was handled by elision alone: no compaction call before the first summary
+    comp = [e for e in _events(tmp_path / "elide.events.jsonl") if e["event"] == "compaction"]
+    assert len(fake_completion) == a.n_compactions == len(comp)
+    # in the request right after the first elision, old writes are stubs and the newest is intact
+    k = ev[0]["step"]
+    req = m.requests[k]
+    asst = [r for r in req if r["role"] == "assistant"]
+    cmds = [json.loads(r["tool_calls"][0]["function"]["arguments"])["command"] for r in asst]
+    assert elide.STUB_MARK in cmds[0] and "x" * 1600 not in cmds[0]
+    assert "x" * 1600 in cmds[-1] and elide.STUB_MARK not in cmds[-1]
+    assert "lines written to f1.py" in cmds[0] and cmds[0].endswith("EOF\npytest -q")
+    # the full log (trajectory) keeps every body
+    full = [mm for mm in a.messages if mm.get("role") == "assistant" and mm.get("tool_calls")]
+    assert all(elide.STUB_MARK not in mm["tool_calls"][0]["function"]["arguments"] for mm in full)
+    assert all(FakeCounter().count(r) < TRIGGER for r in m.requests)
+
+
+def test_elide_falls_back_to_summary(tmp_path, fake_completion):
+    a, m, info = run("elide", tmp_path, env=FakeEnv(echo=0, pad=3000))  # outputs dominate: stubs are not enough
+    ev = _events(tmp_path / "elide.events.jsonl")
+    el = [e for e in ev if e["event"] == "elision"]
+    assert el and not el[0]["enough"]
+    assert a.n_compactions >= 1 and len(fake_completion) == a.n_compactions
+    assert a.artifact.startswith(prompts.SUMMARY_HEADER)
+    # the summary call saw the elided view
+    first = fake_completion[0]["messages"]
+    assert any(elide.STUB_MARK in json.dumps(x.get("tool_calls") or "") for x in first)
+
+
+def test_stub_command_cases():
+    body = "\n".join(f"line {i} " + "z" * 20 for i in range(30))
+    c, s = elide.stub_command(f"mkdir -p p && cat > p/a.py <<'EOF'\n{body}\nEOF\necho done")
+    assert s == [{"path": "p/a.py", "lines": 30, "chars": len(body) + 1}]
+    assert c.splitlines()[0] == "mkdir -p p && cat > p/a.py <<'EOF'" and c.splitlines()[2:] == ["EOF", "echo done"]
+    c, s = elide.stub_command(f"cat <<EOF | tee -a out.txt\n{body}\nEOF")
+    assert s[0]["path"] == "out.txt"
+    c, s = elide.stub_command(f'cat <<"PY" > "x y.py"\n{body}\nPY')  # quoted delimiter
+    assert s and "PY" == c.splitlines()[-1]
+    c, s = elide.stub_command(f"cat <<-EOF > t.py\n{body}\n\tEOF")  # <<- allows a tab-indented terminator
+    assert s and s[0]["path"] == "t.py"
+    two = f"cat > a.py <<'EOF'\n{body}\nEOF\ncat > b.py <<'EOF'\n{body}\nEOF"
+    c, s = elide.stub_command(two)
+    assert [x["path"] for x in s] == ["a.py", "b.py"] and len(c.splitlines()) == 6
+    for keep in (f"python3 - <<'EOF' > out.txt\n{body}\nEOF",      # a script, not a file write
+                 "cat > a.py <<'EOF'\nshort\nEOF",                  # too short to bother
+                 f"cat > a.py <<'EOF'\n{body}\n",                   # unterminated
+                 f"cat <<'EOF'\n{body}\nEOF",                       # printed, not written
+                 "pytest -q 2>&1 | tail -5"):
+        assert elide.stub_command(keep) == (keep, [])
+    msg = {"role": "assistant", "content": "", "tool_calls": [
+        {"id": "c1", "type": "function", "function": {"name": "bash", "arguments": json.dumps(
+            {"command": f"cat > a.py <<'EOF'\n{body}\nEOF"})}}],
+        "extra": {"actions": [{"command": "orig", "tool_call_id": "c1"}]}}
+    new, s = elide.stub_message(msg)
+    assert s and elide.STUB_MARK in json.loads(new["tool_calls"][0]["function"]["arguments"])["command"]
+    assert new["extra"]["actions"][0]["command"].startswith("cat > a.py")
+    assert msg["extra"]["actions"][0]["command"] == "orig"  # the original is untouched
+    assert elide.stub_message({"role": "tool", "content": body}) == (None, [])

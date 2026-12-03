@@ -1,0 +1,24 @@
+{
+  "status": "success",
+  "error": null,
+  "passed": 23,
+  "failed": 4,
+  "errors": 0,
+  "total": 27,
+  "frac": 0.8518518518518519,
+  "commands": [
+    {
+      "command": "pip install -e .",
+      "exit_code": 0,
+      "output_tail": "Obtaining file:///workspace\n  Preparing metadata (setup.py): started\n  Preparing metadata (setup.py): finished with status 'done'\nInstalling collected packages: jsonlines\n  Running setup.py develop for jsonlines\nSuccessfully installed jsonlines-0.0.0"
+    },
+    {
+      "command": "pytest --continue-on-collection-errors tests",
+      "exit_code": 1,
+      "output_tail": "The command executed was `/usr/bin/docker exec --workdir /workspace python-test-jsonlines--a--64k--r2 pytest --continue-on-collection-errors tests`.\nIt returned with code 1\nThe content of stdout is '============================= test session starts ==============================\nplatform linux -- Python 3.10.18, pytest-8.4.1, pluggy-1.6.0\nrootdir: /workspace\nplugins: cov-7.0.0\ncollected 27 items\n\ntests/test_jsonlines.py .F.........FF..........F...                      [100%]\n\n=================================== FAILURES ===================================\n__________________________ test_reading_from_iterable __________________________\n\n    def test_reading_from_iterable() -> None:\n        with jsonlines.Reader([\"1\", b\"{}\"]) as reader:\n            assert list(reader) == [1, {}]\n>       assert \"wrapping <list at \" in repr(reader)\nE       AssertionError: assert 'wrapping <list at ' in '<Reader (closed)>'\nE        +  where '<Reader (closed)>' = repr(<Reader (closed)>)\n\ntests/test_jsonlines.py:47: AssertionError\n________________________ test_empty_strings_in_iterable ________________________\n\n    def test_empty_strings_in_iterable() -> None:\n        input = [\"123\", \"\", \"456\"]\n        it = iter(jsonlines.Reader(input))\n        assert next(it) == 123\n>       with pytest.raises(jsonlines.InvalidLineError):\nE       Failed: DID NOT RAISE <class 'jsonlines.jsonlines.InvalidLineError'>\n\ntests/test_jsonlines.py:153: Failed\n______________________________ test_invalid_utf8 _______________________________\n\n    def test_invalid_utf8() -> None:\n        with jsonlines.Reader([b\"\\xff\\xff\"]) as reader:\n            with pytest.raises(jsonlines.InvalidLineError) as excinfo:\n>               reader.read()\n\ntests/test_jsonlines.py:164: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \njsonlines/jsonlines.py:351: in read\n    line = self._get_line()\njsonlines/jsonlines.py:306: in _get_line\n    line = next(self._iterator)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\n    def _line_generator() -> Iterator[str]:\n        for item in lines:\n            if isinstance(item, bytes):\n                for subline in item.split(b\"\\n\"):\n                    if subline:\n>                       yield subline.decode(\"utf-8\")\nE                       UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte\n\njsonlines/jsonlines.py:225: UnicodeDecodeError\n______________________________ test_open_writing _______________________________\n\n    def test_open_writing() -> None:\n        with tempfile.NamedTemporaryFile(\"w+b\") as fp:\n            with jsonlines.open(fp.name, mode=\"w\") as writer:\n                writer.write(123)\n            assert fp.read() == b\"123\\n\"\n>       assert fp.name in repr(writer)\nE       AssertionError: assert '/tmp/tmpzm_xg2te' in '<Writer (closed)>'\nE        +  where '/tmp/tmpzm_xg2te' = <tempfile._TemporaryFileWrapper object at 0x729b8c0e14e0>.name\nE        +  and   '<Writer (closed)>' = repr(<Writer (closed)>)\n\ntests/test_jsonlines.py:289: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_jsonlines.py::test_reading_from_iterable - AssertionError: ...\nFAILED tests/test_jsonlines.py::test_empty_strings_in_iterable - Failed: DID ...\nFAILED tests/test_jsonlines.py::test_invalid_utf8 - UnicodeDecodeError: 'utf-...\nFAILED tests/test_jsonlines.py::test_open_writing - AssertionError: assert '/...\n========================= 4 failed, 23 passed in 0.11s =========================\n'\nThe content of stderr is ''\n"
+    }
+  ],
+  "task": "jsonlines",
+  "grade_id": "jsonlines--a--64k--r2",
+  "grade_seconds": 13.2
+}
