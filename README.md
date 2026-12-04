@@ -15,7 +15,7 @@ generic summary?
 Protocol: `docs/PREREG.md` (frozen before any held-out run; deviations in `docs/DEVIATIONS.md`).
 Every number below is in `docs/FACTS.md`, generated from `results/` by `analysis/facts.py`.
 
-Demo: [one task's A and T runs replayed side by side](https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html) (`demo/replay.html`, a single offline file).
+Demo: [one task's A, T and TS runs replayed side by side](https://mascerade.github.io/structured-memory-coding-agents/demo/replay.html) (`demo/replay.html`, a single offline file).
 
 ## Result
 
@@ -30,6 +30,8 @@ Demo: [one task's A and T runs replayed side by side](https://mascerade.github.i
 
 - **T − B1 = +8.5 pp [+1.5, +15.6]**: keeping a project state beats stopping at the budget (primary hypothesis, supported).
 - **T − A = −1.7 pp [−6.8, +2.5]**: the structured state did not beat a generic free-text summary (mechanism hypothesis, not supported).
+  Found after the study: 38% of A's summary calls (49 of 130) returned a command instead of a summary, and that
+  text was carried forward; T's JSON state calls all parsed. This works against A, not T (`docs/summary_quality.md`).
 - **T − B2 = +3.8 pp [−2.1, +9.7]**: ahead of conversation-window truncation on average, inconclusive.
   (B2 is not NL2Repo's own policy: NL2Repo's released config, OpenHands 0.56 with `condenser = "noop"` and
   `enable_history_truncation = true`, appears not to truncate at all in that version; see `docs/PREREG.md`.)
@@ -37,7 +39,8 @@ Demo: [one task's A and T runs replayed side by side](https://mascerade.github.i
   [−12.1, +1.9] (`docs/results_boundary.md`; ran 8 concurrent instead of 16, see `docs/DEVIATIONS.md`).
 - **Exploratory follow-up, TS = state + summary** (decided after the study; `docs/PREREG_TS.md`), 126 runs
   with A and T re-run in the same session: TS − A = −0.6 pp [−9.8, +9.8], TS − T = −1.5 pp [−6.3, +2.9];
-  T − A came out at +0.9 pp [−5.7, +10.6] (main study −1.7). Adding the summary back did not help (`docs/results_ts.md`).
+  T − A came out at +0.9 pp [−5.7, +10.6] (main study −1.7). Adding the summary back did not help (`docs/results_ts.md`),
+  but TS's summary call returned a command instead of a summary in 58% of its compactions (post hoc), so TS often had none.
 - **Exploratory follow-up, E = stub old file writes** (`docs/PREREG_E.md`), 84 runs with A re-run in the same
   session: at the trigger, old heredoc file bodies become a one-line placeholder; A's summary only if still
   above 36k. Fewer summary calls (2.02 vs 2.83 per run) but E − A = −6.0 pp [−14.2, +1.9]; in 13 of 42 E runs
@@ -70,6 +73,8 @@ Demo: [one task's A and T runs replayed side by side](https://mascerade.github.i
 | `harness/task_catalog.py`, `select_tasks.py`, `validate_grader.py` | task metadata, seeded selection, grader/sandbox validation |
 | `analysis/summarize.py` | per-task tables, paired differences with bootstrap CIs, pressure split |
 | `analysis/ts.py`, `analysis/elide_phase.py`, `analysis/replay_e.py`, `analysis/reread_e.py` | exploratory TS and E phases (E's threshold from a replay; re-reads and blind rewrites after an elision, post hoc) |
+| `analysis/summary_quality.py` | post hoc: summary calls that returned a command instead of a summary |
+| `analysis/make_demo.py` | the demo page (`demo/replay.html`) |
 | `docs/` | plan, pre-registration, task catalog, grader validation, results |
 | `results/<phase>/<run>/` | `result.json`, `calls.jsonl`, `events.jsonl`, `grade.json` (raw data behind every number) |
 | `tests/test_arms.py` | offline tests of every policy (fake model) |
@@ -113,7 +118,9 @@ python3 analysis/probes.py results/main --md docs/probes_main.md
 python3 analysis/ts.py --md docs/results_ts.md                                               # exploratory TS
 python3 analysis/elide_phase.py --md docs/results_e.md                                       # exploratory E
 (cd analysis && python3 reread_e.py --md ../docs/reread_e.md)                                 # E re-reads (post hoc)
-python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 --out demo/replay.html
+python3 analysis/summary_quality.py --md docs/summary_quality.md                             # summary calls (post hoc)
+python3 analysis/make_demo.py results/main/sklearn__A__64k__r1 results/main/sklearn__T__64k__r1 \
+    results/ts/sklearn__TS__64k__r1 --out demo/replay.html
 ```
 
 Full message logs for every run are in `results/trajectories/<phase>.tar.xz` (API keys redacted).

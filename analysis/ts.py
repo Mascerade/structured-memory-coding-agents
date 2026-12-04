@@ -15,6 +15,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import probes
+from summary_quality import classify
 from summarize import boot_ci, load, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -44,8 +45,10 @@ def compaction_costs(run_dir: Path) -> dict:
         "seconds": st.fmean(e.get("seconds") or 0 for e in comp) if n else None,
         "out_tokens": out_tok / n if n else None,
         "artifact_tokens": st.fmean(e.get("artifact_tokens") or 0 for e in comp) if n else None,
-        "summary_ok": st.fmean(1.0 if e.get("summary_ok") else 0.0 for e in comp if "summary_ok" in e)
-        if any("summary_ok" in e for e in comp) else None,
+        # post hoc (docs/summary_quality.md): a non-empty reply is not enough; often it was a command, not a summary
+        "summary_present": st.fmean(1.0 if classify(e.get("summary")) in ("summary", "summary_plus_command") else 0.0
+                                    for e in comp if "summary" in e)
+        if any("summary" in e for e in comp) else None,
         "state_ok": st.fmean(1.0 if e.get("state_ok") else 0.0 for e in comp if "state_ok" in e)
         if any("state_ok" in e for e in comp) else None,
     }
@@ -153,17 +156,20 @@ def analyse(phase: Path, main: Path) -> tuple[dict, str]:
         return st.fmean(vals) if vals else None
 
     L += ["", "## Compaction cost (per compaction, mean over runs that compacted)", "",
-          "| arm | compactions/run | wall s | output tokens | artifact tokens | summary parsed | state parsed |",
+          "| arm | compactions/run | wall s | output tokens | artifact tokens | had a summary (post hoc) | state parsed |",
           "|---|---|---|---|---|---|---|"]
     out["compaction"] = {}
     for a in arms:
         c = [x for x in costs[a] if x["n"]]
-        row = {k: m([x[k] for x in c]) for k in ("seconds", "out_tokens", "artifact_tokens", "summary_ok", "state_ok")}
+        row = {k: m([x[k] for x in c]) for k in ("seconds", "out_tokens", "artifact_tokens", "summary_present", "state_ok")}
         row["per_run"] = m([x["n"] for x in costs[a]])
         out["compaction"][a] = row
         f = lambda v, fmt: "—" if v is None else fmt.format(v)  # noqa: E731
         L.append(f"| {a} | {f(row['per_run'], '{:.2f}')} | {f(row['seconds'], '{:.1f}')} | {f(row['out_tokens'], '{:,.0f}')} | "
-                 f"{f(row['artifact_tokens'], '{:,.0f}')} | {f(row['summary_ok'], '{:.0%}')} | {f(row['state_ok'], '{:.0%}')} |")
+                 f"{f(row['artifact_tokens'], '{:,.0f}')} | {f(row['summary_present'], '{:.0%}')} | {f(row['state_ok'], '{:.0%}')} |")
+
+    L += ["", "\"had a summary\": the post hoc rule of `docs/summary_quality.md` (added Dec 4). This column first counted any "
+          "non-empty reply and showed 100%, but the reply was often a command instead of a summary."]
 
     keys = ["steps_to_trigger", "spec_rereads_after_per100", "rewrites_after_per100", "regression_rate",
             "pytest_runs", "early_submit"]

@@ -1,0 +1,116 @@
+{
+ "main/A": {
+  "calls": 130,
+  "no_summary": 49,
+  "summary_plus_command": 6,
+  "runs": 42,
+  "runs_compacted": 39,
+  "runs_with_no_summary": 26,
+  "first_compaction_no_summary": 12,
+  "sensitivity": {
+   "300": 48,
+   "1000": 52
+  },
+  "same_task": {
+   "tasks": 7,
+   "with": 0.4869921031216714,
+   "without": 0.44708688974962885
+  }
+ },
+ "ts/A": {
+  "calls": 125,
+  "no_summary": 46,
+  "summary_plus_command": 7,
+  "runs": 42,
+  "runs_compacted": 40,
+  "runs_with_no_summary": 23,
+  "first_compaction_no_summary": 10,
+  "sensitivity": {
+   "300": 45,
+   "1000": 49
+  },
+  "same_task": {
+   "tasks": 5,
+   "with": 0.32231169139063875,
+   "without": 0.32240624082729347
+  }
+ },
+ "ts/TS": {
+  "calls": 134,
+  "no_summary": 78,
+  "summary_plus_command": 6,
+  "runs": 42,
+  "runs_compacted": 39,
+  "runs_with_no_summary": 29,
+  "first_compaction_no_summary": 18,
+  "sensitivity": {
+   "300": 76,
+   "1000": 80
+  },
+  "same_task": {
+   "tasks": 4,
+   "with": 0.5791536976807271,
+   "without": 0.5559847316763953
+  }
+ },
+ "e/A": {
+  "calls": 119,
+  "no_summary": 46,
+  "summary_plus_command": 1,
+  "runs": 42,
+  "runs_compacted": 37,
+  "runs_with_no_summary": 28,
+  "first_compaction_no_summary": 15,
+  "sensitivity": {
+   "300": 44,
+   "1000": 46
+  },
+  "same_task": {
+   "tasks": 4,
+   "with": 0.5280636223695897,
+   "without": 0.5848131072139597
+  }
+ },
+ "e/E": {
+  "calls": 85,
+  "no_summary": 45,
+  "summary_plus_command": 3,
+  "runs": 42,
+  "runs_compacted": 35,
+  "runs_with_no_summary": 26,
+  "first_compaction_no_summary": 20,
+  "sensitivity": {
+   "300": 45,
+   "1000": 47
+  },
+  "same_task": {
+   "tasks": 5,
+   "with": 0.36700481994599643,
+   "without": 0.5306953294758172
+  }
+ },
+ "T_state_calls": {
+  "main": {
+   "compactions": 140,
+   "retries": 0
+  },
+  "ts": {
+   "compactions": 136,
+   "retries": 2
+  }
+ },
+ "main/A_content": {
+  "all calls": {
+   "n": 130,
+   "median_words": 238.5,
+   "mention_test": 0.8076923076923077,
+   "mention_fail": 0.3
+  },
+  "real summaries": {
+   "n": 75,
+   "median_words": 262,
+   "mention_test": 0.92,
+   "mention_fail": 0.41333333333333333
+  }
+ }
+}

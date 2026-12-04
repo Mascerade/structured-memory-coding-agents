@@ -16,6 +16,15 @@
 Nothing else deviated: same model, prompts, tools, caps, grader and analysis code as frozen; 0
 infrastructure reruns in any phase (`results/*/reruns.log` absent); no relay outages (`results/relay.log`).
 
+## Implementation defect found after every phase (Dec 4)
+
+Not a deviation (the frozen code ran as frozen), but it changes what arm A was. The summary call (A, TS, and
+E's fallback) asked for "the summary only; do not call any tool" with `tool_choice="none"`, and the harness
+accepted any non-empty reply. In 38% of A's main-study summary calls (49 of 130; 26 of 39 runs that
+compacted) the reply was a bash command, not a summary, and it replaced the previous summary in the request;
+TS: 58%. T's state call (JSON parse, one retry, old state kept on failure) never failed. This works against A,
+not T. Details and the per-phase table: `docs/summary_quality.md` (`analysis/summary_quality.py`).
+
 ## Exploratory TS phase (`docs/PREREG_TS.md`, frozen 2c0b914)
 
 1. **One infrastructure rerun, under the rule.** `xlrd__T__64k__r2` finished (150 steps), but copying its

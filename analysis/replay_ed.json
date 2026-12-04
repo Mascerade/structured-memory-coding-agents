@@ -1,0 +1,54 @@
+{
+ "policies": {
+  "A as run (summary at every trigger)": {
+   "summaries": 3.380952380952381,
+   "elision_only": 0.0,
+   "ed_only": 0.0,
+   "triggers": 3.380952380952381,
+   "first_summary_median": 32.0,
+   "never": 10,
+   "mean_request": 31457.857952410017
+  },
+  "E (stub writes; summary if > 36k)": {
+   "summaries": 2.1825396825396823,
+   "elision_only": 1.6031746031746033,
+   "ed_only": 0.0,
+   "triggers": 3.7857142857142856,
+   "first_summary_median": 55,
+   "never": 15,
+   "mean_request": 32468.739089967286
+  },
+  "ED, dependency-selected ancestors (K = 5)": {
+   "summaries": 1.4206349206349207,
+   "elision_only": 1.4841269841269842,
+   "ed_only": 1.2777777777777777,
+   "triggers": 4.182539682539683,
+   "first_summary_median": 74,
+   "never": 31,
+   "mean_request": 33336.32340228462
+  },
+  "ED bound: no ancestors kept (most freed)": {
+   "summaries": 1.2936507936507937,
+   "elision_only": 1.4841269841269842,
+   "ed_only": 1.4523809523809523,
+   "triggers": 4.23015873015873,
+   "first_summary_median": 76,
+   "never": 33,
+   "mean_request": 33385.798468944675
+  },
+  "ED bound: 5 largest outputs kept (least freed)": {
+   "summaries": 1.8412698412698412,
+   "elision_only": 1.492063492063492,
+   "ed_only": 0.7380952380952381,
+   "triggers": 4.071428571428571,
+   "first_summary_median": 61,
+   "never": 17,
+   "mean_request": 32952.74843477039
+  }
+ },
+ "gate": {
+  "E": 2.1825396825396823,
+  "ED": 1.4206349206349207,
+  "go": false
+ }
+}

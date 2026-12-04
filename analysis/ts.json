@@ -129,7 +129,7 @@
    "seconds": 25.8378625,
    "out_tokens": 617.3412500000001,
    "artifact_tokens": 649.3495833333334,
-   "summary_ok": 1.0,
+   "summary_present": 0.6733333333333333,
    "state_ok": null,
    "per_run": 2.9761904761904763
   },
@@ -137,7 +137,7 @@
    "seconds": 41.167728070175436,
    "out_tokens": 1279.7197368421052,
    "artifact_tokens": 1070.2765350877191,
-   "summary_ok": null,
+   "summary_present": null,
    "state_ok": 1.0,
    "per_run": 3.238095238095238
   },
@@ -145,7 +145,7 @@
    "seconds": 48.669846764346765,
    "out_tokens": 1935.9142857142858,
    "artifact_tokens": 1713.6759462759462,
-   "summary_ok": 1.0,
+   "summary_present": 0.48937728937728936,
    "state_ok": 1.0,
    "per_run": 3.1904761904761907
   }
